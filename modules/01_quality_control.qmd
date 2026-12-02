@@ -311,6 +311,7 @@ export_plot(
 )
 ```
 
+
 ### 1.3.2. Cell size filtering
 
 This section generates molecule rank plots that visualize the distribution of UMI counts across cells, ranked by abundance. These plots are essential for evaluating the quality thresholds defined earlier and ensuring they appropriately capture the cell population distribution. The plots display cells ranked by their UMI count (from highest to lowest) on a log-log scale, with threshold lines overlaid to visualize how many cells would be retained or excluded based on the current threshold settings.
@@ -328,7 +329,9 @@ MoleculeRankPlot(
   n_umi_max_threshold = n_umi_max_threshold
 )
 export_plot(
-  filename = here::here("results/01_quality_control/molecule_rank_plots/quality_control_molecule_rank_plot_w_thresholds"),
+  filename = here::here(
+    "results/01_quality_control/molecule_rank_plots/quality_control_molecule_rank_plot_w_thresholds"
+  ),
   width = 10,
   height = 8
 )
@@ -344,9 +347,96 @@ MoleculeRankPlot(
   rug = TRUE
 )
 export_plot(
-  filename = here::here("results/01_quality_control/molecule_rank_plots/quality_control_annotated_molecule_rank_plot"),
+  filename = here::here(
+    "results/01_quality_control/molecule_rank_plots/quality_control_annotated_molecule_rank_plot"
+  ),
   width = 15,
   height = 12
+)
+```
+
+A key feature of the rank plots is the knee: the point where UMI counts start to drop steeply. Events below the knee are mostly debris, fragmented or undersampled cells and, in PBMC samples, platelets. The density plot below shows the same data as a distribution, which may make it easier to see where the cell population begins.
+
+To choose `n_umi_min_threshold` from the density plot, first find the main peaks. Most large peaks are cell populations. Debris (or samll cells) show up at the low end of the UMI range, usually as a low, flat tail. When they accumulate, they form a wide peak of their own. Minor peaks within the tail are noise. Here is some general advice on how to use the density plot:
+
+- **One main peak.** Place the cutoff where the tail ends and the density starts to rise into the peak.
+- **Two or more main peaks.** Decide whether the lowest peak is debris. A debris or platelet peak sits in the low UMI range, well below the other peaks, and is usually wider and flatter. If so, place the cutoff in the valley between it and the next peak. Peaks of similar size that sit closer together are cell populations (for example, lymphocytes and monocytes), so do not cut between them.
+- **Check how many cells you remove.** The density plot reports, per sample, the number of cells below, between, and above the thresholds. Most cells should stay between the thresholds, and a good cutoff usually removes less than 10% of cells. Removing more is only justified when the sample is heavily contaminated with debris and the removed cells form a clear debris peak. Otherwise, the cutoff is probably cutting into a real population.
+- **Check every sample.** One cutoff applies to all samples, so make sure it fits each of them.
+
+```{r}
+#| label: quality_control_n_umi_density
+
+n_umi_cell_counts <-
+  pg_data[[]] |>
+  group_by(sample_alias) |>
+  summarise(
+    n_cells = n(),
+    n_below = sum(n_umi <= n_umi_min_threshold),
+    n_above = sum(n_umi >= n_umi_max_threshold),
+    n_kept = n_cells - n_below - n_above
+  ) |>
+  mutate(
+    label = paste0(
+      "Below: ",
+      n_below,
+      " (",
+      round(100 * n_below / n_cells, 1),
+      "%)\n",
+      "Kept: ",
+      n_kept,
+      " (",
+      round(100 * n_kept / n_cells, 1),
+      "%)\n",
+      "Above: ",
+      n_above,
+      " (",
+      round(100 * n_above / n_cells, 1),
+      "%)"
+    )
+  )
+
+pg_data[[]] |>
+  ggplot(aes(n_umi, fill = condition)) +
+  geom_density(alpha = 0.7) +
+  geom_label(
+    data = n_umi_cell_counts,
+    aes(x = Inf, y = Inf, label = label),
+    inherit.aes = FALSE,
+    hjust = 1.05,
+    vjust = 1.1,
+    size = 3,
+    fill = "white"
+  ) +
+  geom_vline(
+    xintercept = n_umi_min_threshold,
+    linetype = "dashed",
+    color = "red"
+  ) +
+  geom_vline(
+    xintercept = n_umi_max_threshold,
+    linetype = "dashed",
+    color = "red"
+  ) +
+  facet_wrap(~sample_alias) +
+  scale_x_log10(labels = format_thousands) +
+  scale_fill_manual(values = condition_palette) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    axis.text.x = element_text(angle = 60, hjust = 1)
+  ) +
+  labs(
+    x = "Number of UMIs",
+    y = "Density"
+  )
+
+export_plot(
+  filename = here::here(
+    "results/01_quality_control/density_plots/quality_control_n_umi_density"
+  ),
+  width = 10,
+  height = 8
 )
 ```
 
@@ -368,10 +458,12 @@ pg_data[[]] |>
     # annotate median values above points
     fun = median,
     geom = "text",
-    aes(label = paste(
-      round(after_stat(y), 2),
-      "%"
-    )),
+    aes(
+      label = paste(
+        round(after_stat(y), 2),
+        "%"
+      )
+    ),
     vjust = -1,
     size = 3,
     color = "black"
@@ -411,13 +503,18 @@ After reviewing the QC plots and thresholds above, remove cells that fail any of
 cells_before <- ncol(pg_data)
 pg_data <-
   pg_data |>
-  subset(n_umi > n_umi_min_threshold &
-    n_umi < n_umi_max_threshold) |>
+  subset(
+    n_umi > n_umi_min_threshold &
+      n_umi < n_umi_max_threshold
+  ) |>
   subset(isotype_fraction < isotype_percent_threshold / 100)
 
 message(
-  "Filtered cells: ", cells_before - ncol(pg_data),
-  " removed; ", ncol(pg_data), " retained."
+  "Filtered cells: ",
+  cells_before - ncol(pg_data),
+  " removed; ",
+  ncol(pg_data),
+  " retained."
 )
 ```
 
@@ -469,7 +566,10 @@ marker_abundance |>
     show.legend = FALSE
   ) +
   scale_x_log10() +
-  scale_y_continuous(limits = c(0, 1), expand = expansion(mult = c(0.02, 0.08))) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    expand = expansion(mult = c(0.02, 0.08))
+  ) +
   scale_color_manual(values = c("Kept" = "#496389", "Dropped" = "#FFA292")) +
   theme_bw() +
   labs(
@@ -479,7 +579,9 @@ marker_abundance |>
     color = NULL
   )
 export_plot(
-  filename = here::here("results/01_quality_control/marker_selection_plots/quality_control_marker_selection"),
+  filename = here::here(
+    "results/01_quality_control/marker_selection_plots/quality_control_marker_selection"
+  ),
   width = 10,
   height = 5
 )
@@ -494,9 +596,11 @@ selected_markers <-
   }
 
 message(
-  "Selected ", length(selected_markers),
+  "Selected ",
+  length(selected_markers),
   " markers for dimensionality reduction (",
-  sum(!marker_abundance$kept), " dropped by abundance filter, including isotype controls)."
+  sum(!marker_abundance$kept),
+  " dropped by abundance filter, including isotype controls)."
 )
 print(selected_markers)
 ```
