@@ -675,6 +675,152 @@ print(selected_markers)
 ```
 
 ```{r}
+#| label: quality_control_marker_selection_fold
+
+marker_abundance |>
+  mutate(
+    status = if_else(kept, "Kept", "Dropped"),
+    median_fold = median_cpm / isotype_median_cpm
+  ) |>
+  ggplot(aes(median_fold, positive_fraction, color = status)) +
+  geom_point(size = 1) +
+  geom_hline(yintercept = min_cell_fraction, linetype = "dashed") +
+  geom_text(
+    data = ~ .x |> filter(status == "Dropped"),
+    aes(label = marker),
+    size = 2,
+    vjust = -0.6,
+    show.legend = FALSE
+  ) +
+  scale_x_log10() +
+  scale_y_continuous(
+    limits = c(0, 1),
+    expand = expansion(mult = c(0.02, 0.08))
+  ) +
+  scale_color_manual(values = c("Kept" = "#496389", "Dropped" = "#FFA292")) +
+  theme_bw() +
+  labs(
+    title = "Marker selection by abundance",
+    x = "Median fold over median isotype CPM",
+    y = "Fraction of cells above the cutoff",
+    color = NULL
+  )
+```
+
+Marker selection at this point is _optional_. In PBMC datasets, most markers contribute to dimensionality reduction. In sorted or enriched samples, however, some markers may be absent from an enriched cell type, and in such scenarios it is reasonable to remove them in order to reduce background contribution. In addition to the plot above, an intuitive approach is to use the isotype signal as the reference noise level and compute the fold change of each marker over it. In heterogeneous samples such as PBMCs, also consider `min_cell_fraction`: a small population can express a marker even when the median cell is at background level.
+
+For each marker, the plot below shows both the median (50th percentile) and the 95th percentile fold-difference relative to the isotype level. The 95th percentile helps you resolve differences stemming from small cell subsets. A marker is kept (or may be considered keeping) when the abundance level of the 95th percentile is above `isotype_ratio`. The dotted lines show other `isotype_ratio` values, so you can see which markers a change would add or drop.
+
+```{r}
+#| label: quality_control_marker_fold_over_isotype
+
+marker_counts <- LayerData(pg_data, layer = "counts")
+marker_cpm <-
+  t(
+    t(as.matrix(marker_counts) + 1) /
+      (colSums(marker_counts) + nrow(marker_counts))
+  ) *
+  1e6
+fold_over_isotype <- marker_cpm / median(marker_cpm[isotype_markers, ])
+
+marker_fold_summary <-
+  tibble(
+    marker = rownames(fold_over_isotype),
+    median_fold = apply(fold_over_isotype, 1, median),
+    upper_fold = apply(
+      fold_over_isotype,
+      1,
+      quantile,
+      probs = 1 - min_cell_fraction
+    )
+  ) |>
+  filter(!marker %in% isotype_markers) |>
+  left_join(select(marker_abundance, marker, kept), by = "marker") |>
+  mutate(
+    status = if_else(kept, "Kept", "Dropped"),
+    marker = reorder(marker, median_fold)
+  )
+
+upper_label <- paste0(100 * (1 - min_cell_fraction), "th percentile")
+
+isotype_ratio_lines <-
+  tibble(ratio = sort(unique(c(1:5, isotype_ratio)))) |>
+  mutate(
+    label = if_else(
+      ratio == isotype_ratio,
+      paste0(ratio, "x (current)"),
+      paste0(ratio, "x")
+    )
+  )
+
+marker_fold_summary |>
+  ggplot(aes(marker, median_fold)) +
+  geom_hline(
+    data = filter(isotype_ratio_lines, ratio != isotype_ratio),
+    aes(yintercept = ratio),
+    linetype = "dotted",
+    color = "grey40"
+  ) +
+  geom_hline(
+    yintercept = isotype_ratio,
+    linetype = "dashed",
+    color = "red"
+  ) +
+  geom_text(
+    data = isotype_ratio_lines,
+    aes(x = Inf, y = ratio, label = label),
+    inherit.aes = FALSE,
+    hjust = 1.05,
+    vjust = -0.3,
+    size = 2.5,
+    color = "grey30"
+  ) +
+  geom_linerange(aes(ymin = median_fold, ymax = upper_fold), color = "grey50") +
+  geom_point(aes(color = status, shape = "median"), size = 1.5) +
+  geom_point(
+    aes(y = upper_fold, color = status, shape = upper_label),
+    size = 1.5
+  ) +
+  scale_y_log10() +
+  scale_shape_manual(
+    values = setNames(c(16, 17), c("median", upper_label)),
+    breaks = c("median", upper_label)
+  ) +
+  scale_color_manual(values = c("Kept" = "#496389", "Dropped" = "#FFA292")) +
+  theme_bw() +
+  theme(
+    legend.position = "top",
+    panel.grid.major.x = element_blank(),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6)
+  ) +
+  labs(
+    title = "Protein abundance relative to isotype background",
+    subtitle = paste0(
+      "Fold-difference median isotype CPM (",
+      paste(isotype_markers, collapse = ", "),
+      " pooled). Lines are alternative istorype_ratio values"
+    ),
+    x = NULL,
+    y = "CPM fold-difference over median isotype",
+    color = paste0(
+      "Using isotype_ratio ",
+      isotype_ratio,
+      ", min_cell_fraction ",
+      min_cell_fraction
+    ),
+    shape = NULL
+  )
+
+export_plot(
+  filename = here::here(
+    "results/01_quality_control/marker_selection_plots/quality_control_marker_fold_over_isotype"
+  ),
+  width = 20,
+  height = 7
+)
+```
+
+```{r}
 #| label: module01_save_checkpoints
 
 save_checkpoint("pg_data_merged.rds", pg_data)
