@@ -148,7 +148,7 @@ Open the R project file in RStudio by double-clicking `proxiome_analysis_templat
 install.packages("pak")
 
 # Install packages
-pak::pak(c("tidyverse", "Seurat", "here", "Matrix", "ggraph", "pls", "ggplotify", "harmony", "ggbeeswarm", "ggrepel", "RcppML", "ComplexHeatmap", "clusterProfiler", "org.Hs.eg.db", "AnnotationDbi", "limma", "PixelgenTechnologies/pixelatorR"))
+pak::pak(c("tidyverse", "Seurat", "here", "Matrix", "ggraph", "pls", "ggplotify", "harmony", "ggbeeswarm", "ggrepel", "RcppML", "ComplexHeatmap", "limma", "PixelgenTechnologies/pixelatorR"))
 
 ```
 
@@ -193,8 +193,7 @@ proxiome-analysis-template/           ← Your project folder (can be renamed to
 │   ├── 03b_statistical_testing_pseudobulk.qmd  ← Optional (limma; needs replicates)
 │   ├── 04_abundance.qmd
 │   ├── 05_proximity.qmd
-│   ├── 06_cell_visualization.qmd     ← Optional
-│   └── 07_data_interpretation.qmd    ← Optional
+│   └── 06_cell_visualization.qmd     ← Optional
 ├── results/                          ← Created automatically when running the PAT
 ├── proxiome_analysis_template.Rproj  ← Double-click to open the project in RStudio
 └── proxiome_analysis_template.qmd  ← Full re-render of all modules (optional)
@@ -249,11 +248,11 @@ The analysis lives in numbered notebooks under `modules/` — **Quarto documents
 1. **Open** `proxiome_analysis_template.Rproj`
 2. **Open** `modules/01_quality_control.qmd` in RStudio
 3. **Run chunks** top to bottom through module `01`, then continue with `02`, `03a` (or `03b` when you have replicates), `04`, and `05`
-4. **Optional:** Open `modules/06_cell_visualization.qmd` for single-cell graph plots, and `modules/07_data_interpretation.qmd` for enrichment / interpretation (after `03a` or `03b`)
+4. **Optional:** Open `modules/06_cell_visualization.qmd` for single-cell graph plots
 
 > 💡 **Tip:** Each module starts with a short intro. Search for **Decision checkpoint** to find values you need to edit.
 
-Module `03a` runs cell-level Wilcoxon tests and writes `cell_level/`. Module `03b` runs limma on sample-level aggregates (mean CLR / mean `log2_ratio`) and writes `pseudobulk/`. Limma needs **≥2 `sample_alias` values per `condition`**. Each modality folder (`abundance`, `clustering`, `colocalization`) holds CSV tables at the folder root and plots for the first non-reference contrast per cell type. In module `07`, set `stats_method` to `"cell_level"` (default) or `"pseudobulk"` to choose which results feed enrichment. Set `reference_condition` in whichever notebook you run.
+Module `03a` runs cell-level Wilcoxon tests and writes `cell_level/`. Module `03b` runs limma on sample-level aggregates (mean CLR / mean `log2_ratio`) and writes `pseudobulk/`. Limma needs **≥2 `sample_alias` values per `condition`**. Each modality folder (`abundance`, `clustering`, `colocalization`) holds CSV tables at the folder root and plots for the first non-reference contrast per cell type. Set `reference_condition` in whichever notebook you run.
 
 ### Iterate on downstream modules
 
@@ -299,8 +298,7 @@ results/
 ├── 03_statistical_testing/
 ├── 04_abundance/
 ├── 05_proximity/
-├── 06_cell_visualization/
-└── 07_data_interpretation/
+└── 06_cell_visualization/
 ```
 
 ---
