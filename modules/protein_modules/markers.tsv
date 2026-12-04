@@ -1,0 +1,159 @@
+number	target	cd_antigen	alternate_name	full_target_name	uniprot	protein_group
+1	CD1a	CD1a		T cell surface glycoprotein CD1a	P06126	CD1a
+2	CD1b	CD1b		T cell surface glycoprotein CD1b	P29016	CD1b
+3	CD1c	CD1c		T cell surface glycoprotein CD1c	P29017	CD1c
+4	CD1d	CD1d		Antigen-presenting glycoprotein CD1d	P15813	CD1d
+5	CD2	CD2		T cell surface antigen CD2	P06729	CD2
+6	CD3e	CD3e		T cell surface glycoprotein CD3 epsilon chain	P07766	CD3e
+7	CD4	CD4		T cell surface glycoprotein CD4	P01730	CD4
+8	CD5	CD5		T cell surface glycoprotein CD5	P06127	CD5
+9	CD6	CD6		T cell differentiation antigen CD6	P30203	CD6
+10	CD7	CD7		T cell antigen CD7	P09564	CD7
+11	CD8	CD8		T cell surface glycoprotein CD8 a/b chains	P01732;P10966	CD8
+12	CD9	CD9	Tetraspanin-29	CD9 antigen	P21926	CD9
+13	CD10	CD10	Neprilysin	Neprilysin	P08473	CD10
+14	CD11a	CD11a	ITGAL/LFA-1 α	Integrin α-L (LFA-1 α)	P20701	CD11a
+15	CD11b	CD11b	ITGAM / Mac-1 α	Integrin α-M (ITGAM)	P11215	CD11b
+16	CD11c	CD11c	Integrin αX	Integrin α-X	P20702	CD11c
+17	CD13	CD13	Aminopeptidase N	Aminopeptidase N	P15144	CD13
+18	CD14	CD14		Monocyte differentiation antigen CD14	P08571	CD14
+19	CD16	CD16	FcγRIII	Low-affinity immunoglobulin gamma Fc region receptor III-A and -B	P08637;O75015	CD16
+20	CD18	CD18	Integrin β2	Integrin beta 2	P05107	CD18
+21	CD19	CD19		B-lymphocyte antigen CD19	P15391	CD19
+22	CD20	CD20		B-lymphocyte antigen CD20	P11836	CD20
+23	CD21	CD21	CR2	Complement receptor type 2	P20023	CD21
+24	CD22	CD22		B-cell receptor CD22	P20273	CD22
+25	CD24	CD24	HSA	Signal transducer CD24	P25063	CD24
+26	CD25	CD25	IL-2Rα	Interleukin-2 receptor subunit alpha	P01589	CD25
+27	CD26	CD26	DPP4	Dipeptidyl peptidase 4	P27487	CD26
+28	CD27	CD27		CD27 antigen	P26842	CD27
+29	CD28	CD28		T cell-specific surface glycoprotein CD28	P10747	CD28
+30	CD29	CD29	Integrin β1	Integrin beta-1	P05556	CD29
+31	CD31	CD31	PECAM-1	Platelet endothelial cell adhesion molecule	P16284	CD31
+32	CD32	CD32	FcγRII	Low-affinity immunoglobulin gamma Fc region receptor II-b	P31994	CD32
+33	CD33	CD33	Siglec-3	Myeloid cell surface antigen CD33	P20138	CD33
+34	CD34	CD34		Hematopoietic progenitor cell antigen CD34	P28906	CD34
+35	CR1	CD35		Complement receptor type 1	P17927	CR1
+36	CD36	CD36	FAT / SCARB3	Platelet glycoprotein 4	P16671	CD36
+37	CD37	CD37	Tetraspanin-26	Leukocyte antigen CD37	P11049	CD37
+38	CD38	CD38		ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1	P28907	CD38
+39	CD39	CD39	ENTPD1	Ectonucleoside triphosphate diphosphohydrolase 1	P49961	CD39
+40	CD40	CD40		Tumor necrosis factor receptor superfamily member 5	P25942	CD40
+41	CD41	CD41	Integrin αIIb	Integrin α-IIb	P08514	CD41
+42	CD43	CD43	Leukosialin	Leukosialin	P16150	CD43
+43	CD44	CD44		CD44 antigen	P16070	CD44
+44	CD45	CD45	PTPRC	Receptor-type tyrosine-protein phosphatase C. All 6 isoforms (ABC, AB, BC, B and O)	P08575	PTPRC
+45	CD45RA	CD45RA		Receptor-type tyrosine-protein phosphatase C. Isoform (ABC, AB, and A)	P08575	PTPRC
+46	CD45RB	CD45RB		Receptor-type tyrosine-protein phosphatase C. Isoform (ABC, AB, BC, and B)	P08575	PTPRC
+47	CD45RO	CD45RO		Receptor-type tyrosine-protein phosphatase C. Isoform (ABC, AB, BC, and B)	P08575	PTPRC
+48	CD47	CD47	Integrin associated protein	Leukocyte surface antigen CD47	Q08722	CD47
+49	CD48	CD48	SLAMF2 / BLAST-1	CD48 antigen	P09326	CD48
+50	CD49d	CD49d	Integrin α4	Integrin α-4	P13612	CD49d
+51	CD49e	CD49e	Integrin α5	Integrin α-5	P08648	CD49e
+52	ICAM-3	CD50		Intercellular adhesion molecule 3	P32942	ICAM-3
+53	CD52	CD52	CAMPATH-1	CAMPATH-1 antigen	P31358	CD52
+54	CD53	CD53	Tetraspanin-25	Leukocyte surface antigen CD53	P19397	CD53
+55	ICAM-1	CD54		Intercellular adhesion molecule 1	P05362	ICAM-1
+56	CD55	CD55	DAF	Complement decay-accelerating factor (DAF)	P08174	CD55
+57	CD56	CD56	NCAM	Neural cell adhesion molecule 1	P13591	CD56
+58	CD57	CD57		Galactosylgalactosylxylosylprotein 3-beta-glucuronosyltransferase 1	Q9P2W7	CD57
+59	CD58	CD58	LFA-3	Lymphocyte function-associated antigen 3 (LFA3)	P19256	CD58
+60	CD59	CD59	Protectin / MAC_IP	CD59 glycoprotein	P13987	CD59
+61	CD62P	CD62P	P-selectin	P-selectin	P16109	CD62P
+62	CD64	CD64	FcγRI	High affinity immunoglobulin gamma Fc receptor I	P12314	CD64
+63	CD66b	CD66b	CEACAM8	Cell adhesion molecule CEACAM8	P31997	CD66b
+64	CD69	CD69		Early activation antigen CD69	Q07108	CD69
+65	CD70	CD70	CD27L	CD70 antigen	P32970	CD70
+66	CD71	CD71	Transferrin receptor	Transferrin receptor protein 1	P02786	CD71
+67	CD72	CD72	Lyb-2	B-cell differentiation antigen CD72	P21854	CD72
+68	CD73	CD73	NT5E	5'-nucleotidase	P21589	CD73
+69	CD79a	CD79a	MB-1	B-cell antigen receptor complex-associated protein alpha chain	P11912	CD79a
+70	CD80	CD80	B7-1	T-lymphocyte activation antigen CD80	P33681	CD80
+71	CD81	CD81	Tetraspanin-28	CD81 antigen	P60033	CD81
+72	CD82	CD82	Tetraspanin-27	CD82 antigen	P27701	CD82
+73	CD84	CD84	SLAMF5	SLAM family member 5	Q9UIB8	CD84
+74	LILRB1	CD85j	ILT-2	Leukocyte immunoglobulin-like receptor subfamily B member 1	Q8NHL6	LILRB1
+75	CD86	CD86	B7-2	T-lymphocyte activation antigen CD86	P42081	CD86
+76	CD89	CD89	FCAR / FcαRI	Immunoglobulin alpha Fc receptor	P24071	CD89
+77	CD90	CD90	Thy-1	Thy-1 membrane glycoprotein	P04216	CD90
+78	CD93	CD93		Complement component C1q receptor	Q9NPY3	CD93
+79	CD94	CD94	KLRD1	Natural killer cells antigen CD94	Q13241	CD94
+80	Fas	CD95		Tumor necrosis factor receptor superfamily member 6	P25445	Fas
+81	CD98	CD98	4F2, FRP-1	CD98 antigen	P08195	CD98
+82	ICAM-2	CD102		Intercellular adhesion molecule 2	P13598	ICAM-2
+83	CD103	CD103	Integrin αE	Integrin alpha-E	P38570	CD103
+84	c-kit	CD117		Mast/Stem cell growth factor receptor Kit	P10721	c-kit
+85	CD123	CD123	IL-3Rα	Interleukin-3 receptor subunit alpha	P26951	CD123
+86	CD127	CD127	IL-7Rα	Interleukin-7 receptor subunit alpha	P16871	CD127
+87	OX40	CD134		Tumor necrosis factor receptor superfamily member 4	P43489	OX40
+88	4-1BB	CD137		Tumor necrosis factor receptor superfamily member 9	Q07011	4-1BB
+89	CD138	CD138	Syndecan 1	Syndecan-1	P18827	CD138
+90	CD141	CD141	Thrombomodulin / BDCA-3	Thrombomodulin	P07204	CD141
+91	CD150	CD150	SLAMF1	Signaling lymphocytic activation molecule	Q13291	CD150
+92	CTLA-4	CD152		Cytotoxic T-lymphocyte protein 4	P16410	CTLA-4
+93	CD40L	CD154		CD40 ligand	P29965	CD40L
+94	ADAM10	CD156c		Disintegrin and metalloproteinase domain-containing protein 10	O14672	ADAM10
+95	KIR	CD158		Killer cell immunoglobulin-like receptor 2D (p50.3)	Q8N743	KIR
+96	KIR2DL1	CD158a		Killer cell immunoglobulin-like receptor 2DL1	P43626	KIR2DL1
+97	KIR2DL2/DL3	CD158b		Killer cell immunoglobulin-like receptor 2D (p50.3)	P43627	KIR2DL2/DL3
+98	NKG2A	CD159a		NKG2-A/NKG2-B type II integral membrane protein	P26715	NKG2A
+99	NKG2C	CD159c		NKG2-C type II integral membrane protein	P26717	NKG2C
+100	CD161	CD161	KLRB1	Killer cell lectin-like receptor subfamily B member 1	Q12918	CD161
+101	CD162	CD162	SELPLG / PSGL-1	P-selectin glycoprotein ligand 1	Q14242	CD162
+102	CD163	CD163		Scavenger receptor cysteine-rich type 1 protein M130	Q86VB7	CD163
+103	CD169	CD169	Siglec-1	Sialoadhesin	Q9BZZ2	CD169
+104	CD180	CD180	RP105	CD180 antigen	Q99467	CD180
+105	CCR1	CD191		C-C chemokine receptor type 1	P32246	CCR1
+106	CCR2	CD192		C-C chemokine receptor type 2	P41597	CCR2
+107	CCR3	CD193		C-C chemokine receptor type 3	P51677	CCR3
+108	CD200	CD200		OX-2 membrane glycoprotein	P41217	CD200
+109	CD206	CD206	Mannose receptor	Macrophage mannose receptor 1	P22897	CD206
+110	DC-SIGN	CD209		CD209 antigen	Q9NNX6	DC-SIGN
+111	DNAM-1	CD226		CD226 antigen	Q15762	DNAM-1
+112	Ly9	CD229	SLAMF3	T-lymphocyte surface antigen Ly-9	Q9HBG7	Ly9
+113	TALLA	CD231	Tetraspanin-7	Tetraspanin-7	P41732	TALLA
+114	2B4	CD244	SLAMF4	Natural killer cell receptor 2B4	Q9BZW8	2B4
+115	BAFF-R	CD268		Tumor necrosis factor receptor superfamily member 13C (BAFFR)	Q96RJ3	BAFF-R
+116	BCMA	CD269		Tumor necrosis factor receptor superfamily member 17	Q02223	BCMA
+117	PD-L2	CD273		Programmed cell death 1 ligand 2 (PDL2)	Q9BQ51	PD-L2
+118	PD-L1	CD274		Programmed cell death 1 ligand 1 (PDL1)	Q9NZQ7	PD-L1
+119	CD277	CD277	BTN3	Butyrophilin subfamily 3 member A1	O00481	CD277
+120	ICOS	CD278		Inducible T cell co-stimulator	Q9Y6W8	ICOS
+121	PD-1	CD279		Programmed cell death protein 1 (PD-1)	Q15116	PD-1
+122	CD298	CD298	ATP1B3	Sodium/potassium-transporting ATPase subunit beta-3	P54709	CD298
+123	CD302	CD302	CLEC13A	C-type lectin domain family 13 member A	Q8IX05	CD302
+124	LAIR1	CD305		Leukocyte-associated immunoglobulin-like receptor 1	Q6GTX8	LAIR1
+125	NKG2D	CD314	KG2DN	NKG2-D type II integral membrane protein	P26718	NKG2D
+126	SLAMF7	CD319	CRACC	SLAM family member 7	Q9NQ25	SLAMF7
+127	EpCAM	CD326		Epithelial cell adhesion molecule	P16422	EpCAM
+128	Siglec-7	CD328		Sialic acid-binding Ig-like lectin 7 (SIGLEC-7)	Q9Y286	Siglec-7
+129	NKp46	CD335		Natural cytotoxicity triggering receptor 1 (NKp46)	O76036	NKp46
+130	NKp30	CD337		Natural cytotoxicity triggering receptor 3 (NKp30)	O14931	NKp30
+131	SLAMF6	CD352	NTB-A	SLAM family member 6	Q96DU3	SLAMF6
+132	GITR	CD357		Tumor necrosis factor receptor superfamily member 18	Q9Y5U5	GITR
+133	TIM-3	CD366	HAVCR2	Hepatitis A virus cellular receptor 2	Q8TDQ0	TIM-3
+134	Dectin-1	CD369	CLEC7A	C-type lectin domain family 7 member A	Q9BXN2	Dectin-1
+135	CD371	CD371	CLEC12A	C-type lectin domain family 12 member A	Q5QGZ9	CD371
+136	B2M			Beta-2-microglobulin	P61769	B2M
+137	GPR56		TM7XN1	Adhesion G-protein coupled receptor G1	Q9Y653	GPR56
+138	HLA-ABC			HLA class I histocompatibility antigen	P04439;P01889;P10321	HLA-ABC
+139	HLA-DQ			HLA class II histocompatibility antigen, DQ	P01906;P05538;P01920;P01909	MHC-II
+140	HLA-DR			HLA class II histocompatibility antigen, DR	P01903;P01911	MHC-II
+141	HLA-DR-DP-DQ			HLA class II histocompatibility antigen	P01903;P20036;P01909	MHC-II
+142	IgD			Immunoglobulin delta heavy chain	P0DOX3	IgD
+143	IgE			Immunoglobulin epsilon heavy chain	P0DOX4	IgE
+144	IgM			Immunoglobulin mu heavy chain	P0DOX6	IgM
+145	KLRG1			Killer cell lectin-like receptor subfamily G member 1	Q96E93	KLRG1
+146	NKp80		KLRF1	Killer cell lectin-like receptor subfamily F member 1	Q9NZS2	NKp80
+147	Siglec-9	CD329		Sialic acid-binding Ig-like lectin 9	Q9Y336	Siglec-9
+148	TCRVb5			T cell receptor beta variable 5		TCRab
+149	TCRVd2			T cell receptor delta variable 2	A0JD36	TCRgd
+150	TCRVg9			T cell receptor gamma variable 9	Q99603	TCRgd
+151	TCRab			T cell receptor alpha chain constant/beta constant 1	P01848;P01850	TCRab
+152	TCRgd			T cell receptor gamma constant 1 /delta constant	P0CF51;B7Z8K6	TCRgd
+153	TCRVa7.2			T cell receptor alpha variable 7	A0A075B6U4	TCRab
+154	TIGIT			T cell immunoreceptor with Ig and ITIM domains	Q495A1	TIGIT
+155	VISTA		VSIR	V-type immunoglobulin domain-containing suppressor of T cell activation	Q9H7M9	VISTA
+C1	mIgG1			Mouse IgG1, kappa Isotype Control		mIgG1
+C2	mIgG2a			Mouse IgG2a, kappa Isotype Control		mIgG2a
+C3	mIgG2b			Mouse IgG2b, kappa Isotype Control		mIgG2b

@@ -1,0 +1,600 @@
+pair	marker_a	marker_b	string_score	string_escore	string_dscore	string_evidence	complexportal_id	reactome_id	cellphonedb_partner_a	cellphonedb_partner_b	cellphonedb_type	interaction_type	complex	complex_pmid
+2B4|B2M	2B4	B2M	0.456	0.456	0.0	experimental						physical_interaction		
+2B4|CD150	2B4	CD150	0.206	0.0	0.0							association		
+2B4|CD45	2B4	CD45	0.456	0.456	0.0	experimental						physical_interaction		
+2B4|CD45RA	2B4	CD45RA	0.456	0.456	0.0	experimental						physical_interaction		
+2B4|CD45RB	2B4	CD45RB	0.456	0.456	0.0	experimental						physical_interaction		
+2B4|CD45RO	2B4	CD45RO	0.456	0.456	0.0	experimental						physical_interaction		
+2B4|CD48	2B4	CD48	0.999	0.979	0.9	experimental		R-HSA-202790	P09326	Q9BZW8	Ligand-Receptor	ligand_receptor		
+2B4|SLAMF6	2B4	SLAMF6	0.206	0.0	0.0							association		
+4-1BB|CD28	4-1BB	CD28	0.401	0.0	0.0							association		
+4-1BB|CD40	4-1BB	CD40	0.334	0.0	0.0							association		
+4-1BB|CD40L	4-1BB	CD40L	0.277	0.0	0.0							association		
+4-1BB|CD70	4-1BB	CD70	0.569	0.0	0.0							association		
+4-1BB|CD8	4-1BB	CD8	0.193	0.0	0.0							association		
+4-1BB|CD80	4-1BB	CD80	0.499	0.0	0.0							association		
+4-1BB|CD86	4-1BB	CD86	0.382	0.0	0.0							association		
+4-1BB|ICOS	4-1BB	ICOS	0.2	0.0	0.0							association		
+4-1BB|OX40	4-1BB	OX40	0.545	0.457	0.0	experimental						physical_interaction		
+4-1BB|PD-L1	4-1BB	PD-L1	0.287	0.0	0.0							association		
+ADAM10|CD34	ADAM10	CD34	0.54	0.0	0.54	curated_db						physical_interaction		
+ADAM10|CD81	ADAM10	CD81	0.822	0.805	0.0	experimental						physical_interaction		
+ADAM10|CD9	ADAM10	CD9	0.922	0.917	0.0	experimental						physical_interaction		
+B2M|CD1a	B2M	CD1a	0.997	0.971	0.9	experimental		R-HSA-8850222				complex_subunit	CD1a–β2m	26388332
+B2M|CD1b	B2M	CD1b	0.999	0.996	0.9	experimental	CPX-647	R-HSA-8850222				complex_subunit	CD1b–β2m	26388332
+B2M|CD1c	B2M	CD1c	0.99	0.9	0.9	experimental		R-HSA-8848850				complex_subunit	CD1c–β2m	26388332
+B2M|CD1d	B2M	CD1d	0.993	0.912	0.9	experimental		R-HSA-8850222				complex_subunit	CD1d–β2m	26388332
+B2M|CD3e	B2M	CD3e	0.895	0.8	0.5	experimental		R-HSA-198897				physical_interaction		
+B2M|CD71	B2M	CD71	0.996	0.954	0.9	experimental						physical_interaction		
+B2M|CD8	B2M	CD8	0.958	0.905	0.5	experimental		R-HSA-198897				physical_interaction		
+B2M|CD80	B2M	CD80	0.33	0.0	0.0							association		
+B2M|CD94	B2M	CD94	0.972	0.947	0.4	experimental		R-HSA-198914				physical_interaction		
+B2M|HLA-ABC	B2M	HLA-ABC	0.999	0.999	0.9	experimental	CPX-26559;CPX-26560;CPX-26561	R-HSA-198897				complex_subunit		
+B2M|HLA-DQ	B2M	HLA-DQ	0.9	0.0	0.9	curated_db						physical_interaction		
+B2M|HLA-DR	B2M	HLA-DR	0.9	0.0	0.9	curated_db						physical_interaction		
+B2M|HLA-DR-DP-DQ	B2M	HLA-DR-DP-DQ	0.9	0.0	0.9	curated_db						physical_interaction		
+B2M|KIR2DL1	B2M	KIR2DL1	0.902	0.8	0.5	experimental		R-HSA-199560				physical_interaction		
+B2M|KIR2DL2/DL3	B2M	KIR2DL2/DL3	0.902	0.8	0.5	experimental		R-HSA-198909				physical_interaction		
+B2M|LILRB1	B2M	LILRB1	0.97	0.9	0.5	experimental		R-HSA-198896				physical_interaction		
+B2M|NKG2A	B2M	NKG2A	0.895	0.8	0.5	experimental		R-HSA-198914				physical_interaction		
+B2M|NKG2C	B2M	NKG2C	0.874	0.8	0.4	experimental		R-HSA-2326822				physical_interaction		
+B2M|NKG2D	B2M	NKG2D	0.4	0.0	0.4	curated_db		R-HSA-210250				physical_interaction		
+B2M|TCRab	B2M	TCRab						R-HSA-198897				association		
+BAFF-R|CD40	BAFF-R	CD40	0.624	0.0	0.5	curated_db		R-HSA-5668433				physical_interaction		
+BAFF-R|CD40L	BAFF-R	CD40L	0.68	0.0	0.5	curated_db		R-HSA-5668433				physical_interaction		
+BCMA|CD40L	BCMA	CD40L	0.336	0.0	0.0							association		
+BCMA|CD70	BCMA	CD70	0.591	0.507	0.0	experimental						physical_interaction		
+CCR1|CCR2	CCR1	CCR2	0.275	0.0	0.0			R-HSA-373268				association		
+CCR1|CCR3	CCR1	CCR3	0.905	0.0	0.9	curated_db		R-HSA-749445				physical_interaction		
+CCR2|CCR3	CCR2	CCR3						R-HSA-749445				association		
+CCR3|CD4	CCR3	CD4	0.168	0.0	0.0							association		
+CD103|CD11a	CD103	CD11a	0.9	0.0	0.9	curated_db						physical_interaction		
+CD103|CD11b	CD103	CD11b	0.9	0.0	0.9	curated_db						physical_interaction		
+CD103|CD11c	CD103	CD11c	0.9	0.0	0.9	curated_db						physical_interaction		
+CD103|CD18	CD103	CD18	0.902	0.0	0.9	curated_db						physical_interaction		
+CD103|CD29	CD103	CD29	0.908	0.0	0.9	curated_db						physical_interaction		
+CD103|CD41	CD103	CD41	0.72	0.0	0.72	curated_db						physical_interaction		
+CD103|CD49d	CD103	CD49d	0.737	0.0	0.72	curated_db						physical_interaction		
+CD103|CD49e	CD103	CD49e	0.9	0.0	0.9	curated_db						physical_interaction		
+CD103|ICAM-1	CD103	ICAM-1	0.16	0.0	0.0							association		
+CD10|CD19	CD10	CD19	0.322	0.0	0.0							association		
+CD10|CD26	CD10	CD26	0.905	0.0	0.9	curated_db						physical_interaction		
+CD10|CD4	CD10	CD4	0.153	0.108	0.0							association		
+CD10|CD5	CD10	CD5	0.253	0.0	0.0							association		
+CD10|CD56	CD10	CD56	0.184	0.0	0.0							association		
+CD10|CD73	CD10	CD73	0.408	0.408	0.0	experimental						physical_interaction		
+CD10|CD81	CD10	CD81	0.456	0.456	0.0	experimental						physical_interaction		
+CD10|CD9	CD10	CD9	0.623	0.456	0.0	experimental						physical_interaction		
+CD10|HLA-ABC	CD10	HLA-ABC	0.591	0.591	0.0	experimental						physical_interaction		
+CD10|HLA-DR	CD10	HLA-DR	0.456	0.456	0.0	experimental						physical_interaction		
+CD11a|CD11b	CD11a	CD11b	0.945	0.0	0.9	curated_db						physical_interaction		
+CD11a|CD11c	CD11a	CD11c	0.952	0.0	0.9	curated_db						physical_interaction		
+CD11a|CD18	CD11a	CD18	0.999	0.969	0.9	experimental	CPX-1825	R-HSA-198196				complex_subunit	LFA-1 (αLβ2)	30837997
+CD11a|CD2	CD11a	CD2	0.201	0.0	0.0							association		
+CD11a|CD29	CD11a	CD29	0.908	0.0	0.9	curated_db						physical_interaction		
+CD11a|CD41	CD11a	CD41	0.72	0.0	0.72	curated_db						physical_interaction		
+CD11a|CD45	CD11a	CD45	0.456	0.456	0.0	experimental						physical_interaction		
+CD11a|CD45RA	CD11a	CD45RA	0.456	0.456	0.0	experimental						physical_interaction		
+CD11a|CD45RB	CD11a	CD45RB	0.456	0.456	0.0	experimental						physical_interaction		
+CD11a|CD45RO	CD11a	CD45RO	0.456	0.456	0.0	experimental						physical_interaction		
+CD11a|CD49d	CD11a	CD49d	0.789	0.0	0.72	curated_db						physical_interaction		
+CD11a|CD49e	CD11a	CD49e	0.9	0.0	0.9	curated_db						physical_interaction		
+CD11a|CD58	CD11a	CD58	0.281	0.0	0.0							association		
+CD11a|CD62P	CD11a	CD62P	0.202	0.0	0.0							association		
+CD11a|CD82	CD11a	CD82	0.457	0.457	0.0	experimental						physical_interaction		
+CD11a|ICAM-1	CD11a	ICAM-1	0.999	0.999	0.9	experimental		R-HSA-198200	P05362	P20701	Ligand-Receptor	ligand_receptor		
+CD11a|ICAM-2	CD11a	ICAM-2	0.965	0.0	0.9	curated_db		R-HSA-198200	P13598	integrin_aLb2_complex	Ligand-Receptor	ligand_receptor		
+CD11a|ICAM-3	CD11a	ICAM-3	0.993	0.9	0.9	experimental		R-HSA-198200	P32942	integrin_aLb2_complex	Ligand-Receptor	ligand_receptor		
+CD11b|CD11c	CD11b	CD11c	0.961	0.0	0.9	curated_db						physical_interaction		
+CD11b|CD13	CD11b	CD13	0.202	0.0	0.0							association		
+CD11b|CD14	CD11b	CD14	0.5	0.0	0.5	curated_db		R-HSA-2559438				physical_interaction		
+CD11b|CD16	CD11b	CD16	0.408	0.0	0.0							association		
+CD11b|CD18	CD11b	CD18	0.997	0.916	0.9	experimental	CPX-1826	R-HSA-202754				complex_subunit	Mac-1 (αMβ2)	30837997
+CD11b|CD19	CD11b	CD19	0.302	0.0	0.0							association		
+CD11b|CD29	CD11b	CD29	0.908	0.0	0.9	curated_db						physical_interaction		
+CD11b|CD36	CD11b	CD36	0.203	0.0	0.0							association		
+CD11b|CD41	CD11b	CD41	0.788	0.0	0.72	curated_db						physical_interaction		
+CD11b|CD45	CD11b	CD45	0.247	0.0	0.0							association		
+CD11b|CD45RA	CD11b	CD45RA	0.247	0.0	0.0							association		
+CD11b|CD45RB	CD11b	CD45RB	0.247	0.0	0.0							association		
+CD11b|CD45RO	CD11b	CD45RO	0.247	0.0	0.0							association		
+CD11b|CD49d	CD11b	CD49d	0.783	0.0	0.72	curated_db						physical_interaction		
+CD11b|CD49e	CD11b	CD49e	0.9	0.0	0.9	curated_db						physical_interaction		
+CD11b|CD62P	CD11b	CD62P	0.279	0.0	0.0							association		
+CD11b|CD90	CD11b	CD90	0.954	0.0	0.9	curated_db			P04216	integrin_aMb2_complex	Adhesion-Adhesion	adhesion		
+CD11b|DC-SIGN	CD11b	DC-SIGN	0.451	0.0	0.0							association		
+CD11b|Dectin-1	CD11b	Dectin-1	0.205	0.0	0.0							association		
+CD11b|ICAM-1	CD11b	ICAM-1	0.997	0.919	0.9	experimental			P05362	integrin_aMb2_complex	Ligand-Receptor	ligand_receptor		
+CD11b|ICAM-2	CD11b	ICAM-2	0.945	0.0	0.9	curated_db						physical_interaction		
+CD11c|CD18	CD11c	CD18	0.999	0.994	0.9	experimental	CPX-1827	R-HSA-202765				complex_subunit	CR4 (αXβ2)	30837997
+CD11c|CD19	CD11c	CD19	0.195	0.0	0.0							association		
+CD11c|CD29	CD11c	CD29	0.902	0.0	0.9	curated_db		R-HSA-2681747				physical_interaction		
+CD11c|CD41	CD11c	CD41	0.72	0.0	0.72	curated_db						physical_interaction		
+CD11c|CD45	CD11c	CD45	0.277	0.0	0.0							association		
+CD11c|CD45RA	CD11c	CD45RA	0.277	0.0	0.0							association		
+CD11c|CD45RB	CD11c	CD45RB	0.277	0.0	0.0							association		
+CD11c|CD45RO	CD11c	CD45RO	0.277	0.0	0.0							association		
+CD11c|CD49d	CD11c	CD49d	0.736	0.0	0.72	curated_db						physical_interaction		
+CD11c|CD49e	CD11c	CD49e	0.9	0.0	0.9	curated_db						physical_interaction		
+CD11c|CD8	CD11c	CD8	0.362	0.0	0.0							association		
+CD11c|CD90	CD11c	CD90	0.603	0.428	0.0	experimental			P04216	integrin_aXb2_complex	Adhesion-Adhesion	adhesion		
+CD11c|ICAM-1	CD11c	ICAM-1	0.9	0.826	0.0	experimental			P05362	integrin_aXb2_complex	Ligand-Receptor	ligand_receptor		
+CD123|CD25	CD123	CD25						R-HSA-913378				association		
+CD123|CD4	CD123	CD4	0.221	0.0	0.0							association		
+CD127|CD25	CD127	CD25	0.931	0.0	0.9	curated_db						physical_interaction		
+CD127|CD4	CD127	CD4	0.401	0.0	0.4	curated_db		R-HSA-8866238				physical_interaction		
+CD127|CD71	CD127	CD71	0.4	0.0	0.4	curated_db		R-HSA-8866238				physical_interaction		
+CD127|c-kit	CD127	c-kit	0.457	0.457	0.0	experimental						physical_interaction		
+CD138|CD29	CD138	CD29	0.5	0.0	0.5	curated_db		R-HSA-2731084				physical_interaction		
+CD138|CD31	CD138	CD31	0.424	0.224	0.0							association		
+CD138|CD44	CD138	CD44	0.27	0.0	0.0							association		
+CD138|CD9	CD138	CD9	0.456	0.456	0.0	experimental						physical_interaction		
+CD13|CD16	CD13	CD16	0.334	0.0	0.0							association		
+CD13|CD7	CD13	CD7	0.202	0.0	0.0							association		
+CD13|CD81	CD13	CD81	0.471	0.471	0.0	experimental						physical_interaction		
+CD13|c-kit	CD13	c-kit	0.156	0.0	0.0							association		
+CD141|CD18	CD141	CD18	0.207	0.0	0.0							association		
+CD141|CD93	CD141	CD93	0.206	0.0	0.0							association		
+CD14|CD18	CD14	CD18	0.5	0.0	0.5	curated_db		R-HSA-2559438				physical_interaction		
+CD14|CD33	CD14	CD33	0.224	0.224	0.0							association		
+CD14|CD36	CD14	CD36						R-HSA-166062				association		
+CD150|CD45	CD150	CD45	0.457	0.457	0.0	experimental						physical_interaction		
+CD150|CD45RA	CD150	CD45RA	0.457	0.457	0.0	experimental						physical_interaction		
+CD150|CD45RB	CD150	CD45RB	0.457	0.457	0.0	experimental						physical_interaction		
+CD150|CD45RO	CD150	CD45RO	0.457	0.457	0.0	experimental						physical_interaction		
+CD150|CD48	CD150	CD48	0.239	0.0	0.0							association		
+CD150|SLAMF6	CD150	SLAMF6	0.521	0.0	0.0							association		
+CD161|CD48	CD161	CD48	0.206	0.0	0.0							association		
+CD161|CD69	CD161	CD69	0.206	0.0	0.0							association		
+CD161|NKG2D	CD161	NKG2D	0.9	0.0	0.9	curated_db						physical_interaction		
+CD161|PD-L1	CD161	PD-L1	0.206	0.0	0.0							association		
+CD162|CD18	CD162	CD18	0.282	0.0	0.0							association		
+CD162|CD40L	CD162	CD40L	0.435	0.0	0.0							association		
+CD162|CD43	CD162	CD43						R-HSA-2870225				association		
+CD162|CD44	CD162	CD44	0.234	0.0	0.0			R-HSA-2870225				association		
+CD162|CD62P	CD162	CD62P	0.999	0.999	0.9	experimental		R-HSA-202776	Q14242	P16109	Ligand-Receptor	ligand_receptor		
+CD162|ICAM-1	CD162	ICAM-1	0.502	0.0	0.0							association		
+CD162|VISTA	CD162	VISTA	0.282	0.0	0.0							association		
+CD163|CD36	CD163	CD36	0.528	0.0	0.0							association		
+CD163|CD64	CD163	CD64	0.403	0.403	0.0	experimental						physical_interaction		
+CD169|CD22	CD169	CD22						R-HSA-5685595				association		
+CD169|CD33	CD169	CD33						R-HSA-5685595				association		
+CD169|CD36	CD169	CD36	0.206	0.0	0.0							association		
+CD169|CD43	CD169	CD43	0.958	0.466	0.9	experimental			P16150	Q9BZZ2	Ligand-Receptor	ligand_receptor		
+CD169|Siglec-7	CD169	Siglec-7						R-HSA-5685595				association		
+CD169|Siglec-9	CD169	Siglec-9						R-HSA-5685595				association		
+CD16|CD18	CD16	CD18	0.279	0.0	0.0							association		
+CD16|CD19	CD16	CD19	0.315	0.0	0.0							association		
+CD16|CD20	CD16	CD20						R-HSA-9992159				association		
+CD16|CD32	CD16	CD32	0.172	0.0	0.0			R-HSA-198877				association		
+CD16|CD33	CD16	CD33	0.463	0.0	0.0							association		
+CD16|CD38	CD16	CD38	0.538	0.508	0.0	experimental						physical_interaction		
+CD16|CD64	CD16	CD64	0.704	0.61	0.0	experimental		R-HSA-2029128				physical_interaction		
+CD16|CD81	CD16	CD81	0.278	0.0	0.0							association		
+CD18|CD27	CD18	CD27	0.206	0.0	0.0							association		
+CD18|CD29	CD18	CD29	0.916	0.0	0.9	curated_db						physical_interaction		
+CD18|CD31	CD18	CD31	0.206	0.0	0.0							association		
+CD18|CD40L	CD18	CD40L	0.382	0.0	0.0							association		
+CD18|CD41	CD18	CD41	0.85	0.0	0.72	curated_db						physical_interaction		
+CD18|CD49d	CD18	CD49d	0.804	0.0	0.72	curated_db						physical_interaction		
+CD18|CD49e	CD18	CD49e	0.912	0.0	0.9	curated_db						physical_interaction		
+CD18|CD53	CD18	CD53	0.204	0.0	0.0							association		
+CD18|CD58	CD18	CD58	0.2	0.0	0.0							association		
+CD18|CD62P	CD18	CD62P	0.45	0.0	0.0							association		
+CD18|CD81	CD18	CD81	0.206	0.0	0.0							association		
+CD18|CD90	CD18	CD90	0.925	0.0	0.9	curated_db			P04216	integrin_aMb2_complex	Adhesion-Adhesion	adhesion		
+CD18|DC-SIGN	CD18	DC-SIGN	0.198	0.0	0.0							association		
+CD18|DNAM-1	CD18	DNAM-1	0.491	0.457	0.0	experimental						physical_interaction		
+CD18|ICAM-1	CD18	ICAM-1	0.999	0.975	0.9	experimental		R-HSA-198200	P05362	integrin_aLb2_complex	Ligand-Receptor	ligand_receptor		
+CD18|ICAM-2	CD18	ICAM-2	0.974	0.0	0.9	curated_db		R-HSA-198200	P13598	integrin_aLb2_complex	Ligand-Receptor	ligand_receptor		
+CD18|ICAM-3	CD18	ICAM-3	0.981	0.712	0.9	experimental		R-HSA-198200	P32942	integrin_aLb2_complex	Ligand-Receptor	ligand_receptor		
+CD19|CD2	CD19	CD2	0.204	0.0	0.0							association		
+CD19|CD21	CD19	CD21	0.99	0.92	0.5	experimental		R-HSA-8853254				complex_subunit	CD19–CD21–CD81	7542009;33446559
+CD19|CD22	CD19	CD22	0.671	0.457	0.0	experimental						physical_interaction		
+CD19|CD32	CD19	CD32	0.203	0.0	0.0							association		
+CD19|CD4	CD19	CD4	0.409	0.0	0.0							association		
+CD19|CD45	CD19	CD45	0.367	0.0	0.0							association		
+CD19|CD45RA	CD19	CD45RA	0.367	0.0	0.0							association		
+CD19|CD45RB	CD19	CD45RB	0.367	0.0	0.0							association		
+CD19|CD45RO	CD19	CD45RO	0.367	0.0	0.0							association		
+CD19|CD5	CD19	CD5	0.178	0.0	0.0							association		
+CD19|CD56	CD19	CD56	0.231	0.0	0.0							association		
+CD19|CD79a	CD19	CD79a	0.703	0.457	0.0	experimental						physical_interaction		
+CD19|CD8	CD19	CD8	0.256	0.0	0.0							association		
+CD19|CD81	CD19	CD81	0.998	0.918	0.9	experimental		R-HSA-198931				complex_subunit	CD19–CD21–CD81	7542009;33446559
+CD19|CD82	CD19	CD82	0.96	0.949	0.0	experimental						physical_interaction		
+CD19|CD9	CD19	CD9	0.867	0.802	0.0	experimental						physical_interaction		
+CD19|IgD	CD19	IgD	0.224	0.224	0.0							association		
+CD19|NKp46	CD19	NKp46	0.204	0.0	0.0							association		
+CD1a|CD1b	CD1a	CD1b	0.635	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1a|CD1c	CD1a	CD1c	0.635	0.0	0.5	curated_db		R-HSA-8848850				physical_interaction		
+CD1a|CD1d	CD1a	CD1d	0.5	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1a|CD3e	CD1a	CD3e	0.5	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1a|HLA-DQ	CD1a	HLA-DQ	0.178	0.178	0.0							association		
+CD1a|TCRab	CD1a	TCRab						R-HSA-8850222				association		
+CD1b|CD1c	CD1b	CD1c	0.635	0.0	0.5	curated_db		R-HSA-8848850				physical_interaction		
+CD1b|CD1d	CD1b	CD1d	0.5	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1b|CD3e	CD1b	CD3e	0.531	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1b|HLA-ABC	CD1b	HLA-ABC	0.319	0.319	0.0							association		
+CD1b|TCRab	CD1b	TCRab						R-HSA-8850222				association		
+CD1c|CD1d	CD1c	CD1d	0.5	0.0	0.5	curated_db		R-HSA-8848850				physical_interaction		
+CD1c|CD2	CD1c	CD2	0.217	0.0	0.0							association		
+CD1c|CD3e	CD1c	CD3e	0.5	0.0	0.5	curated_db		R-HSA-8848850				physical_interaction		
+CD1c|TCRab	CD1c	TCRab						R-HSA-8848850				association		
+CD1d|CD3e	CD1d	CD3e	0.5	0.0	0.5	curated_db		R-HSA-8850222				physical_interaction		
+CD1d|CD45	CD1d	CD45	0.457	0.457	0.0	experimental						physical_interaction		
+CD1d|CD45RA	CD1d	CD45RA	0.457	0.457	0.0	experimental						physical_interaction		
+CD1d|CD45RB	CD1d	CD45RB	0.457	0.457	0.0	experimental						physical_interaction		
+CD1d|CD45RO	CD1d	CD45RO	0.457	0.457	0.0	experimental						physical_interaction		
+CD1d|NKG2D	CD1d	NKG2D	0.208	0.0	0.0							association		
+CD1d|TCRab	CD1d	TCRab						R-HSA-8850222				association		
+CD200|CD45	CD200	CD45	0.381	0.0	0.0							association		
+CD200|CD45RA	CD200	CD45RA	0.381	0.0	0.0							association		
+CD200|CD45RB	CD200	CD45RB	0.381	0.0	0.0							association		
+CD200|CD45RO	CD200	CD45RO	0.381	0.0	0.0							association		
+CD206|CD44	CD206	CD44	0.334	0.0	0.0							association		
+CD206|CD45	CD206	CD45	0.644	0.466	0.0	experimental			P08575	P22897	Receptor-Receptor	receptor_receptor		
+CD206|CD45RA	CD206	CD45RA	0.644	0.466	0.0	experimental			P08575	P22897	Receptor-Receptor	receptor_receptor		
+CD206|CD45RB	CD206	CD45RB	0.644	0.466	0.0	experimental			P08575	P22897	Receptor-Receptor	receptor_receptor		
+CD206|CD45RO	CD206	CD45RO	0.644	0.466	0.0	experimental			P08575	P22897	Receptor-Receptor	receptor_receptor		
+CD206|CD64	CD206	CD64						R-HSA-1236923				association		
+CD20|CD40	CD20	CD40	0.461	0.457	0.0	experimental						physical_interaction		
+CD20|HLA-DR	CD20	HLA-DR	0.577	0.577	0.0	experimental						physical_interaction		
+CD20|HLA-DR-DP-DQ	CD20	HLA-DR-DP-DQ	0.577	0.577	0.0	experimental						physical_interaction		
+CD20|IgD	CD20	IgD	0.224	0.224	0.0							association		
+CD21|CD32	CD21	CD32						R-HSA-9940538				association		
+CD21|CD79a	CD21	CD79a						R-HSA-9940538				association		
+CD21|CD81	CD21	CD81	0.928	0.457	0.5	experimental		R-HSA-8853254				complex_subunit	CD19–CD21–CD81	7542009;33446559
+CD21|CD82	CD21	CD82	0.207	0.0	0.0							association		
+CD21|CR1	CD21	CR1	0.457	0.457	0.0	experimental		R-HSA-9940538				physical_interaction		
+CD22|CD33	CD22	CD33						R-HSA-5685595				association		
+CD22|CD45	CD22	CD45	0.993	0.802	0.9	experimental			P08575	P20273	Receptor-Receptor	receptor_receptor		
+CD22|CD45RA	CD22	CD45RA	0.993	0.802	0.9	experimental			P08575	P20273	Receptor-Receptor	receptor_receptor		
+CD22|CD45RB	CD22	CD45RB	0.993	0.802	0.9	experimental			P08575	P20273	Receptor-Receptor	receptor_receptor		
+CD22|CD45RO	CD22	CD45RO	0.993	0.802	0.9	experimental			P08575	P20273	Receptor-Receptor	receptor_receptor		
+CD22|CD79a	CD22	CD79a	0.529	0.0	0.5	curated_db		R-HSA-5690660				physical_interaction		
+CD22|CD81	CD22	CD81	0.244	0.0	0.0							association		
+CD22|IgD	CD22	IgD	0.5	0.0	0.5	curated_db						physical_interaction		
+CD22|Siglec-7	CD22	Siglec-7						R-HSA-5685595				association		
+CD22|Siglec-9	CD22	Siglec-9						R-HSA-5685595				association		
+CD24|CD62P	CD24	CD62P	0.923	0.771	0.0	experimental			P25063	P16109	Ligand-Receptor	ligand_receptor		
+CD24|LILRB1	CD24	LILRB1	0.336	0.0	0.0							association		
+CD24|PD-1	CD24	PD-1	0.209	0.0	0.0							association		
+CD25|GITR	CD25	GITR	0.181	0.0	0.0							association		
+CD25|ICAM-1	CD25	ICAM-1	0.457	0.457	0.0	experimental						physical_interaction		
+CD26|CD29	CD26	CD29	0.386	0.0	0.0							association		
+CD26|CD45	CD26	CD45	0.56	0.456	0.0	experimental						physical_interaction		
+CD26|CD45RA	CD26	CD45RA	0.56	0.456	0.0	experimental						physical_interaction		
+CD26|CD45RB	CD26	CD45RB	0.56	0.456	0.0	experimental						physical_interaction		
+CD26|CD45RO	CD26	CD45RO	0.56	0.456	0.0	experimental						physical_interaction		
+CD26|CD9	CD26	CD9	0.597	0.457	0.0	experimental						physical_interaction		
+CD27|CD28	CD27	CD28	0.231	0.0	0.0							association		
+CD27|CD40	CD27	CD40	0.399	0.0	0.0							association		
+CD27|CD40L	CD27	CD40L	0.338	0.0	0.0							association		
+CD27|CD48	CD27	CD48	0.183	0.0	0.0							association		
+CD27|CD59	CD27	CD59	0.467	0.467	0.0	experimental						physical_interaction		
+CD27|CD70	CD27	CD70	0.999	0.99	0.7	experimental		R-HSA-5669095	P32970	P26842	Ligand-Receptor	ligand_receptor		
+CD27|CD80	CD27	CD80	0.518	0.0	0.0							association		
+CD27|CD86	CD27	CD86	0.575	0.0	0.0							association		
+CD28|CD4	CD28	CD4	0.289	0.0	0.0							association		
+CD28|CD40	CD28	CD40	0.716	0.0	0.0							association		
+CD28|CD40L	CD28	CD40L	0.519	0.0	0.0							association		
+CD28|CD5	CD28	CD5	0.249	0.0	0.0							association		
+CD28|CD58	CD28	CD58	0.336	0.0	0.0							association		
+CD28|CD70	CD28	CD70	0.569	0.0	0.0							association		
+CD28|CD8	CD28	CD8	0.393	0.0	0.0							association		
+CD28|CD80	CD28	CD80	0.999	0.977	0.9	experimental		R-HSA-388765	P33681	P10747	Ligand-Receptor	ligand_receptor		
+CD28|CD82	CD28	CD82	0.206	0.0	0.0							association		
+CD28|CD86	CD28	CD86	0.999	0.966	0.9	experimental		R-HSA-388765	P42081	P10747	Ligand-Receptor	ligand_receptor		
+CD28|CTLA-4	CD28	CTLA-4	0.765	0.145	0.0							association		
+CD28|ICAM-1	CD28	ICAM-1	0.417	0.0	0.0							association		
+CD28|ICOS	CD28	ICOS	0.446	0.0	0.0							association		
+CD28|OX40	CD28	OX40	0.333	0.0	0.0							association		
+CD28|PD-L1	CD28	PD-L1	0.537	0.0	0.0							association		
+CD28|PD-L2	CD28	PD-L2	0.203	0.0	0.0							association		
+CD298|CD49e	CD298	CD49e	0.29	0.29	0.0							association		
+CD298|CD9	CD298	CD9	0.456	0.456	0.0	experimental						physical_interaction		
+CD298|HLA-ABC	CD298	HLA-ABC	0.303	0.303	0.0							association		
+CD29|CD36	CD29	CD36	0.49	0.457	0.0	experimental						physical_interaction		
+CD29|CD40L	CD29	CD40L							P29965	integrin_a5b1_complex	Ligand-Receptor	ligand_receptor		
+CD29|CD41	CD29	CD41	0.825	0.0	0.8	curated_db		R-HSA-374579				physical_interaction		
+CD29|CD44	CD29	CD44	0.554	0.35	0.0							association		
+CD29|CD47	CD29	CD47	0.511	0.456	0.0	experimental		R-HSA-2426323				physical_interaction		
+CD29|CD49d	CD29	CD49d	0.999	0.99	0.9	experimental	CPX-1802	R-HSA-198199				complex_subunit	VLA-4 (α4β1)	12297042
+CD29|CD49e	CD29	CD49e	0.999	0.999	0.9	experimental	CPX-1794	R-HSA-202708				complex_subunit	VLA-5 (α5β1)	12297042
+CD29|CD56	CD29	CD56	0.457	0.457	0.0	experimental						physical_interaction		
+CD29|CD62P	CD29	CD62P	0.28	0.0	0.0							association		
+CD29|CD7	CD29	CD7	0.207	0.0	0.0							association		
+CD29|CD71	CD29	CD71						R-HSA-9013182				association		
+CD29|CD81	CD29	CD81	0.967	0.92	0.0	experimental						physical_interaction		
+CD29|CD9	CD29	CD9	0.995	0.993	0.0	experimental						physical_interaction		
+CD29|CD93	CD29	CD93	0.492	0.456	0.0	experimental						physical_interaction		
+CD29|CD98	CD29	CD98	0.457	0.457	0.0	experimental						physical_interaction		
+CD29|ICAM-1	CD29	ICAM-1	0.448	0.0	0.0							association		
+CD29|PD-L1	CD29	PD-L1	0.457	0.457	0.0	experimental						physical_interaction		
+CD29|TALLA	CD29	TALLA	0.456	0.456	0.0	experimental						physical_interaction		
+CD2|CD28	CD2	CD28	0.549	0.0	0.0							association		
+CD2|CD4	CD2	CD4	0.539	0.0	0.0							association		
+CD2|CD45	CD2	CD45	0.456	0.456	0.0	experimental						physical_interaction		
+CD2|CD45RA	CD2	CD45RA	0.456	0.456	0.0	experimental						physical_interaction		
+CD2|CD45RB	CD2	CD45RB	0.456	0.456	0.0	experimental						physical_interaction		
+CD2|CD45RO	CD2	CD45RO	0.456	0.456	0.0	experimental						physical_interaction		
+CD2|CD48	CD2	CD48	0.815	0.456	0.0	experimental						physical_interaction		
+CD2|CD5	CD2	CD5	0.595	0.457	0.0	experimental						physical_interaction		
+CD2|CD53	CD2	CD53	0.55	0.457	0.0	experimental						physical_interaction		
+CD2|CD58	CD2	CD58	0.999	0.99	0.9	experimental		R-HSA-202794	P19256	P06729	Ligand-Receptor	ligand_receptor		
+CD2|CD59	CD2	CD59	0.36	0.0	0.0							association		
+CD2|CD6	CD2	CD6	0.205	0.0	0.0							association		
+CD2|CD7	CD2	CD7	0.197	0.0	0.0							association		
+CD2|CD8	CD2	CD8	0.532	0.0	0.0							association		
+CD2|CD80	CD2	CD80	0.336	0.0	0.0							association		
+CD2|CD81	CD2	CD81	0.206	0.0	0.0							association		
+CD2|CD86	CD2	CD86	0.205	0.0	0.0							association		
+CD2|ICAM-1	CD2	ICAM-1	0.538	0.0	0.0							association		
+CD31|CD38	CD31	CD38	0.814	0.54	0.0	experimental			P16284	P28907	Receptor-Receptor	receptor_receptor		
+CD31|CD62P	CD31	CD62P	0.278	0.0	0.0							association		
+CD32|CD64	CD32	CD64	0.218	0.0	0.0							association		
+CD32|CD79a	CD32	CD79a						R-HSA-9940538				association		
+CD32|CR1	CD32	CR1						R-HSA-9940538				association		
+CD32|Dectin-1	CD32	Dectin-1	0.687	0.0	0.0							association		
+CD33|LAIR1	CD33	LAIR1	0.224	0.224	0.0							association		
+CD33|Siglec-7	CD33	Siglec-7						R-HSA-5685595				association		
+CD33|Siglec-9	CD33	Siglec-9						R-HSA-5685595				association		
+CD34|CD62P	CD34	CD62P	0.532	0.428	0.0	experimental			P28906	P16109	Ligand-Receptor	ligand_receptor		
+CD34|ICAM-1	CD34	ICAM-1	0.206	0.0	0.0							association		
+CD34|c-kit	CD34	c-kit	0.182	0.0	0.0							association		
+CD36|CD41	CD36	CD41	0.549	0.457	0.0	experimental						physical_interaction		
+CD36|CD47	CD36	CD47	0.684	0.0	0.0							association		
+CD36|CD9	CD36	CD9	0.457	0.457	0.0	experimental						physical_interaction		
+CD37|CD53	CD37	CD53	0.181	0.175	0.0							association		
+CD38|CD3e	CD38	CD3e	0.457	0.457	0.0	experimental						physical_interaction		
+CD39|CD73	CD39	CD73	0.422	0.0	0.0							association		
+CD39|CD80	CD39	CD80	0.204	0.0	0.0							association		
+CD39|CD86	CD39	CD86	0.209	0.0	0.0							association		
+CD3e|CD4	CD3e	CD4	0.905	0.0	0.9	curated_db		R-HSA-202154				physical_interaction		
+CD3e|CD6	CD3e	CD6	0.9	0.0	0.9	curated_db						physical_interaction		
+CD3e|CD8	CD3e	CD8	0.9	0.0	0.9	curated_db		R-HSA-198898				physical_interaction		
+CD3e|HLA-ABC	CD3e	HLA-ABC	0.726	0.476	0.5	experimental		R-HSA-198897				physical_interaction		
+CD3e|HLA-DQ	CD3e	HLA-DQ	0.5	0.0	0.5	curated_db		R-HSA-202154				physical_interaction		
+CD3e|HLA-DR	CD3e	HLA-DR	0.5	0.0	0.5	curated_db		R-HSA-202154				physical_interaction		
+CD3e|HLA-DR-DP-DQ	CD3e	HLA-DR-DP-DQ	0.5	0.0	0.5	curated_db		R-HSA-202154				physical_interaction		
+CD3e|NKp46	CD3e	NKp46	0.456	0.456	0.0	experimental						physical_interaction		
+CD3e|TCRVa7.2	CD3e	TCRVa7.2											αβTCR–CD3	31461748
+CD3e|TCRVb5	CD3e	TCRVb5											αβTCR–CD3	31461748
+CD3e|TCRVd2	CD3e	TCRVd2											γδTCR–CD3	38657677;39146975
+CD3e|TCRVg9	CD3e	TCRVg9											γδTCR–CD3	38657677;39146975
+CD3e|TCRab	CD3e	TCRab					CPX-6482;CPX-6581	R-HSA-202154				complex_subunit	αβTCR–CD3	31461748
+CD3e|TCRgd	CD3e	TCRgd					CPX-6582;CPX-6603					complex_subunit	γδTCR–CD3	38657677;39146975
+CD40L|CD41	CD40L	CD41	0.355	0.311	0.0							association		
+CD40L|CD49e	CD40L	CD49e	0.428	0.428	0.0	experimental			P29965	integrin_a5b1_complex	Ligand-Receptor	ligand_receptor		
+CD40L|CD62P	CD40L	CD62P	0.277	0.0	0.0							association		
+CD40L|CD70	CD40L	CD70	0.371	0.0	0.0							association		
+CD40L|CD80	CD40L	CD80	0.724	0.0	0.0							association		
+CD40L|CD86	CD40L	CD86	0.698	0.0	0.0							association		
+CD40L|ICOS	CD40L	ICOS	0.396	0.0	0.0							association		
+CD40L|OX40	CD40L	OX40	0.278	0.0	0.0							association		
+CD40|CD40L	CD40	CD40L	0.999	0.97	0.9	experimental		R-HSA-199402	P29965	P25942	Ligand-Receptor	ligand_receptor		
+CD40|CD44	CD40	CD44	0.205	0.0	0.0							association		
+CD40|CD62P	CD40	CD62P	0.476	0.0	0.0							association		
+CD40|CD70	CD40	CD70	0.292	0.0	0.0							association		
+CD40|CD80	CD40	CD80	0.498	0.0	0.0							association		
+CD40|CD86	CD40	CD86	0.368	0.0	0.0							association		
+CD40|CTLA-4	CD40	CTLA-4	0.378	0.0	0.0							association		
+CD40|ICAM-1	CD40	ICAM-1	0.326	0.0	0.0							association		
+CD40|ICOS	CD40	ICOS	0.532	0.0	0.0							association		
+CD40|OX40	CD40	OX40	0.408	0.0	0.0							association		
+CD41|CD49d	CD41	CD49d	0.72	0.0	0.72	curated_db						physical_interaction		
+CD41|CD49e	CD41	CD49e	0.72	0.0	0.72	curated_db		R-HSA-374579				physical_interaction		
+CD41|ICAM-1	CD41	ICAM-1	0.381	0.0	0.0							association		
+CD43|CD44	CD43	CD44	0.257	0.0	0.0			R-HSA-2870225				association		
+CD43|CD45	CD43	CD45	0.416	0.0	0.0							association		
+CD43|CD45RA	CD43	CD45RA	0.416	0.0	0.0							association		
+CD43|CD45RB	CD43	CD45RB	0.416	0.0	0.0							association		
+CD43|CD45RO	CD43	CD45RO	0.416	0.0	0.0							association		
+CD43|CD62P	CD43	CD62P	0.274	0.0	0.0							association		
+CD43|ICAM-1	CD43	ICAM-1	0.558	0.358	0.0				P05362	P16150	Adhesion-Adhesion	adhesion		
+CD43|Siglec-7	CD43	Siglec-7	0.285	0.0	0.0							association		
+CD44|CD45	CD44	CD45	0.602	0.456	0.0	experimental						physical_interaction		
+CD44|CD45RA	CD44	CD45RA	0.602	0.456	0.0	experimental						physical_interaction		
+CD44|CD45RB	CD44	CD45RB	0.602	0.456	0.0	experimental						physical_interaction		
+CD44|CD45RO	CD44	CD45RO	0.602	0.456	0.0	experimental						physical_interaction		
+CD44|CD49d	CD44	CD49d	0.591	0.456	0.0	experimental						physical_interaction		
+CD44|CD49e	CD44	CD49e	0.204	0.0	0.0							association		
+CD44|CD62P	CD44	CD62P	0.78	0.0	0.0							association		
+CD44|CD81	CD44	CD81	0.339	0.045	0.0							association		
+CD44|CD9	CD44	CD9	0.893	0.802	0.0	experimental						physical_interaction		
+CD44|CD90	CD44	CD90	0.169	0.0	0.0							association		
+CD44|CD98	CD44	CD98	0.797	0.783	0.0	experimental						physical_interaction		
+CD44|EpCAM	CD44	EpCAM	0.283	0.0	0.0							association		
+CD44|ICAM-1	CD44	ICAM-1	0.625	0.0	0.0							association		
+CD44|NKp46	CD44	NKp46	0.205	0.0	0.0							association		
+CD45RA|CD47	CD45RA	CD47	0.476	0.0	0.0							association		
+CD45RA|CD79a	CD45RA	CD79a	0.457	0.457	0.0	experimental						physical_interaction		
+CD45RA|CD8	CD45RA	CD8	0.508	0.508	0.0	experimental						physical_interaction		
+CD45RB|CD47	CD45RB	CD47	0.476	0.0	0.0							association		
+CD45RB|CD79a	CD45RB	CD79a	0.457	0.457	0.0	experimental						physical_interaction		
+CD45RB|CD8	CD45RB	CD8	0.508	0.508	0.0	experimental						physical_interaction		
+CD45RO|CD47	CD45RO	CD47	0.476	0.0	0.0							association		
+CD45RO|CD79a	CD45RO	CD79a	0.457	0.457	0.0	experimental						physical_interaction		
+CD45RO|CD8	CD45RO	CD8	0.508	0.508	0.0	experimental						physical_interaction		
+CD45|CD47	CD45	CD47	0.476	0.0	0.0							association		
+CD45|CD79a	CD45	CD79a	0.457	0.457	0.0	experimental						physical_interaction		
+CD45|CD8	CD45	CD8	0.508	0.508	0.0	experimental						physical_interaction		
+CD47|CD49e	CD47	CD49e						R-HSA-2426323				association		
+CD47|CD52	CD47	CD52	0.206	0.0	0.0							association		
+CD47|HLA-ABC	CD47	HLA-ABC	0.447	0.447	0.0	experimental						physical_interaction		
+CD47|LILRB1	CD47	LILRB1	0.325	0.0	0.0							association		
+CD48|CD58	CD48	CD58	0.28	0.0	0.0							association		
+CD48|CD94	CD48	CD94	0.333	0.0	0.0							association		
+CD48|DNAM-1	CD48	DNAM-1	0.281	0.0	0.0							association		
+CD48|NKG2D	CD48	NKG2D	0.28	0.0	0.0							association		
+CD48|SLAMF6	CD48	SLAMF6	0.292	0.0	0.0							association		
+CD48|TIM-3	CD48	TIM-3	0.205	0.0	0.0							association		
+CD49d|CD49e	CD49d	CD49e	0.916	0.0	0.9	curated_db						physical_interaction		
+CD49d|CD62P	CD49d	CD62P	0.206	0.0	0.0							association		
+CD49d|CD81	CD49d	CD81	0.55	0.457	0.0	experimental						physical_interaction		
+CD49d|ICAM-1	CD49d	ICAM-1	0.564	0.0	0.0							association		
+CD49e|CD9	CD49e	CD9	0.457	0.457	0.0	experimental						physical_interaction		
+CD4|CD40	CD4	CD40	0.203	0.0	0.0							association		
+CD4|CD40L	CD4	CD40L	0.352	0.0	0.0							association		
+CD4|CD45	CD4	CD45	0.623	0.508	0.0	experimental						physical_interaction		
+CD4|CD45RA	CD4	CD45RA	0.623	0.508	0.0	experimental						physical_interaction		
+CD4|CD45RB	CD4	CD45RB	0.623	0.508	0.0	experimental						physical_interaction		
+CD4|CD45RO	CD4	CD45RO	0.623	0.508	0.0	experimental						physical_interaction		
+CD4|CD5	CD4	CD5	0.276	0.0	0.0							association		
+CD4|CD56	CD4	CD56	0.239	0.0	0.0							association		
+CD4|CD6	CD4	CD6	0.903	0.0	0.9	curated_db						physical_interaction		
+CD4|CD64	CD4	CD64	0.213	0.0	0.0							association		
+CD4|CD71	CD4	CD71	0.431	0.0	0.4	curated_db		R-HSA-8866238				physical_interaction		
+CD4|CD8	CD4	CD8	0.969	0.0	0.9	curated_db						physical_interaction		
+CD4|CD80	CD4	CD80	0.164	0.0	0.0							association		
+CD4|CD81	CD4	CD81	0.603	0.457	0.0	experimental						physical_interaction		
+CD4|CD82	CD4	CD82	0.672	0.457	0.0	experimental						physical_interaction		
+CD4|CD9	CD4	CD9	0.279	0.0	0.0							association		
+CD4|CD90	CD4	CD90	0.196	0.0	0.0							association		
+CD4|HLA-DQ	CD4	HLA-DQ	0.906	0.0	0.9	curated_db		R-HSA-202154				physical_interaction		
+CD4|HLA-DR	CD4	HLA-DR	0.992	0.9	0.9	experimental		R-HSA-202154				physical_interaction		
+CD4|HLA-DR-DP-DQ	CD4	HLA-DR-DP-DQ	0.992	0.9	0.9	experimental		R-HSA-202154				physical_interaction		
+CD4|ICAM-1	CD4	ICAM-1	0.198	0.0	0.0							association		
+CD4|ICOS	CD4	ICOS	0.157	0.0	0.0							association		
+CD4|PD-L1	CD4	PD-L1	0.237	0.0	0.0							association		
+CD4|TCRab	CD4	TCRab						R-HSA-202154				association		
+CD53|CD81	CD53	CD81	0.457	0.457	0.0	experimental						physical_interaction		
+CD53|CD82	CD53	CD82	0.49	0.457	0.0	experimental						physical_interaction		
+CD53|CD9	CD53	CD9	0.492	0.457	0.0	experimental						physical_interaction		
+CD55|CD59	CD55	CD59	0.273	0.0	0.0							association		
+CD55|ICAM-1	CD55	ICAM-1	0.207	0.0	0.0							association		
+CD56|Siglec-9	CD56	Siglec-9	0.796	0.796	0.0	experimental						physical_interaction		
+CD58|CD59	CD58	CD59	0.206	0.0	0.0							association		
+CD58|CD80	CD58	CD80	0.797	0.0	0.0							association		
+CD58|CTLA-4	CD58	CTLA-4	0.203	0.0	0.0							association		
+CD58|ICAM-1	CD58	ICAM-1	0.801	0.0	0.0							association		
+CD59|CD8	CD59	CD8	0.456	0.456	0.0	experimental						physical_interaction		
+CD59|NKp30	CD59	NKp30	0.491	0.457	0.0	experimental						physical_interaction		
+CD59|NKp46	CD59	NKp46	0.492	0.457	0.0	experimental						physical_interaction		
+CD5|CD6	CD5	CD6	0.54	0.508	0.0	experimental						physical_interaction		
+CD5|CD72	CD5	CD72	0.764	0.508	0.0	experimental						physical_interaction		
+CD62P|ICAM-1	CD62P	ICAM-1	0.267	0.0	0.0							association		
+CD64|CD89	CD64	CD89	0.802	0.802	0.0	experimental						physical_interaction		
+CD64|NKp30	CD64	NKp30	0.5	0.0	0.5	curated_db		R-HSA-5685593				physical_interaction		
+CD64|NKp46	CD64	NKp46	0.5	0.0	0.5	curated_db		R-HSA-5685594				physical_interaction		
+CD6|CD8	CD6	CD8	0.906	0.0	0.9	curated_db						physical_interaction		
+CD70|CD80	CD70	CD80	0.201	0.0	0.0							association		
+CD70|GITR	CD70	GITR	0.28	0.0	0.0							association		
+CD70|ICOS	CD70	ICOS	0.423	0.0	0.0							association		
+CD70|NKG2D	CD70	NKG2D	0.206	0.0	0.0							association		
+CD70|OX40	CD70	OX40	0.557	0.0	0.0							association		
+CD70|TIM-3	CD70	TIM-3	0.202	0.0	0.0							association		
+CD71|CD81	CD71	CD81	0.471	0.471	0.0	experimental						physical_interaction		
+CD71|CD9	CD71	CD9	0.802	0.802	0.0	experimental						physical_interaction		
+CD79a|CR1	CD79a	CR1						R-HSA-9940538				association		
+CD79a|IgD	CD79a	IgD	0.4	0.0	0.4	curated_db						complex_subunit	IgD-BCR	36228656;24963139
+CD79a|IgM	CD79a	IgM											IgM-BCR	35981043;36228656
+CD7|c-kit	CD7	c-kit	0.22	0.0	0.0							association		
+CD80|CD86	CD80	CD86	0.992	0.61	0.9	experimental		R-HSA-388765				physical_interaction		
+CD80|CTLA-4	CD80	CTLA-4	0.999	0.999	0.7	experimental		R-HSA-388784	P33681	P16410	Ligand-Receptor	ligand_receptor		
+CD80|GITR	CD80	GITR	0.203	0.0	0.0							association		
+CD80|ICAM-1	CD80	ICAM-1	0.79	0.0	0.0							association		
+CD80|ICOS	CD80	ICOS	0.574	0.0	0.0							association		
+CD80|OX40	CD80	OX40	0.526	0.0	0.0							association		
+CD80|PD-1	CD80	PD-1	0.882	0.622	0.0	experimental						physical_interaction		
+CD80|PD-L1	CD80	PD-L1	0.999	0.999	0.0	experimental			Q9NZQ7	P33681	Ligand-Receptor	complex_subunit	PD-L1–CD80 (cis)	31000591;31757674
+CD80|PD-L2	CD80	PD-L2	0.52	0.0	0.0							association		
+CD80|TIGIT	CD80	TIGIT	0.409	0.0	0.0							association		
+CD80|TIM-3	CD80	TIM-3	0.514	0.0	0.0							association		
+CD81|CD82	CD81	CD82	0.68	0.457	0.0	experimental						physical_interaction		
+CD81|CD9	CD81	CD9	0.999	0.999	0.0	experimental						physical_interaction		
+CD81|ICAM-1	CD81	ICAM-1	0.294	0.0	0.0							association		
+CD81|c-kit	CD81	c-kit	0.457	0.457	0.0	experimental						physical_interaction		
+CD82|CD9	CD82	CD9	0.649	0.457	0.0	experimental						physical_interaction		
+CD82|HLA-DR	CD82	HLA-DR	0.457	0.457	0.0	experimental						physical_interaction		
+CD82|HLA-DR-DP-DQ	CD82	HLA-DR-DP-DQ	0.457	0.457	0.0	experimental						physical_interaction		
+CD86|CTLA-4	CD86	CTLA-4	0.999	0.997	0.7	experimental		R-HSA-388784	P42081	P16410	Ligand-Receptor	ligand_receptor		
+CD86|GITR	CD86	GITR	0.205	0.0	0.0							association		
+CD86|ICOS	CD86	ICOS	0.582	0.0	0.0							association		
+CD86|NKG2D	CD86	NKG2D	0.207	0.0	0.0							association		
+CD86|OX40	CD86	OX40	0.5	0.0	0.0							association		
+CD86|PD-1	CD86	PD-1	0.67	0.0	0.0							association		
+CD86|PD-L1	CD86	PD-L1	0.528	0.0	0.0							association		
+CD86|PD-L2	CD86	PD-L2	0.275	0.0	0.0							association		
+CD86|TIGIT	CD86	TIGIT	0.386	0.0	0.0							association		
+CD86|TIM-3	CD86	TIM-3	0.504	0.0	0.0							association		
+CD8|CD80	CD8	CD80	0.248	0.0	0.0							association		
+CD8|CD81	CD8	CD81	0.212	0.0	0.0							association		
+CD8|CD82	CD8	CD82	0.281	0.0	0.0							association		
+CD8|CD9	CD8	CD9	0.279	0.0	0.0							association		
+CD8|CD90	CD8	CD90	0.199	0.0	0.0							association		
+CD8|HLA-ABC	CD8	HLA-ABC	0.993	0.911	0.9	experimental		R-HSA-198897				physical_interaction		
+CD8|HLA-DQ	CD8	HLA-DQ	0.553	0.553	0.0	experimental						physical_interaction		
+CD8|HLA-DR-DP-DQ	CD8	HLA-DR-DP-DQ	0.553	0.553	0.0	experimental						physical_interaction		
+CD8|ICAM-1	CD8	ICAM-1	0.194	0.0	0.0							association		
+CD8|PD-L1	CD8	PD-L1	0.33	0.0	0.0							association		
+CD8|TCRab	CD8	TCRab						R-HSA-198898				association		
+CD94|DNAM-1	CD94	DNAM-1	0.247	0.0	0.0							association		
+CD94|HLA-ABC	CD94	HLA-ABC	0.594	0.108	0.0							association		
+CD94|NKG2A	CD94	NKG2A	0.999	0.999	0.8	experimental	CPX-2502	R-HSA-198914				complex_subunit	CD94/NKG2A	8943374
+CD94|NKG2C	CD94	NKG2C	0.999	0.995	0.9	experimental	CPX-5901	R-HSA-2326783				complex_subunit	CD94/NKG2C	8943374
+CD94|NKG2D	CD94	NKG2D	0.611	0.0	0.4	curated_db		R-HSA-210250				physical_interaction		
+CD9|CD98	CD9	CD98	0.802	0.802	0.0	experimental						physical_interaction		
+CD9|HLA-ABC	CD9	HLA-ABC	0.456	0.456	0.0	experimental						physical_interaction		
+CD9|HLA-DR	CD9	HLA-DR	0.456	0.456	0.0	experimental						physical_interaction		
+CD9|ICAM-1	CD9	ICAM-1	0.213	0.0	0.0							association		
+CD9|c-kit	CD9	c-kit	0.457	0.457	0.0	experimental						physical_interaction		
+CTLA-4|GITR	CTLA-4	GITR	0.195	0.0	0.0							association		
+CTLA-4|ICAM-1	CTLA-4	ICAM-1	0.207	0.0	0.0							association		
+CTLA-4|ICOS	CTLA-4	ICOS	0.372	0.0	0.0							association		
+CTLA-4|PD-1	CTLA-4	PD-1	0.671	0.0	0.0							association		
+CTLA-4|PD-L1	CTLA-4	PD-L1	0.913	0.622	0.0	experimental						physical_interaction		
+CTLA-4|PD-L2	CTLA-4	PD-L2	0.748	0.0	0.0							association		
+CTLA-4|c-kit	CTLA-4	c-kit	0.518	0.518	0.0	experimental						physical_interaction		
+DC-SIGN|ICAM-1	DC-SIGN	ICAM-1	0.196	0.0	0.0							association		
+DC-SIGN|ICAM-2	DC-SIGN	ICAM-2	0.938	0.0	0.9	curated_db		R-HSA-5621570	P13598	Q9NNX6	Ligand-Receptor	ligand_receptor		
+DC-SIGN|ICAM-3	DC-SIGN	ICAM-3	0.989	0.358	0.9	curated_db		R-HSA-5621572	P32942	Q9NNX6	Ligand-Receptor	ligand_receptor		
+DNAM-1|SLAMF6	DNAM-1	SLAMF6	0.271	0.0	0.0							association		
+DNAM-1|TIGIT	DNAM-1	TIGIT	0.669	0.508	0.0	experimental						physical_interaction		
+EpCAM|SLAMF7	EpCAM	SLAMF7	0.205	0.0	0.0							association		
+GITR|PD-L1	GITR	PD-L1	0.188	0.0	0.0							association		
+HLA-ABC|HLA-DQ	HLA-ABC	HLA-DQ	0.836	0.66	0.54	experimental						physical_interaction		
+HLA-ABC|HLA-DR	HLA-ABC	HLA-DR	0.753	0.108	0.72	curated_db						physical_interaction		
+HLA-ABC|HLA-DR-DP-DQ	HLA-ABC	HLA-DR-DP-DQ	0.757	0.168	0.72	curated_db						physical_interaction		
+HLA-ABC|KIR	HLA-ABC	KIR	0.872	0.831	0.0	experimental						physical_interaction		
+HLA-ABC|KIR2DL1	HLA-ABC	KIR2DL1	0.999	0.999	0.5	experimental		R-HSA-199560				physical_interaction		
+HLA-ABC|KIR2DL2/DL3	HLA-ABC	KIR2DL2/DL3	0.999	0.999	0.5	experimental		R-HSA-198909				physical_interaction		
+HLA-ABC|LILRB1	HLA-ABC	LILRB1	0.997	0.992	0.5	experimental		R-HSA-198896				physical_interaction		
+HLA-ABC|NKG2A	HLA-ABC	NKG2A	0.494	0.0	0.0							association		
+HLA-ABC|TCRab	HLA-ABC	TCRab						R-HSA-198897				association		
+HLA-DQ|TCRab	HLA-DQ	TCRab						R-HSA-202154				association		
+HLA-DR-DP-DQ|TCRab	HLA-DR-DP-DQ	TCRab						R-HSA-202154				association		
+HLA-DR|TCRab	HLA-DR	TCRab						R-HSA-202154				association		
+ICAM-1|ICAM-2	ICAM-1	ICAM-2	0.916	0.0	0.9	curated_db		R-HSA-198200				physical_interaction		
+ICAM-1|ICAM-3	ICAM-1	ICAM-3	0.919	0.0	0.9	curated_db		R-HSA-198200				physical_interaction		
+ICAM-1|NKG2D	ICAM-1	NKG2D	0.273	0.0	0.0							association		
+ICAM-2|ICAM-3	ICAM-2	ICAM-3	0.906	0.0	0.9	curated_db		R-HSA-198200				physical_interaction		
+ICOS|PD-L1	ICOS	PD-L1	0.378	0.0	0.0							association		
+ICOS|PD-L2	ICOS	PD-L2	0.423	0.0	0.0							association		
+KIR2DL1|KIR2DL2/DL3	KIR2DL1	KIR2DL2/DL3	0.98	0.811	0.9	experimental						physical_interaction		
+KIR|KIR2DL2/DL3	KIR	KIR2DL2/DL3	0.266	0.266	0.0							association		
+LILRB1|NKG2A	LILRB1	NKG2A	0.204	0.0	0.0							association		
+LILRB1|PD-L1	LILRB1	PD-L1	0.335	0.0	0.0							association		
+NKG2A|NKG2C	NKG2A	NKG2C	0.851	0.8	0.0	experimental						physical_interaction		
+NKG2A|PD-L1	NKG2A	PD-L1	0.336	0.0	0.0							association		
+NKG2A|PD-L2	NKG2A	PD-L2	0.206	0.0	0.0							association		
+NKG2C|NKG2D	NKG2C	NKG2D	0.4	0.0	0.4	curated_db		R-HSA-210250				physical_interaction		
+NKp30|NKp46	NKp30	NKp46	0.198	0.0	0.0							association		
+NKp30|PD-L1	NKp30	PD-L1	0.272	0.224	0.0							association		
+NKp30|SLAMF6	NKp30	SLAMF6	0.508	0.508	0.0	experimental						physical_interaction		
+NKp30|SLAMF7	NKp30	SLAMF7	0.508	0.508	0.0	experimental						physical_interaction		
+OX40|PD-L1	OX40	PD-L1	0.204	0.0	0.0							association		
+OX40|PD-L2	OX40	PD-L2	0.205	0.0	0.0							association		
+PD-1|PD-L1	PD-1	PD-L1	0.999	0.999	0.7	experimental		R-HSA-388800	Q9NZQ7	Q15116	Ligand-Receptor	ligand_receptor		
+PD-1|PD-L2	PD-1	PD-L2	0.999	0.997	0.7	experimental		R-HSA-388800	Q9BQ51	Q15116	Ligand-Receptor	ligand_receptor		
+PD-1|TIM-3	PD-1	TIM-3	0.189	0.0	0.0							association		
+PD-L1|PD-L2	PD-L1	PD-L2	0.989	0.973	0.0	experimental		R-HSA-388800				physical_interaction		
+PD-L1|Siglec-7	PD-L1	Siglec-7	0.198	0.0	0.0							association		
+PD-L1|TIGIT	PD-L1	TIGIT	0.534	0.0	0.0							association		
+PD-L1|TIM-3	PD-L1	TIM-3	0.658	0.0	0.0							association		
+PD-L1|VISTA	PD-L1	VISTA	0.204	0.0	0.0							association		
+PD-L2|TIGIT	PD-L2	TIGIT	0.346	0.0	0.0							association		
+PD-L2|TIM-3	PD-L2	TIM-3	0.516	0.0	0.0							association		
+Siglec-7|Siglec-9	Siglec-7	Siglec-9						R-HSA-5685595				association		
+TALLA|TIM-3	TALLA	TIM-3	0.568	0.568	0.0	experimental						physical_interaction		

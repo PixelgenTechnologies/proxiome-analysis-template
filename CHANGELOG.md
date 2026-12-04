@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Module `07` replaces GO Biological Process enrichment with enrichment of curated Proxiome Immuno 155 protein modules (`modules/protein_modules/`). Differential abundance is tested at the protein level and differential colocalization at the pair level (pairs within a module), against all features tested per cell type and contrast. Results report `top_marker_frac` to flag hits driven by a single marker.
+- Module `07` writes `annotated_significant_pairs.csv`: significant colocalization pairs with their modules, STRING physical-interaction evidence and curated complexes.
+
+### Removed
+
+- `clusterProfiler`, `org.Hs.eg.db` and `AnnotationDbi` dependencies (Docker image, README, DEVELOPERS), and the UniProt mapping step in module `07`.
+
 ## [0.8.2] 2026-11-23
 
 ### Added

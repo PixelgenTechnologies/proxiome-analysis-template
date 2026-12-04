@@ -1,0 +1,79 @@
+Activated DC surface programme		CD123	CD169	CD40	CD58	CD80	PD-L1	PD-L2
+Antigen presentation (CD1)		B2M	CD1a	CD1b	CD1c	CD1d
+Antigen presentation (MHC-I)		B2M	HLA-ABC
+Antigen presentation (MHC-II)		HLA-DQ	HLA-DR	HLA-DR-DP-DQ
+B cell activation (BCR co-receptor)		BAFF-R	CD19	CD21	CD22	CD72
+BCR complex & co-receptors		CD19	CD20	CD21	CD22	CD72	CD79a	CD81	IgD	IgM
+Checkpoint receptors		CTLA-4	PD-1	TIGIT	TIM-3
+Chemokine receptors		CCR1	CCR2	CCR3
+Co-stimulatory & checkpoint ligands		CD40	CD80	CD86	PD-L1	PD-L2
+Co-stimulatory receptors		4-1BB	CD27	CD28	CD40L	GITR	ICOS	OX40
+Complement receptors & regulators		CD21	CD55	CD59	CR1
+Cytotoxicity activating receptors		2B4	CD16	DNAM-1	GPR56	NKG2C	NKG2D	NKp30	NKp46	NKp80
+Cytotoxicity inhibitory receptors		KIR	KIR2DL1	KIR2DL2/DL3	KLRG1	LILRB1	NKG2A
+Fc receptors		CD16	CD32	CD64	CD89
+General leukocyte activation		CD25	CD38	CD69	CD71	HLA-DR
+Immune synapse organization		CD150	CD2	CD3e	CD5	CD6	SLAMF6
+Innate pattern recognition		CD14	CD141	CD169	CD180	CD302	CD371	DC-SIGN	Dectin-1
+Integrin-ICAM adhesion		CD11a	CD18	CD2	CD48	CD58	ICAM-1	ICAM-2	ICAM-3
+Interferon-inducible APC programme		CD40	CD64	HLA-DQ	HLA-DR	HLA-DR-DP-DQ	ICAM-1	PD-L1	PD-L2
+Interferon-inducible programme (broad)		B2M	CD38	CD80	CD86	Fas	HLA-ABC
+Isotype controls (negative control)		mIgG1	mIgG2a	mIgG2b
+Leukocyte integrins		CD103	CD11a	CD11b	CD11c	CD18	CD29	CD49d	CD49e
+MAIT & unconventional T		CD161	CD1d	CD26	TCRVa7.2
+Myeloid inflammatory activation		CCR2	CD11b	CD14	CD16	CD64
+NK dysfunction		CD57	KLRG1	NKG2A	TIGIT	TIM-3
+Nutrient uptake & metabolic activation		CD38	CD71	CD98
+Phagocytosis checkpoint ligands		CD200	CD24	CD31	CD47	LAIR1	VISTA
+Platelet & endothelial adhesion		CD29	CD31	CD36	CD41	CD62P	CD9
+SLAM family homotypic adhesion		2B4	CD150	CD48	CD84	Ly9	SLAMF6	SLAMF7
+Scavenger receptors		CD163	CD206	CD36
+Selectin & mucin trafficking		CD162	CD31	CD43	CD44	CD49d	CD56
+Siglecs		CD169	CD22	CD33	Siglec-7	Siglec-9
+Surface ectoenzymes & peptidases		ADAM10	CD10	CD13	CD26	CD39	CD73
+T cell co-stimulation (TNFRSF)		4-1BB	CD40L	GITR	ICOS	OX40
+T cell exhaustion		CD39	CTLA-4	PD-1	TIGIT	TIM-3
+TCR complex & co-receptors		CD3e	CD4	CD8	TCRab	TCRgd
+TNFRSF survival receptors		4-1BB	BAFF-R	BCMA	CD27	Fas	GITR	OX40
+Tetraspanins		CD37	CD53	CD81	CD82	CD9	TALLA
+Uropod & tissue retention		CD103	CD162	CD43	CD44	CD69	ICAM-3
+context: Antigen-presenting cell		CD1a	CD1b	CD1c	CD1d	CD40	CD80	CD86	HLA-DQ	HLA-DR	HLA-DR-DP-DQ	PD-L1	PD-L2
+context: B/plasma cell		BAFF-R	BCMA	CD138	CD180	CD19	CD20	CD21	CD22	CD24	CD72	CD79a	IgD	IgE	IgM
+context: Lymphocyte		CD150	CD200	CD27	CD69	CD70	CD73	Ly9	SLAMF6
+context: Myeloid		CCR1	CCR2	CCR3	CD10	CD11b	CD11c	CD123	CD13	CD14	CD163	CD169	CD206	CD302	CD32	CD33	CD36	CD371	CD64	CD66b	CD89	CD93	CR1	DC-SIGN	Dectin-1	LILRB1	Siglec-9	TIM-3	VISTA
+context: Pan-leukocyte		CD11a	CD162	CD18	CD277	CD37	CD38	CD39	CD43	CD44	CD45	CD45RA	CD45RB	CD45RO	CD48	CD49d	CD52	CD53	CD84	ICAM-3	LAIR1
+context: Platelet/endothelial		CD141	CD31	CD41	CD62P	CD9	ICAM-2
+context: Progenitor/non-immune		CD34	CD90	EpCAM	c-kit
+context: T cell		4-1BB	CD103	CD127	CD25	CD26	CD28	CD3e	CD4	CD40L	CD5	CD6	CD8	CTLA-4	GITR	ICOS	OX40	PD-1	TALLA	TCRVa7.2	TCRVb5	TCRVd2	TCRVg9	TCRab	TCRgd
+context: T/NK cytotoxic		2B4	CD16	CD161	CD2	CD56	CD57	CD7	CD94	DNAM-1	GPR56	KIR	KIR2DL1	KIR2DL2/DL3	KLRG1	NKG2A	NKG2C	NKG2D	NKp30	NKp46	NKp80	SLAMF7	Siglec-7	TIGIT
+context: Ubiquitous		ADAM10	B2M	CD29	CD298	CD47	CD49e	CD55	CD58	CD59	CD71	CD81	CD82	CD98	Fas	HLA-ABC	ICAM-1
+family: BCR complex & B-cell co-receptors		CD180	CD19	CD20	CD21	CD72	CD79a	IgD	IgE	IgM
+family: CD45 (PTPRC) isoforms		CD45	CD45RA	CD45RB	CD45RO
+family: Cell-cell adhesion (IgSF/CAM)		CD2	CD31	CD56	CD58	CD66b	CD90	EpCAM	ICAM-1	ICAM-2	ICAM-3
+family: Co-inhibitory checkpoints		CD200	CD47	CTLA-4	LAIR1	LILRB1	PD-1	PD-L1	PD-L2	TIGIT	TIM-3	VISTA
+family: Co-stimulation (CD28/B7, DNAM-1)		CD277	CD28	CD80	CD86	DNAM-1	ICOS
+family: Cytokine, chemokine & trafficking receptors		CCR1	CCR2	CCR3	CD123	CD127	CD25	CD69	GPR56	c-kit
+family: Ectoenzymes & nutrient transporters		ADAM10	CD10	CD13	CD26	CD298	CD38	CD39	CD71	CD73	CD98
+family: Fc receptors & complement regulators		CD141	CD16	CD32	CD55	CD59	CD64	CD89	CD93	CR1
+family: Integrins		CD103	CD11a	CD11b	CD11c	CD18	CD29	CD41	CD49d	CD49e
+family: MHC & antigen presentation		B2M	CD1a	CD1b	CD1c	CD1d	HLA-ABC	HLA-DQ	HLA-DR	HLA-DR-DP-DQ
+family: Myeloid PRR & scavenger receptors		CD14	CD163	CD206	CD302	CD36	CD371	DC-SIGN	Dectin-1
+family: NK receptors (KIR, NKG2/KLR, NCR)		CD161	CD94	KIR	KIR2DL1	KIR2DL2/DL3	KLRG1	NKG2A	NKG2C	NKG2D	NKp30	NKp46	NKp80
+family: SLAM family		2B4	CD150	CD48	CD84	Ly9	SLAMF6	SLAMF7
+family: Selectins, mucins & glycocalyx		CD138	CD162	CD24	CD34	CD43	CD44	CD52	CD57	CD62P
+family: Siglecs		CD169	CD22	CD33	Siglec-7	Siglec-9
+family: TCR complex & T-cell co-receptors		CD3e	CD4	CD5	CD6	CD7	CD8	TCRVa7.2	TCRVb5	TCRVd2	TCRVg9	TCRab	TCRgd
+family: TNF receptor superfamily & ligands		4-1BB	BAFF-R	BCMA	CD27	CD40	CD40L	CD70	Fas	GITR	OX40
+family: Tetraspanins		CD37	CD53	CD81	CD82	CD9	TALLA
+process: Adhesion & immune synapse		CD11a	CD18	CD2	CD29	CD41	CD49e	CD56	CD58	CD6	CD66b	CD90	EpCAM	ICAM-1	ICAM-2	ICAM-3
+process: Antigen presentation		B2M	CD1a	CD1b	CD1c	CD1d	CD277	HLA-ABC	HLA-DQ	HLA-DR	HLA-DR-DP-DQ
+process: Antigen recognition & TCR/BCR signalling		CD19	CD20	CD21	CD3e	CD4	CD45	CD45RA	CD45RB	CD45RO	CD5	CD79a	CD8	IgD	IgE	IgM	TCRVa7.2	TCRVb5	TCRVd2	TCRVg9	TCRab	TCRgd
+process: Co-inhibition & cell death		CD200	CD22	CD33	CD47	CD72	CTLA-4	Fas	LAIR1	LILRB1	PD-1	PD-L1	PD-L2	Siglec-7	Siglec-9	TIGIT	TIM-3	VISTA
+process: Co-stimulation & survival		4-1BB	BAFF-R	BCMA	CD150	CD27	CD28	CD40	CD40L	CD48	CD7	CD70	CD80	CD84	CD86	GITR	ICOS	Ly9	OX40	SLAMF6
+process: Complement, Fc & coagulation		CD11b	CD11c	CD141	CD16	CD32	CD55	CD59	CD64	CD89	CR1
+process: Cytokine & chemokine sensing		CCR1	CCR2	CCR3	CD123	CD127	CD25	c-kit
+process: Innate sensing & phagocytosis		CD14	CD163	CD169	CD180	CD206	CD302	CD371	CD93	DC-SIGN	Dectin-1
+process: Membrane organisation & glycocalyx		CD138	CD24	CD34	CD37	CD43	CD52	CD53	CD57	CD81	CD82	CD9	TALLA
+process: Metabolism & nutrient uptake		ADAM10	CD10	CD13	CD26	CD298	CD36	CD38	CD39	CD71	CD73	CD98
+process: Migration & tissue retention		CD103	CD162	CD31	CD44	CD49d	CD62P	CD69	GPR56
+process: NK & cytotoxic target recognition		2B4	CD161	CD94	DNAM-1	KIR	KIR2DL1	KIR2DL2/DL3	KLRG1	NKG2A	NKG2C	NKG2D	NKp30	NKp46	NKp80	SLAMF7

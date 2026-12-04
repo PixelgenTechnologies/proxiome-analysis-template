@@ -1,8 +1,10 @@
 # 7. Data interpretation
 
-**Module 07 — Data interpretation (optional).** Map differential markers and colocalization partners to UniProt IDs from the PNA assay metadata and run panel-aware term enrichment to aid biological interpretation. Skip this module if you do not need enrichment or annotation context. Run after module `03a` or `03b` has produced differential abundance and colocalization results. Requires PXL / panel data that include a `uniprot_id` column in the PNA assay feature metadata (e.g. Proxiome Immuno 155 v2).
+**Module 07 — Data interpretation (optional).** Test differential abundance and differential colocalization results for enrichment of curated protein modules built for the Proxiome Immuno 155 panel (e.g. *TCR complex & co-receptors*, *Leukocyte integrins*, *Tetraspanins*), and annotate each significant marker pair with known complexes and STRING physical interactions. Skip this module if you do not need enrichment or annotation context. Run after module `03a` or `03b` has produced differential abundance and colocalization results.
 
-> **Note:** Overrepresentation analysis on a ~155-protein panel has very low statistical power. Treat enrichment tables as exploratory context, not definitive pathway calls.
+The module database lives in `modules/protein_modules/` (see its `README.md`). Abundance results are tested at the protein level; colocalization results are tested at the **pair** level, so a module is enriched when pairs *within* it change more often than expected among all pairs tested.
+
+> **Note:** Pairs that share a protein are correlated, so a single strongly changing marker can make several modules significant. Check `top_marker_frac` (share of hit pairs containing the most frequent marker; 1 = a single marker drives the hit) before calling a module-level change. Treat enrichment tables as exploratory context.
 
 ```{r}
 #| label: module07_setup
@@ -11,10 +13,6 @@ library(here)
 here::i_am("modules/07_data_interpretation.qmd")
 
 source(here::here("modules", "common_setup.R"))
-
-if (!exists("pg_data", inherits = TRUE)) {
-  pg_data <- load_checkpoint("annotated_seurat_object.rds")
-}
 
 dir.create(
   here::here("results", "07_data_interpretation"),
@@ -27,7 +25,7 @@ dir.create(
 
 > **Decision checkpoint** (module 03 inputs and significance cutoffs)  
 > Set `stats_method` to `"cell_level"` (default; Wilcoxon from `03a_statistical_testing_cell_level.qmd`) or `"pseudobulk"` (limma from `03b_statistical_testing_pseudobulk.qmd`) to choose which results feed enrichment.  
-> Adjust `p_adj` and effect-size thresholds for differential abundance and colocalization. Protein sets are built for all cell types and contrasts present in those tables. Limma effect sizes are often smaller than cell-level Wilcoxon differences — consider relaxing thresholds when using `"pseudobulk"`.
+> Adjust `p_adj` and effect-size thresholds for differential abundance and colocalization, and `module_p_adj_threshold` for calling a module enriched. Enrichment is run for all cell types and contrasts present in those tables. Limma effect sizes are often smaller than cell-level Wilcoxon differences — consider relaxing thresholds when using `"pseudobulk"`.
 
 ```{r}
 #| label: module07_parameters
@@ -43,6 +41,9 @@ daa_effect_size_threshold <- 0.5 # minimum |difference|; 0 keeps all significant
 
 coloc_p_adj_threshold <- 0.05
 coloc_effect_size_threshold <- 0.25 # minimum |diff_median|; 0 keeps all significant pairs
+
+module_p_adj_threshold <- 0.05 # BH-adjusted p for a module to be reported as enriched
+min_module_size <- 3 # minimum tested proteins (abundance) or pairs (colocalization) per module
 ```
 
 ## 7.1. Load module 03 results
@@ -82,166 +83,131 @@ differential_abundance_analysis <- read_csv(daa_path, show_col_types = FALSE)
 differential_colocalization_analysis <- read_csv(coloc_path, show_col_types = FALSE)
 ```
 
-## 7.2. Build protein sets
+## 7.2. Load the protein module database
 
-Significant markers from differential abundance and unique markers from significant colocalization pairs are collected per cell type, contrast, and direction of change. Positive effect sizes (`difference` / `diff_median` > 0) are labeled `up` (higher in the target condition); negative values are labeled `down`. Enrichment is run separately for each direction.
+`abundance_sets.gmt` holds protein-level sets and `proximity.gmt` all within-module marker pairs (pairs of clones of the same protein, e.g. CD45 isoforms or the MHC-II antibodies, are excluded). `edges.tsv` holds per-pair evidence: STRING physical interactions and curated complexes. Panel markers are matched to database targets by name, else by CD antigen.
 
 ```{r}
-#| label: module07_build_protein_sets
+#| label: module07_load_module_db
 
-# 0-row schema used when a module 03 table is empty or has no columns.
-# bind_rows() of all-NULL limma fits writes a 0×0 CSV; filter(p_adj < ...)
-# would error on that object, so treat it as no significant markers and
-# fall through to the empty-set warning below.
-empty_protein_sets <- function() {
-  tibble(
-    source = character(),
-    group = character(),
-    target = character(),
-    direction = character(),
-    markers = list(),
-    n_markers = integer()
-  )
+module_db_dir <- here::here("modules", "protein_modules")
+
+read_gmt <- function(path) {
+  x <- strsplit(readLines(path), "\t", fixed = TRUE)
+  set_names(map(x, \(r) r[-(1:2)]), map_chr(x, 1))
 }
 
+module_markers <- read_tsv(
+  file.path(module_db_dir, "markers.tsv"),
+  col_types = cols(.default = "c")
+)
+module_sets <- list(
+  differential_abundance = read_gmt(file.path(module_db_dir, "abundance_sets.gmt")),
+  differential_colocalization = read_gmt(file.path(module_db_dir, "proximity.gmt"))
+)
+pair_evidence <- read_tsv(
+  file.path(module_db_dir, "edges.tsv"),
+  col_types = cols(.default = "c")
+)
+
+# Panel marker -> database target: exact target name, else CD antigen (case-insensitive).
+to_target <- function(x) {
+  key <- tolower(c(module_markers$target, module_markers$cd_antigen))
+  val <- c(module_markers$target, module_markers$target)
+  keep <- !is.na(key) & key != "" & !duplicated(key)
+  unname(set_names(val[keep], key[keep])[tolower(x)])
+}
+pair_key <- function(a, b) if_else(a < b, paste(a, b, sep = "|"), paste(b, a, sep = "|"))
+protein_group <- set_names(module_markers$protein_group, module_markers$target)
+```
+
+## 7.3. Collect tested markers and pairs
+
+Every marker (abundance) and marker pair (colocalization) tested in module 03 is kept per cell type and contrast; this is the background for enrichment. A feature is a hit when it passes the `p_adj` and effect-size thresholds. Positive effect sizes (`difference` / `diff_median` > 0) are labeled `up` (higher in the target condition); negative values are labeled `down`. Enrichment is run separately for each direction.
+
+```{r}
+#| label: module07_tested_features
+
+# A 0x0 table (e.g. all limma fits NULL) is treated as no tested features.
 has_diff_columns <- function(df, extra) {
   is.data.frame(df) && all(c("p_adj", "group", "target", extra) %in% names(df))
 }
 
-daa_sets <-
-  if (!has_diff_columns(
-    differential_abundance_analysis,
-    c("difference", "marker")
-  )) {
-    empty_protein_sets()
+empty_features <- tibble(
+  source = character(), group = character(), target = character(),
+  feature = character(), effect = double(), p_adj = double(), significant = logical()
+)
+
+daa_features <-
+  if (!has_diff_columns(differential_abundance_analysis, c("difference", "marker"))) {
+    empty_features
   } else {
     differential_abundance_analysis |>
-      filter(
-        p_adj < daa_p_adj_threshold,
-        abs(difference) >= daa_effect_size_threshold,
-        difference != 0
-      ) |>
-      mutate(direction = if_else(difference > 0, "up", "down")) |>
-      group_by(source = "differential_abundance", group, target, direction) |>
-      summarise(
-        markers = list(sort(unique(marker))),
-        n_markers = n_distinct(marker),
-        .groups = "drop"
+      transmute(
+        source = "differential_abundance", group, target,
+        feature = to_target(marker), effect = difference, p_adj,
+        significant = p_adj < daa_p_adj_threshold &
+          abs(difference) >= daa_effect_size_threshold & difference != 0
       )
   }
 
-coloc_sets <-
+coloc_features <-
   if (!has_diff_columns(
     differential_colocalization_analysis,
     c("diff_median", "marker_1", "marker_2")
   )) {
-    empty_protein_sets()
+    empty_features
   } else {
     differential_colocalization_analysis |>
-      filter(
-        p_adj < coloc_p_adj_threshold,
-        abs(diff_median) >= coloc_effect_size_threshold,
-        diff_median != 0
-      ) |>
-      mutate(direction = if_else(diff_median > 0, "up", "down")) |>
-      group_by(source = "differential_colocalization", group, target, direction) |>
-      summarise(
-        markers = list(sort(unique(c(marker_1, marker_2)))),
-        .groups = "drop"
-      ) |>
-      mutate(n_markers = map_int(markers, length))
+      mutate(m1 = to_target(marker_1), m2 = to_target(marker_2)) |>
+      filter(!is.na(m1), !is.na(m2), m1 != m2) |>
+      filter(protein_group[m1] != protein_group[m2]) |>
+      transmute(
+        source = "differential_colocalization", group, target,
+        feature = pair_key(m1, m2), effect = diff_median, p_adj,
+        significant = p_adj < coloc_p_adj_threshold &
+          abs(diff_median) >= coloc_effect_size_threshold & diff_median != 0
+      )
   }
 
-protein_sets <-
-  bind_rows(daa_sets, coloc_sets) |>
-  filter(n_markers > 0)
-
-if (nrow(protein_sets) == 0) {
-  warning(
-    "No protein sets passed the current thresholds. ",
-    "Relax p_adj / effect-size cutoffs or check module 03 outputs."
-  )
-} else {
-  print(
-    protein_sets |>
-      select(source, group, target, direction, n_markers) |>
-      arrange(source, group, target, direction)
-  )
-}
-```
-
-## 7.3. Map markers to UniProt IDs
-
-This step reads `uniprot_id` from the PNA assay feature metadata for every panel marker. When a marker maps to several accessions (semicolon-separated), each accession becomes its own row. The protein sets from section 7.2 are then annotated with those UniProt IDs. The set of all panel UniProt IDs is kept as `panel_uniprot_universe` for enrichment.
-
-```{r}
-#| label: module07_id_mapping
-
-pna_feature_meta <- pg_data[["PNA"]][[]]
-if (!"uniprot_id" %in% colnames(pna_feature_meta)) {
-  stop(
-    "Column 'uniprot_id' not found in PNA assay feature metadata.\n",
-    "Use a PXL / panel that includes UniProt IDs (e.g. Proxiome Immuno 155 v2)."
-  )
-}
-
-# Use the panel 'marker' column (meta rownames are not reliable on PNAAssay5).
-# Seurat stores feature names with '-' instead of '_'.
-marker_uniprot_map <-
-  pna_feature_meta |>
-  as_tibble(rownames = "marker") |>
-  select(marker, uniprot_id) |>
-  separate_rows(uniprot_id, sep = ";")
-
-panel_uniprot_universe <- sort(unique(marker_uniprot_map$uniprot_id))
-
-protein_sets <-
-  protein_sets |>
-  mutate(
-    uniprot_ids = map(
-      markers,
-      \(m) {
-        marker_uniprot_map |>
-          filter(marker %in% m) |>
-          pull(uniprot_id) |>
-          unique() |>
-          sort()
-      }
-    ),
-    n_uniprot = map_int(uniprot_ids, length)
-  )
-
-message(
-  "Mapped ", n_distinct(marker_uniprot_map$marker), " markers to ",
-  length(panel_uniprot_universe), " UniProt IDs"
+unmapped_markers <- setdiff(
+  c(
+    differential_abundance_analysis$marker,
+    differential_colocalization_analysis$marker_1,
+    differential_colocalization_analysis$marker_2
+  ),
+  c(module_markers$target, module_markers$cd_antigen)
 )
-if (nrow(protein_sets) > 0) {
-  print(
-    protein_sets |>
-      select(source, group, target, direction, n_markers, n_uniprot) |>
-      arrange(source, group, target, direction)
+if (length(unmapped_markers) > 0) {
+  message(
+    "Markers not in the module database (ignored): ",
+    paste(sort(unique(unmapped_markers)), collapse = ", ")
   )
 }
 
-write_csv(
-  protein_sets |>
-    mutate(
-      markers = map_chr(markers, paste, collapse = ";"),
-      uniprot_ids = map_chr(uniprot_ids, paste, collapse = ";")
-    ) |>
-    select(
-      source, group, target, direction,
-      n_markers, n_uniprot, markers, uniprot_ids
-    ),
-  here::here("results/07_data_interpretation/protein_sets.csv")
+tested_features <-
+  bind_rows(daa_features, coloc_features) |>
+  filter(!is.na(feature), !is.na(p_adj)) |>
+  arrange(p_adj) |>
+  distinct(source, group, target, feature, .keep_all = TRUE)
+
+print(
+  tested_features |>
+    group_by(source, group, target) |>
+    summarise(
+      n_tested = n(),
+      n_up = sum(significant & effect > 0),
+      n_down = sum(significant & effect < 0),
+      .groups = "drop"
+    )
 )
 ```
 
-## 7.4. GO Biological Process enrichment
+## 7.4. Protein module enrichment
 
-For each protein set (cell type × contrast × direction), UniProt IDs are tested for overrepresentation in GO Biological Process terms against the panel UniProt universe using a Fisher / hypergeometric test (`clusterProfiler::enricher`).
+For each cell type × contrast × direction, every module is tested for overrepresentation of hits with a one-sided Fisher test against all features tested in that cell type and contrast. Modules with fewer than `min_module_size` tested features are skipped. *p* values are BH-adjusted within each cell type × contrast × direction. `module_enrichment_all.csv` holds every tested module; `enrichment_results.csv` only those with `p.adjust < module_p_adj_threshold`.
 
-Plots: a term overview bar chart, then a term × marker map where each point marks membership, colored by condition effect size and sized by significance.
+Plots: a module overview bar chart, then a module × marker map where each point marks a marker in the module's hits, colored by condition effect size and sized by significance.
 
 ```{r}
 #| label: module07_enrichment
@@ -256,54 +222,61 @@ set_label <- function(group, target, source, direction) {
   paste(group, target, source, direction, sep = " | ")
 }
 
-go_ann <-
-  suppressMessages(
-    AnnotationDbi::select(
-      org.Hs.eg.db::org.Hs.eg.db,
-      keys = panel_uniprot_universe,
-      columns = c("GO", "ONTOLOGY"),
-      keytype = "UNIPROT"
+enrich_one_set <- function(cc, sets) {
+  map_dfr(names(sets), \(s) {
+    in_set <- cc$feature %in% sets[[s]]
+    n <- sum(in_set)
+    if (n < min_module_size) {
+      return(NULL)
+    }
+    hits <- cc$feature[in_set & cc$hit]
+    k <- length(hits)
+    markers <- table(unlist(strsplit(hits, "|", fixed = TRUE)))
+    tibble(
+      ID = s,
+      Description = s,
+      setSize = n,
+      Count = k,
+      pvalue = fisher.test(
+        matrix(c(k, n - k, sum(cc$hit) - k, nrow(cc) - n - sum(cc$hit) + k), 2),
+        alternative = "greater"
+      )$p.value,
+      top_marker = if (k > 0) names(which.max(markers)) else NA_character_,
+      top_marker_frac = if (k > 0) max(markers) / k else NA_real_,
+      geneID = paste(hits, collapse = "/")
     )
-  ) |>
-  as_tibble() |>
-  filter(ONTOLOGY == "BP", !is.na(GO)) |>
-  distinct(term = GO, gene = UNIPROT)
-
-term2name <-
-  clusterProfiler::go2term(unique(go_ann$term)) |>
-  as_tibble() |>
-  rename(term = go_id, name = Term)
-
-enrich_one_set <- function(ids) {
-  if (length(ids) < 2) {
-    return(NULL)
-  }
-  res <- tryCatch(
-    clusterProfiler::enricher(
-      gene = ids,
-      universe = panel_uniprot_universe,
-      TERM2GENE = go_ann,
-      TERM2NAME = term2name,
-      pvalueCutoff = 0.05,
-      qvalueCutoff = 0.2,
-      minGSSize = 2,
-      maxGSSize = 500
-    ),
-    error = function(e) NULL
-  )
-  if (is.null(res) || nrow(res) == 0) {
-    return(NULL)
-  }
-  as_tibble(as.data.frame(res))
+  })
 }
 
-enrichment_results <-
-  protein_sets |>
-  filter(n_uniprot >= 2) |>
-  mutate(enrich = map(uniprot_ids, enrich_one_set)) |>
-  filter(!map_lgl(enrich, is.null)) |>
+module_enrichment_all <-
+  tested_features |>
+  nest(.by = c(source, group, target)) |>
+  crossing(direction = c("up", "down")) |>
+  mutate(enrich = pmap(list(data, source, direction), \(cc, src, dir) {
+    cc$hit <- cc$significant & (if (dir == "up") cc$effect > 0 else cc$effect < 0)
+    enrich_one_set(cc, module_sets[[src]])
+  })) |>
   select(source, group, target, direction, enrich) |>
   unnest(enrich)
+
+if (nrow(module_enrichment_all) > 0) {
+  module_enrichment_all <-
+    module_enrichment_all |>
+    mutate(p.adjust = p.adjust(pvalue, "BH"), .by = c(source, group, target, direction), .after = pvalue) |>
+    arrange(source, group, target, direction, pvalue)
+}
+
+write_csv(
+  module_enrichment_all,
+  here::here("results/07_data_interpretation/module_enrichment_all.csv")
+)
+
+enrichment_results <-
+  if (nrow(module_enrichment_all) == 0) {
+    module_enrichment_all
+  } else {
+    module_enrichment_all |> filter(Count > 0, p.adjust < module_p_adj_threshold)
+  }
 
 write_csv(
   enrichment_results,
@@ -320,16 +293,11 @@ if (nrow(enrichment_results) == 0) {
     Description = character(),
     p.adjust = double(),
     Count = integer(),
-    uniprot_id = character(),
+    feature = character(),
     marker = character()
   )
-  message("No enriched GO BP terms found for the current protein sets.")
+  message("No enriched protein modules found for the current thresholds.")
 } else {
-  set_markers_long <-
-    protein_sets |>
-    select(source, group, target, direction, markers) |>
-    unnest_longer(markers, values_to = "marker")
-
   term_marker_hits <-
     enrichment_results |>
     select(
@@ -337,24 +305,16 @@ if (nrow(enrichment_results) == 0) {
       ID, Description, p.adjust, Count, geneID
     ) |>
     separate_rows(geneID, sep = "/") |>
-    rename(uniprot_id = geneID) |>
-    left_join(
-      marker_uniprot_map |> distinct(uniprot_id, marker),
-      by = "uniprot_id",
-      relationship = "many-to-many"
-    ) |>
-    # Keep only markers that belonged to this directed protein set (avoids
-    # pulling opposite-direction markers via shared UniProt IDs).
-    inner_join(
-      set_markers_long,
-      by = c("source", "group", "target", "direction", "marker")
-    )
+    rename(feature = geneID) |>
+    mutate(marker = strsplit(feature, "|", fixed = TRUE)) |>
+    unnest_longer(marker) |>
+    distinct()
 
   print(
     enrichment_results |>
       select(
         source, group, target, direction,
-        ID, Description, Count, p.adjust
+        ID, setSize, Count, p.adjust, top_marker, top_marker_frac
       ) |>
       arrange(p.adjust) |>
       head(20)
@@ -367,9 +327,9 @@ write_csv(
 )
 ```
 
-### 7.4.1. Term overview
+### 7.4.1. Module overview
 
-Horizontal bars of the top enriched GO BP terms per protein set (`-log10` adjusted *p*).
+Horizontal bars of the top enriched protein modules per cell type × contrast × direction (`-log10` adjusted *p*).
 
 ```{r}
 #| label: module07_viz_term_overview
@@ -378,7 +338,7 @@ if (nrow(enrichment_results) == 0) {
   message("Skipping term-overview plots: no enrichment results.")
 } else {
   enrichment_plot_dir <- here::here(
-    "results/07_data_interpretation/go_bp_enrichment"
+    "results/07_data_interpretation/module_enrichment"
   )
   dir.create(enrichment_plot_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -407,7 +367,7 @@ if (nrow(enrichment_results) == 0) {
       ggplot(aes(x = -log10(p.adjust), y = reorder(Description, p.adjust))) +
       geom_col() +
       labs(
-        title = "GO Biological Process enrichment",
+        title = "Protein module enrichment",
         subtitle = set_label(set_group, set_target, set_source, set_direction),
         x = expression(-log[10](adjusted ~ p)),
         y = NULL
@@ -427,9 +387,9 @@ if (nrow(enrichment_results) == 0) {
 }
 ```
 
-### 7.4.2. Term × marker map
+### 7.4.2. Module × marker map
 
-Point map of top-term membership: a point means the marker belongs to the term; color is the condition effect size and size is `-log10(p_adj)` from module 03 (abundance `difference` for DAA sets; mean pair `diff_median` for coloc sets).
+Point map of the markers behind each top module: a point means the marker is a hit (abundance) or part of a hit pair (colocalization) in that module; color is the condition effect size and size is `-log10(p_adj)` from module 03 (abundance `difference`; mean pair `diff_median` for colocalization).
 
 ```{r}
 #| label: module07_viz_term_marker
@@ -438,7 +398,7 @@ if (nrow(term_marker_hits) == 0) {
   message("Skipping term-marker maps: no term membership rows.")
 } else {
   term_marker_plot_dir <- here::here(
-    "results/07_data_interpretation/go_bp_term_marker"
+    "results/07_data_interpretation/module_marker"
   )
   dir.create(term_marker_plot_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -489,7 +449,7 @@ if (nrow(term_marker_hits) == 0) {
           (set_direction == "up" & difference > 0) |
             (set_direction == "down" & difference < 0)
         ) |>
-        select(marker, effect = difference, p_adj)
+        transmute(marker = to_target(marker), effect = difference, p_adj)
       effect_legend <- "Difference"
     } else {
       marker_effects <-
@@ -506,6 +466,7 @@ if (nrow(term_marker_hits) == 0) {
           names_to = NULL,
           values_to = "marker"
         ) |>
+        mutate(marker = to_target(marker)) |>
         group_by(marker) |>
         summarise(
           effect = mean(diff_median),
@@ -576,7 +537,7 @@ if (nrow(term_marker_hits) == 0) {
           limits = size_limits
         ) +
         labs(
-          title = "GO term × marker map",
+          title = "Module × marker map",
           subtitle = set_label(
             plot_set$group,
             plot_set$target,
@@ -611,4 +572,40 @@ if (nrow(term_marker_hits) == 0) {
     }
   }
 }
+```
+
+## 7.5. Annotate significant pairs
+
+Each significant colocalization pair is annotated with the protein modules it belongs to, STRING physical-interaction evidence (`experimental`: STRING experiments score ≥ 0.4; `curated_db`: curated databases), and curated complexes (e.g. *LFA-1 (αLβ2)*, *αβTCR–CD3*). Complexes are labels only and are not tested for enrichment: with one to three pairs they cannot reach significance.
+
+```{r}
+#| label: module07_pair_annotation
+
+pair_modules <-
+  enframe(module_sets$differential_colocalization, name = "module", value = "feature") |>
+  unnest_longer(feature) |>
+  summarise(modules = paste(module, collapse = ";"), .by = feature)
+
+annotated_pairs <-
+  tested_features |>
+  filter(source == "differential_colocalization", significant) |>
+  mutate(direction = if_else(effect > 0, "up", "down")) |>
+  select(group, target, direction, pair = feature, diff_median = effect, p_adj) |>
+  left_join(pair_modules, by = c("pair" = "feature")) |>
+  left_join(
+    pair_evidence |> select(pair, string_evidence, complex),
+    by = "pair"
+  ) |>
+  arrange(group, target, p_adj)
+
+write_csv(
+  annotated_pairs,
+  here::here("results/07_data_interpretation/annotated_significant_pairs.csv")
+)
+
+print(
+  annotated_pairs |>
+    filter(!is.na(complex) | !is.na(string_evidence)) |>
+    head(20)
+)
 ```

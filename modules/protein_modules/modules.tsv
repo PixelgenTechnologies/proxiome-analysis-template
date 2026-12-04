@@ -1,0 +1,216 @@
+module	target	pmid	evidence_class
+TCR complex & co-receptors	CD3e	31461748	structural
+TCR complex & co-receptors	TCRab	31461748	structural
+TCR complex & co-receptors	TCRgd	38657677	structural
+TCR complex & co-receptors	CD4	20837541	structural
+TCR complex & co-receptors	CD8	20837541	structural
+BCR complex & co-receptors	IgM	35981043;36228656	structural
+BCR complex & co-receptors	IgD	24963139	structural
+BCR complex & co-receptors	CD79a	36228656	structural
+BCR complex & co-receptors	CD19	7542009;33446559	structural
+BCR complex & co-receptors	CD21	7542009	structural
+BCR complex & co-receptors	CD81	33446559	structural
+BCR complex & co-receptors	CD20	18474602;24963139	structural
+BCR complex & co-receptors	CD22	31532707	structural
+BCR complex & co-receptors	CD72	31532707	structural
+Antigen presentation (MHC-I)	HLA-ABC	28367149	structural
+Antigen presentation (MHC-I)	B2M	28367149	structural
+Antigen presentation (MHC-II)	HLA-DR	28367149	structural
+Antigen presentation (MHC-II)	HLA-DQ	28367149	structural
+Antigen presentation (MHC-II)	HLA-DR-DP-DQ	28367149	structural
+Antigen presentation (CD1)	CD1a	26388332	structural
+Antigen presentation (CD1)	CD1b	26388332	structural
+Antigen presentation (CD1)	CD1c	26388332	structural
+Antigen presentation (CD1)	CD1d	26388332	structural
+Antigen presentation (CD1)	B2M	26388332	structural
+Immune synapse organization	CD3e	15294938	structural
+Immune synapse organization	CD5	12473675	structural
+Immune synapse organization	CD6	12473675;15294938	structural
+Immune synapse organization	CD2	32929275	structural
+Immune synapse organization	SLAMF6	22683123	structural
+Immune synapse organization	CD150	22683123	structural
+Leukocyte integrins	CD11a	12297042;30837997	structural
+Leukocyte integrins	CD11b	12297042;30837997	structural
+Leukocyte integrins	CD11c	12297042;30837997	structural
+Leukocyte integrins	CD18	12297042;30837997	structural
+Leukocyte integrins	CD29	12297042	structural
+Leukocyte integrins	CD49d	12297042	structural
+Leukocyte integrins	CD49e	12297042	structural
+Leukocyte integrins	CD103	12297042	structural
+Complement receptors & regulators	CR1	26074922	structural
+Complement receptors & regulators	CD21	26074922	structural
+Complement receptors & regulators	CD55	26074922	structural
+Complement receptors & regulators	CD59	26074922	structural
+Fc receptors	CD16	18064051	structural
+Fc receptors	CD32	18064051	structural
+Fc receptors	CD64	18064051	structural
+Fc receptors	CD89	30984170	structural
+Uropod & tissue retention	CD162		programme
+Uropod & tissue retention	CD43		programme
+Uropod & tissue retention	CD44		programme
+Uropod & tissue retention	ICAM-3		programme
+Uropod & tissue retention	CD103		programme
+Uropod & tissue retention	CD69		programme
+Chemokine receptors	CCR1		programme
+Chemokine receptors	CCR2		programme
+Chemokine receptors	CCR3		programme
+Co-stimulatory receptors	4-1BB		programme
+Co-stimulatory receptors	CD27		programme
+Co-stimulatory receptors	CD28		programme
+Co-stimulatory receptors	CD40L		programme
+Co-stimulatory receptors	ICOS		programme
+Co-stimulatory receptors	OX40		programme
+Co-stimulatory receptors	GITR		programme
+Co-stimulatory & checkpoint ligands	CD40		programme
+Co-stimulatory & checkpoint ligands	CD80		programme
+Co-stimulatory & checkpoint ligands	CD86		programme
+Co-stimulatory & checkpoint ligands	PD-L1		programme
+Co-stimulatory & checkpoint ligands	PD-L2		programme
+Checkpoint receptors	CTLA-4		programme
+Checkpoint receptors	PD-1		programme
+Checkpoint receptors	TIGIT		programme
+Checkpoint receptors	TIM-3		programme
+Cytotoxicity activating receptors	2B4		programme
+Cytotoxicity activating receptors	CD16		programme
+Cytotoxicity activating receptors	DNAM-1		programme
+Cytotoxicity activating receptors	NKG2C		programme
+Cytotoxicity activating receptors	NKG2D		programme
+Cytotoxicity activating receptors	NKp30		programme
+Cytotoxicity activating receptors	NKp46		programme
+Cytotoxicity inhibitory receptors	KIR		programme
+Cytotoxicity inhibitory receptors	KIR2DL1		programme
+Cytotoxicity inhibitory receptors	KIR2DL2/DL3		programme
+Cytotoxicity inhibitory receptors	KLRG1		programme
+Cytotoxicity inhibitory receptors	LILRB1		programme
+Cytotoxicity inhibitory receptors	NKG2A		programme
+Innate pattern recognition	CD14		programme
+Innate pattern recognition	CD371		programme
+Innate pattern recognition	DC-SIGN		programme
+Innate pattern recognition	Dectin-1		programme
+Innate pattern recognition	CD169		programme
+Scavenger receptors	CD163		programme
+Scavenger receptors	CD206		programme
+Scavenger receptors	CD36		programme
+T cell exhaustion	PD-1		programme
+T cell exhaustion	TIGIT		programme
+T cell exhaustion	TIM-3		programme
+T cell exhaustion	CD39		programme
+T cell exhaustion	CTLA-4		programme
+NK dysfunction	TIGIT		programme
+NK dysfunction	TIM-3		programme
+NK dysfunction	KLRG1		programme
+NK dysfunction	CD57		programme
+NK dysfunction	NKG2A		programme
+Siglecs	CD169		programme
+Siglecs	CD22		programme
+Siglecs	CD33		programme
+Siglecs	Siglec-7		programme
+Siglecs	Siglec-9		programme
+Tetraspanins	CD37		programme
+Tetraspanins	CD53		programme
+Tetraspanins	CD81		programme
+Tetraspanins	CD82		programme
+Tetraspanins	CD9		programme
+Tetraspanins	TALLA		programme
+General leukocyte activation	CD69		programme
+General leukocyte activation	CD25		programme
+General leukocyte activation	CD38		programme
+General leukocyte activation	CD71		programme
+General leukocyte activation	HLA-DR		programme
+T cell co-stimulation (TNFRSF)	4-1BB		programme
+T cell co-stimulation (TNFRSF)	OX40		programme
+T cell co-stimulation (TNFRSF)	ICOS		programme
+T cell co-stimulation (TNFRSF)	CD40L		programme
+T cell co-stimulation (TNFRSF)	GITR		programme
+Myeloid inflammatory activation	CD64		programme
+Myeloid inflammatory activation	CCR2		programme
+Myeloid inflammatory activation	CD11b		programme
+Myeloid inflammatory activation	CD14		programme
+Myeloid inflammatory activation	CD16		programme
+B cell activation (BCR co-receptor)	CD21		programme
+B cell activation (BCR co-receptor)	BAFF-R		programme
+B cell activation (BCR co-receptor)	CD72		programme
+B cell activation (BCR co-receptor)	CD19		programme
+B cell activation (BCR co-receptor)	CD22		programme
+Nutrient uptake & metabolic activation	CD71		programme
+Nutrient uptake & metabolic activation	CD98		programme
+Nutrient uptake & metabolic activation	CD38		programme
+Surface ectoenzymes & peptidases	CD10		programme
+Surface ectoenzymes & peptidases	CD13		programme
+Surface ectoenzymes & peptidases	CD26		programme
+Surface ectoenzymes & peptidases	CD73		programme
+Surface ectoenzymes & peptidases	CD39		programme
+Surface ectoenzymes & peptidases	ADAM10		programme
+Phagocytosis checkpoint ligands	CD47		programme
+Phagocytosis checkpoint ligands	CD24		programme
+Phagocytosis checkpoint ligands	CD31		programme
+Phagocytosis checkpoint ligands	CD200		programme
+Phagocytosis checkpoint ligands	LAIR1		programme
+Phagocytosis checkpoint ligands	VISTA		programme
+SLAM family homotypic adhesion	CD84		programme
+SLAM family homotypic adhesion	Ly9		programme
+SLAM family homotypic adhesion	SLAMF6		programme
+SLAM family homotypic adhesion	SLAMF7		programme
+SLAM family homotypic adhesion	CD150		programme
+SLAM family homotypic adhesion	2B4		programme
+SLAM family homotypic adhesion	CD48		programme
+MAIT & unconventional T	TCRVa7.2		provisional
+MAIT & unconventional T	CD161		provisional
+MAIT & unconventional T	CD26		provisional
+MAIT & unconventional T	CD1d		provisional
+TNFRSF survival receptors	CD27		programme
+TNFRSF survival receptors	BCMA		programme
+TNFRSF survival receptors	BAFF-R		programme
+TNFRSF survival receptors	4-1BB		programme
+TNFRSF survival receptors	OX40		programme
+TNFRSF survival receptors	GITR		programme
+TNFRSF survival receptors	Fas		programme
+Isotype controls (negative control)	mIgG1		provisional
+Isotype controls (negative control)	mIgG2a		provisional
+Isotype controls (negative control)	mIgG2b		provisional
+Innate pattern recognition	CD180		programme
+Innate pattern recognition	CD302		programme
+Cytotoxicity activating receptors	NKp80		programme
+Cytotoxicity activating receptors	GPR56		programme
+Interferon-inducible APC programme	CD64		provisional
+Interferon-inducible APC programme	HLA-DR		provisional
+Interferon-inducible APC programme	HLA-DQ		provisional
+Interferon-inducible APC programme	HLA-DR-DP-DQ		provisional
+Interferon-inducible APC programme	PD-L1		provisional
+Interferon-inducible APC programme	PD-L2		provisional
+Interferon-inducible APC programme	ICAM-1		provisional
+Interferon-inducible APC programme	CD40		provisional
+Interferon-inducible programme (broad)	HLA-ABC		provisional
+Interferon-inducible programme (broad)	B2M		provisional
+Interferon-inducible programme (broad)	CD38		provisional
+Interferon-inducible programme (broad)	CD80		provisional
+Interferon-inducible programme (broad)	CD86		provisional
+Interferon-inducible programme (broad)	Fas		provisional
+Activated DC surface programme	CD123	24336226	provisional
+Activated DC surface programme	CD169	24336226	provisional
+Activated DC surface programme	CD40	24336226	provisional
+Activated DC surface programme	CD58	24336226	provisional
+Activated DC surface programme	CD80	24336226	provisional
+Activated DC surface programme	PD-L1	24336226	provisional
+Activated DC surface programme	PD-L2	24336226	provisional
+Innate pattern recognition	CD141		programme
+Platelet & endothelial adhesion	CD41		programme
+Platelet & endothelial adhesion	CD9		programme
+Platelet & endothelial adhesion	CD62P		programme
+Platelet & endothelial adhesion	CD31		programme
+Platelet & endothelial adhesion	CD36		programme
+Platelet & endothelial adhesion	CD29		programme
+Integrin-ICAM adhesion	CD11a		programme
+Integrin-ICAM adhesion	CD18		programme
+Integrin-ICAM adhesion	ICAM-1		programme
+Integrin-ICAM adhesion	ICAM-2		programme
+Integrin-ICAM adhesion	ICAM-3		programme
+Integrin-ICAM adhesion	CD2		programme
+Integrin-ICAM adhesion	CD58		programme
+Integrin-ICAM adhesion	CD48		programme
+Selectin & mucin trafficking	CD162		programme
+Selectin & mucin trafficking	CD43		programme
+Selectin & mucin trafficking	CD44		programme
+Selectin & mucin trafficking	CD49d		programme
+Selectin & mucin trafficking	CD56		programme
+Selectin & mucin trafficking	CD31		programme
