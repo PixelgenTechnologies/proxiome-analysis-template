@@ -17,11 +17,11 @@ execute:
   message: false
 ---
 
-This template describes a standard workflow for analyzing single cell PNA data using the `pixelatorR` package in R. It covers data loading, quality control, clustering, annotation, statistical testing, abundance, proximity, optional single-cell graph visualization, and optional data interpretation.
+This template describes a standard workflow for analyzing single cell PNA data using the `pixelatorR` package in R. It covers data loading, quality control, clustering, annotation, statistical testing, abundance, proximity, and optional single-cell graph visualization.
 
 **Important:** Users must actively review and adjust quality control thresholds, select markers, and most critically, perform manual cell type annotation based on marker expression patterns. Automated annotation provides a starting point but should always be verified and refined through careful inspection of differential abundance patterns and marker distributions.
 
-**How to run interactively:** Open and run the numbered notebooks in `modules/` in order (`01` through `05`; `03a`/`03b`, `06`, and `07` are optional). Start with `01_quality_control.qmd`.
+**How to run interactively:** Open and run the numbered notebooks in `modules/` in order (`01` through `05`; `03a`/`03b` and `06` are optional). Start with `01_quality_control.qmd`.
 
 **How to re-render everything:** Render this file when you want a single HTML report of the full workflow at the end of a project (requires [Quarto](https://quarto.org/)).
 
@@ -43,8 +43,7 @@ This template describes a standard workflow for analyzing single cell PNA data u
 │   ├── 03b_statistical_testing_pseudobulk.qmd  # Optional (limma; needs replicates)
 │   ├── 04_abundance.qmd
 │   ├── 05_proximity.qmd
-│   ├── 06_cell_visualization.qmd      # Optional
-│   └── 07_data_interpretation.qmd     # Optional
+│   └── 06_cell_visualization.qmd      # Optional
 │
 └── results/
     ├── checkpoint_data/               # Saved between modules
@@ -58,14 +57,13 @@ This template describes a standard workflow for analyzing single cell PNA data u
     ├── 03_statistical_testing/
     ├── 04_abundance/
     ├── 05_proximity/
-    ├── 06_cell_visualization/
-    └── 07_data_interpretation/
+    └── 06_cell_visualization/
 ```
 
 **Note:**
 
 - All plots are saved in both PDF and PNG formats.
-- Folder numbering (01–07) corresponds to the analysis modules.
+- Folder numbering (01–06) corresponds to the analysis modules.
 
 {{< include modules/01_quality_control.qmd >}}
 
@@ -78,8 +76,6 @@ This template describes a standard workflow for analyzing single cell PNA data u
 {{< include modules/05_proximity.qmd >}}
 
 {{< include modules/06_cell_visualization.qmd >}}
-
-{{< include modules/07_data_interpretation.qmd >}}
 
 ## Session Info
 
