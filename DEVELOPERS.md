@@ -148,7 +148,7 @@ Use the same `pak::pak()` commands documented in the README.
 install.packages("pak")
 pak::pak(c(
   "tidyverse", "Seurat", "here", "Matrix", "ggraph", "pls",
-  "ggplotify", "harmony", "ggbeeswarm", "RcppML", "ComplexHeatmap",
+  "ggplotify", "harmony", "ggbeeswarm", "ggrepel", "RcppML", "ComplexHeatmap",
   "clusterProfiler", "org.Hs.eg.db", "AnnotationDbi", "limma",
   "PixelgenTechnologies/pixelatorR"
 ))
