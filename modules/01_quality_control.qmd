@@ -357,7 +357,7 @@ export_plot(
 
 A key feature of the rank plots is the knee: the point where UMI counts start to drop steeply. Events below the knee are mostly debris, fragmented or undersampled cells and, in PBMC samples, platelets. The density plot below shows the same data as a distribution, which may make it easier to see where the cell population begins.
 
-To choose `n_umi_min_threshold` from the density plot, first find the main peaks. Most large peaks are cell populations. Debris (or samll cells) show up at the low end of the UMI range, usually as a low, flat tail. When they accumulate, they form a wide peak of their own. Minor peaks within the tail are noise. Here is some general advice on how to use the density plot:
+To choose `n_umi_min_threshold` from the density plot, first find the main peaks. Most large peaks are cell populations. Debris (or small cells) show up at the low end of the UMI range, usually as a low, flat tail. When they accumulate, they form a wide peak of their own. Minor peaks within the tail are noise. Here is some general advice on how to use the density plot:
 
 - **One main peak.** Place the cutoff where the tail ends and the density starts to rise into the peak.
 - **Two or more main peaks.** Decide whether the lowest peak is debris. A debris or platelet peak sits in the low UMI range, well below the other peaks, and is usually wider and flatter. If so, place the cutoff in the valley between it and the next peak. Peaks of similar size that sit closer together are cell populations (for example, lymphocytes and monocytes), so do not cut between them.
@@ -796,9 +796,9 @@ marker_fold_summary |>
   labs(
     title = "Protein abundance relative to isotype background",
     subtitle = paste0(
-      "Fold-difference median isotype CPM (",
+      "Fold-difference over median isotype CPM (",
       paste(isotype_markers, collapse = ", "),
-      " pooled). Lines are alternative istorype_ratio values"
+      " pooled). Lines are alternative isotype_ratio values"
     ),
     x = NULL,
     y = "CPM fold-difference over median isotype",
