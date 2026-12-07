@@ -355,3 +355,68 @@ significant_hits_barplot <- function(
 
   return(plot)
 }
+
+
+#' Clustered heatmap of effect sizes across cell types, sized to its content
+#'
+#' Rows are features (markers or marker pairs) and columns are cell types. The
+#' colour scale is symmetric around 0, and 0 maps to white. Each cell is 9 pt,
+#' so the exported figure grows with the number of rows and cell types. When
+#' there are more than `max_rows` rows, only the `max_rows` rows with the
+#' largest absolute effect in any cell type are drawn. Row labels are hidden
+#' when more than 100 rows are drawn, because such a figure is too tall to read
+#' them in.
+#'
+#' @param mat Numeric matrix of effect sizes with feature row names and cell
+#'   type column names.
+#' @param filename Output path without extension, passed to `export_plot()`.
+#' @param title Plot title.
+#' @param legend_title Title of the colour bar.
+#' @param max_rows Largest number of rows to draw.
+#' @return The ComplexHeatmap object, invisibly.
+#' @noRd
+export_effect_size_heatmap <- function(
+    mat,
+    filename,
+    title,
+    legend_title,
+    max_rows = 100) {
+  if (nrow(mat) > max_rows) {
+    title <- paste0(title, "\n(top ", max_rows, " of ", nrow(mat), ")")
+    top_rows <- order(apply(abs(mat), 1, max), decreasing = TRUE)[seq_len(max_rows)]
+    mat <- mat[top_rows, , drop = FALSE]
+  }
+  limit <- max(abs(mat))
+  show_rownames <- nrow(mat) <= 100
+  if (!show_rownames) {
+    title <- paste0(title, "\nlabels not shown")
+  }
+
+  heatmap <- ComplexHeatmap::pheatmap(
+    mat,
+    color = PixelgenGradient(100, "BluesCherry"),
+    breaks = seq(-limit, limit, length.out = 101),
+    legend_breaks = signif(seq(-1, 1, by = 0.5) * limit, 2),
+    # Borders keep white (near-0) cells visible.
+    border_color = "grey60",
+    cluster_rows = nrow(mat) > 1,
+    cluster_cols = ncol(mat) > 1,
+    show_rownames = show_rownames,
+    cellwidth = 9,
+    cellheight = 9,
+    main = title,
+    heatmap_legend_param = list(title = legend_title)
+  )
+
+  size <- ht_size(heatmap) |>
+    map_dbl(\(x) convertUnit(x, "in", valueOnly = TRUE))
+
+  export_plot(
+    filename,
+    as.ggplot(heatmap),
+    width = size[["width"]] + 1,
+    height = size[["height"]] + 1
+  )
+
+  invisible(heatmap)
+}
