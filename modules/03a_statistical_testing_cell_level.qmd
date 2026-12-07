@@ -219,7 +219,7 @@ Here we create summarizing plots for the differential abundance analysis results
 
 1. **Per-cell-type volcano + sample heatmap**: For each cell type, a volcano (effect size vs −log10 adjusted p-value, top `dabund_volcano_top_n` markers labeled by **adjusted significance**, not largest |effect|) and a row-z-scored heatmap of sample-mean CLR (`summary_abundance_data`) for those same labeled markers. Both are saved in the cell type's own folder.
 
-2. **Effect-size heatmap**: Markers with `p_adj < dabund_plot_p_adj_threshold` and `|effect| > dabund_heatmap_effect_threshold` across cell types.
+2. **Effect-size heatmap**: Markers with `p_adj < dabund_plot_p_adj_threshold` and `|effect| > dabund_heatmap_effect_threshold` across cell types. When more than 100 pass, only the 100 with the largest |effect| in any cell type are shown.
 
 3. **Significant hits barplot**: Number of markers per cell type passing the same two cutoffs as the effect-size heatmap, split by whether they are higher in the target or the reference condition. Cell types without hits are shown with a count of zero. Saved as `significant_hits_barplot` in the `{target}_vs_{reference}` folder.
 
@@ -305,13 +305,12 @@ if (
   if (nrow(heatmap_mat) == 0) {
     message("Skipping abundance effect-size heatmap: no marker passed both cutoffs.")
   } else {
-    heatmap_plot <- ComplexHeatmap::pheatmap(
+    export_effect_size_heatmap(
       heatmap_mat,
-      color = PixelgenGradient(100, "BluesCherry"),
-      main = paste0(target, " vs ", reference_condition)
-    ) |>
-      as.ggplot()
-    export_plot(plot_path("effect_size_heatmap_all_celltypes"), heatmap_plot, width = 6, height = 6)
+      plot_path("effect_size_heatmap_all_celltypes"),
+      title = paste0(target, " vs ", reference_condition),
+      legend_title = "Difference\nin CLR"
+    )
   }
 
   # Number of significant markers per cell type, split by direction of change
@@ -396,7 +395,7 @@ Here we create summarizing plots for the differential clustering analysis result
 
 1. **Per-cell-type volcano + sample heatmap**: Volcano of `diff_median` vs −log10 adjusted p-value, top `dclust_volcano_top_n` markers labeled by **adjusted significance**, beside a row-z-scored heatmap of sample-mean self-proximity (`log2_ratio`, `marker_1 == marker_2` in `summary_proximity_data`). Saved in the cell type's own folder.
 
-2. **Effect-size heatmap**: Markers with `p_adj < dclust_plot_p_adj_threshold` and `|diff_median| > dclust_heatmap_effect_threshold` across cell types.
+2. **Effect-size heatmap**: Markers with `p_adj < dclust_plot_p_adj_threshold` and `|diff_median| > dclust_heatmap_effect_threshold` across cell types. When more than 100 pass, only the 100 with the largest |effect| in any cell type are shown.
 
 3. **Significant hits barplot**: Number of markers per cell type passing the same two cutoffs as the effect-size heatmap, split by whether they are higher in the target or the reference condition. Cell types without hits are shown with a count of zero. Saved as `significant_hits_barplot` in the `{target}_vs_{reference}` folder.
 
@@ -486,13 +485,12 @@ if (
   if (nrow(heatmap_mat) == 0) {
     message("Skipping clustering effect-size heatmap: no marker passed both cutoffs.")
   } else {
-    heatmap_plot <- ComplexHeatmap::pheatmap(
+    export_effect_size_heatmap(
       heatmap_mat,
-      color = PixelgenGradient(100, "BluesCherry"),
-      main = paste0(target, " vs ", reference_condition)
-    ) |>
-      as.ggplot()
-    export_plot(plot_path("effect_size_heatmap_all_celltypes"), heatmap_plot, width = 6, height = 6)
+      plot_path("effect_size_heatmap_all_celltypes"),
+      title = paste0(target, " vs ", reference_condition),
+      legend_title = "Difference in\nmedian log2 ratio"
+    )
   }
 
   # Number of significant markers per cell type, split by direction of change
@@ -577,7 +575,7 @@ Here we create summarizing plots for the differential colocalization analysis re
 
 1. **Per-cell-type volcano + sample heatmap**: Volcano of `diff_median` vs −log10 adjusted p-value, top `dcoloc_volcano_top_n` pairs labeled by **adjusted significance**, beside a row-z-scored heatmap of sample-mean pair `log2_ratio` (`summary_proximity_data`). Saved in the cell type's own folder.
 
-2. **Effect-size heatmap**: Pairs with `p_adj < dcoloc_plot_p_adj_threshold` and `|diff_median| > dcoloc_heatmap_effect_threshold` across cell types.
+2. **Effect-size heatmap**: Pairs with `p_adj < dcoloc_plot_p_adj_threshold` and `|diff_median| > dcoloc_heatmap_effect_threshold` across cell types. When more than 100 pass, only the 100 with the largest |effect| in any cell type are shown.
 
 3. **Significant hits barplot**: Number of marker pairs per cell type passing the same two cutoffs as the effect-size heatmap, split by whether they are higher in the target or the reference condition. Cell types without hits are shown with a count of zero. Saved as `significant_hits_barplot` in the `{target}_vs_{reference}` folder.
 
@@ -714,13 +712,12 @@ if (
   if (nrow(heatmap_mat) == 0) {
     message("Skipping colocalization effect-size heatmap: no pair passed both cutoffs.")
   } else {
-    heatmap_plot <- ComplexHeatmap::pheatmap(
+    export_effect_size_heatmap(
       heatmap_mat,
-      color = PixelgenGradient(100, "BluesCherry"),
-      main = paste0(target, " vs ", reference_condition)
-    ) |>
-      as.ggplot()
-    export_plot(plot_path("effect_size_heatmap_all_celltypes"), heatmap_plot, width = 6, height = 6)
+      plot_path("effect_size_heatmap_all_celltypes"),
+      title = paste0(target, " vs ", reference_condition),
+      legend_title = "Difference in\nmedian log2 ratio"
+    )
   }
 
   # Number of significant marker pairs per cell type, split by direction of change
