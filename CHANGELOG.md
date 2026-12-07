@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Module `01` shows the UMI distribution of each sample as a density plot (`quality_control_n_umi_density`). The plot marks `n_umi_min_threshold` and `n_umi_max_threshold` and reports the number of cells below, between, and above them. New prose explains how to choose `n_umi_min_threshold` from the plot.
+- Module `01` adds a strip plot (`quality_control_isotype_mad_cutoff`) that compares `isotype_percent_threshold` with the median isotype percentage plus three MADs (`isotype_mad_multiple`). The plot reports the cells above that cutoff in each sample. It does not filter cells.
+- Module `01` adds two plots that help with marker selection before dimensionality reduction. `quality_control_marker_fold_over_isotype` shows the median and the upper percentile of each marker's CPM fold over the median isotype CPM, with dotted lines at other `isotype_ratio` values. New prose explains when marker selection is worth doing.
+- Module `02` §2.6.9 explains how to choose `low_sd_multiplier`, `high_sd_multiplier`, `bg_loading_threshold`, and `minimum_cell_count`, and how to check a choice.
+- `ggrepel` is a new dependency. It is in the Docker image and in the `pak::pak()` install in `README.md` and `DEVELOPERS.md`.
+
+### Changed
+
+- Module `02` figure size scales with their content, so labels no longer overlap or get clipped. This covers the differential-abundance heatmap, the volcano plots, the marker-abundance UMAP, the violin plots, the mean-CLR heatmap, and the §2.6.9 marker-selection plots.
+- Module `02` volcano plots color points by direction: higher in the cluster, lower in the cluster, or gray within ±`cluster_marker_diff_threshold`. The `cluster_volcano_top_n` markers with the largest absolute difference are labeled with `ggrepel`.
+- Module `02` `isotype_background_loading_heatmap` is now a clustered heatmap of cell types by markers. Its color scale is symmetric around 0, which is white.
+- Module `02` §2.6.9 prose and plot labels describe the marker-selection rule and the PLS fit correctly. The color scale of the background-score feature plot is centered on 0.
+- Module `02` `minimum_cell_count` defaults to `10` instead of `5`.
+- Modules `03a` and `03b` draw `effect_size_heatmap_all_celltypes` with the new `export_effect_size_heatmap()` helper in `modules/common_setup.R`. The color scale is symmetric around 0, which is white, and the legend names the effect size instead of `matrix_xx`. The figure grows with the number of rows and cell types. When more than 100 rows pass the cutoffs, the heatmap shows the 100 with the largest absolute effect in any cell type, and the title says so.
+
 ## [0.8.2] 2026-11-23
 
 ### Added
