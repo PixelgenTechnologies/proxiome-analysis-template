@@ -587,7 +587,8 @@ write_csv(
 #| label: data_processing_manual_annotation_plots
 
 # Heatmap of differential abundance markers per cluster
-diff_abundant_markers_cluster |>
+cluster_marker_heatmap <-
+  diff_abundant_markers_cluster |>
   group_by(marker) |>
   filter(any(
     p_val_adj < cluster_marker_p_adj_threshold &
@@ -608,7 +609,7 @@ diff_abundant_markers_cluster |>
     cellwidth = 9,
     cellheight = 9,
     heatmap_legend_param = list(title = "CLR Difference")
-  ) -> cluster_marker_heatmap
+  )
 
 cluster_marker_heatmap_size <-
   ht_size(cluster_marker_heatmap) |>
@@ -789,7 +790,8 @@ export_plot(
   height = max(8, n_distinct(plot_data$marker) * 0.8 + 2)
 )
 
-plot_data |>
+mean_marker_heatmap <-
+  plot_data |>
   group_by(marker, seurat_clusters) |>
   summarise(mean_CLR = mean(CLR)) |>
   pivot_wider(names_from = seurat_clusters, values_from = mean_CLR) |>
@@ -800,7 +802,7 @@ plot_data |>
     cellwidth = 9,
     cellheight = 9,
     heatmap_legend_param = list(title = "Mean CLR")
-  ) -> mean_marker_heatmap
+  )
 
 mean_marker_heatmap_size <-
   ht_size(mean_marker_heatmap) |>
@@ -1405,7 +1407,8 @@ bg_loading_matrix <-
   as.matrix()
 bg_loading_limit <- max(abs(bg_loading_matrix))
 
-bg_loading_matrix |>
+bg_loading_heatmap <-
+  bg_loading_matrix |>
   pheatmap(
     color = PixelgenGradient(100, "BluesCherry"),
     breaks = seq(-bg_loading_limit, bg_loading_limit, length.out = 101),
@@ -1416,7 +1419,7 @@ bg_loading_matrix |>
     cellheight = 9,
     main = "Background PLS loadings per cell type",
     heatmap_legend_param = list(title = "Background\nPLS loading")
-  ) -> bg_loading_heatmap
+  )
 
 bg_loading_heatmap_size <-
   ht_size(bg_loading_heatmap) |>
