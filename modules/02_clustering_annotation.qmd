@@ -220,7 +220,7 @@ export_plot(
 
 Clustering groups cells with similar protein expression profiles into discrete clusters, which can subsequently be annotated as distinct cell types or cell states. This step is essential for identifying and characterizing the cellular composition of the dataset.
 
-Clustering is performed on a k-nearest neighbor graph constructed from the dimensionality-reduced space (either PCA or Harmony reduction). The algorithm identifies communities of cells that are more densely connected to each other than to cells in other communities, effectively partitioning the data into biologically meaningful groups.
+Clustering is performed on a shared nearest neighbor graph constructed from the dimensionality-reduced space (either PCA or Harmony reduction). The algorithm identifies communities of cells that are more densely connected to each other than to cells in other communities, effectively partitioning the data into biologically meaningful groups.
 
 The resolution parameter is a critical hyperparameter that controls the granularity of the clustering. Higher resolution values result in more fine-grained clusters (more clusters with fewer cells each), while lower values produce broader clusters (fewer clusters with more cells each). The optimal resolution depends on the dataset characteristics, experimental design, and the level of cellular heterogeneity expected. Users should test multiple resolution values (e.g., 0.3, 0.5, 0.7, 1.0) and visually inspect the resulting clusters on UMAP plots to determine which resolution best captures the expected cell type diversity without over-clustering or under-clustering the data. The resolution is set to 0.5 by default, but can be adjusted as needed.
 
@@ -736,7 +736,7 @@ plot_data |>
   geom_point(size = 0.1) +
   facet_wrap(~marker) +
   scale_color_gradient(low = "lightgrey", high = "darkblue") +
-  coord_fixed(ratio = 0.5) +
+  coord_fixed() +
   theme_bw() +
   theme(
     panel.grid = element_blank(),
@@ -756,7 +756,7 @@ export_plot(
     "results/02_clustering_annotation/annotation_plots/cluster_specific_markers/data_processing_marker_abundance_harmonyumap"
   ),
   width = max(6, umap_grid[2] * 2 + 1),
-  height = max(4, umap_grid[1] * 1.25 + 1)
+  height = max(4, umap_grid[1] * 2 + 1)
 )
 
 plot_data |>
@@ -1405,7 +1405,7 @@ bg_loading_matrix <-
   pivot_wider(names_from = marker, values_from = bg_loading) |>
   column_to_rownames(cell_annotation_column) |>
   as.matrix()
-bg_loading_limit <- max(abs(bg_loading_matrix))
+bg_loading_limit <- max(abs(bg_loading_matrix), na.rm = TRUE)
 
 bg_loading_heatmap <-
   bg_loading_matrix |>

@@ -383,10 +383,10 @@ export_effect_size_heatmap <- function(
     max_rows = 100) {
   if (nrow(mat) > max_rows) {
     title <- paste0(title, "\n(top ", max_rows, " of ", nrow(mat), ")")
-    top_rows <- order(apply(abs(mat), 1, max), decreasing = TRUE)[seq_len(max_rows)]
+    top_rows <- order(apply(abs(mat), 1, max, na.rm = TRUE), decreasing = TRUE)[seq_len(max_rows)]
     mat <- mat[top_rows, , drop = FALSE]
   }
-  limit <- max(abs(mat))
+  limit <- max(abs(mat), na.rm = TRUE)
   show_rownames <- nrow(mat) <= 100
   if (!show_rownames) {
     title <- paste0(title, "\nlabels not shown")
