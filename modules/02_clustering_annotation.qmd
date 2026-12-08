@@ -183,7 +183,8 @@ if (run_harmony) {
     FetchData(pg_data, c("sample_alias", "condition")) |>
     as_tibble(rownames = "cell_id")
 
-  Embeddings(pg_data, "harmony") |>
+  harmony_plot <-
+    Embeddings(pg_data, "harmony") |>
     as_tibble(rownames = "cell_id") |>
     left_join(cell_metadata, by = "cell_id") |>
     ggplot(aes(harmony_1, harmony_2, color = sample_alias)) +
@@ -192,15 +193,18 @@ if (run_harmony) {
     theme_bw() +
     theme(panel.grid = element_blank())
 
+  print(harmony_plot)
   export_plot(
     filename = here::here(
       "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmony"
     ),
+    plot = harmony_plot,
     width = 6,
     height = 4
   )
 
-  Embeddings(pg_data, "harmony_umap") |>
+  harmony_umap_plot <-
+    Embeddings(pg_data, "harmony_umap") |>
     as_tibble(rownames = "cell_id") |>
     left_join(cell_metadata, by = "cell_id") |>
     ggplot(aes(harmonyumap_1, harmonyumap_2, color = sample_alias)) +
@@ -209,10 +213,12 @@ if (run_harmony) {
     theme_bw() +
     theme(panel.grid = element_blank())
 
+  print(harmony_umap_plot)
   export_plot(
     filename = here::here(
       "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmonyumap"
     ),
+    plot = harmony_umap_plot,
     width = 6,
     height = 4
   )
