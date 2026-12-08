@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Module `01` displays the numeric `isotype_mad_cutoff` and `isotype_percent_threshold` values in the `quality_control_isotype_mad_cutoff` plot subtitle and exports a per-sample QC summary table (`results/01_quality_control/quality_control_summary_per_sample.csv`).
+- Module `02` exports both cluster-vs-L1 automatic annotation heatmaps and a tidy cluster composition table (`data_processing_cluster_vs_automatic_annotation.csv`) to `results/02_clustering_annotation/annotation_plots/automatic_annotation/`.
+- Module `02` adds a `run_harmony` toggle in `data_processing_data_harmonization_parameters` (default `TRUE`) with `active_reduction` and `active_umap` fallbacks to `"pca"` and `"umap"`, allowing Harmony to be skipped without editing downstream chunks.
+
+### Changed
+
+- Module `02` places the PCA elbow and over-clustering `Tip` callouts above the parameter chunks they govern.
+
 ## [0.9.0] 2026-12-07
 
 ### Added
