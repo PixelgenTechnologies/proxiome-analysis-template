@@ -493,7 +493,7 @@ export_plot(
 )
 ```
 
-Cells with a high fraction of non-specific binding should be removed. A suitable `isotype_percent_threshold` is often easy to pick by eye from the violin plot above. For a more objective choice, use the median plus a multiple of the median absolute deviation (MAD) of the isotype percentage across all cells; three MADs is usually appropriate. The strip plot below shows this cutoff (blue) next to the current `isotype_percent_threshold` (red). The label above each sample gives the number of cells above the cutoff.
+Cells with a high fraction of non-specific binding should be removed. A suitable `isotype_percent_threshold` is often easy to pick by eye from the violin plot above. For a more objective choice, use the median plus a multiple of the median absolute deviation (MAD) of the isotype percentage across all cells; three MADs is usually appropriate. The strip plot below shows this cutoff (blue) next to the current `isotype_percent_threshold` (red), with both numeric cutoffs reported in the subtitle. The label above each sample gives the number of cells above the MAD cutoff, and a per-sample QC summary table is written to `results/01_quality_control/quality_control_summary_per_sample.csv`.
 
 ```{r}
 #| label: quality_control_isotype_mad_cutoff
@@ -549,6 +549,15 @@ pg_data[[]] |>
     axis.text.x = element_text(angle = 60, hjust = 1)
   ) +
   labs(
+    subtitle = paste0(
+      "Blue dashed: median + ",
+      isotype_mad_multiple,
+      " MAD = ",
+      round(isotype_mad_cutoff, 2),
+      "% | Red dashed: isotype_percent_threshold = ",
+      round(isotype_percent_threshold, 2),
+      "%"
+    ),
     x = "Sample",
     y = "% of isotype counts (square root scale)"
   )
@@ -559,6 +568,54 @@ export_plot(
   ),
   width = 10,
   height = 6
+)
+
+qc_summary_per_sample <-
+  pg_data[[]] |>
+  group_by(sample_alias, condition) |>
+  summarise(
+    n_cells = n(),
+    n_umi_q05 = quantile(n_umi, 0.05),
+    n_umi_q25 = quantile(n_umi, 0.25),
+    n_umi_median = median(n_umi),
+    n_umi_q75 = quantile(n_umi, 0.75),
+    n_umi_q95 = quantile(n_umi, 0.95),
+    n_umi_min_threshold = n_umi_min_threshold,
+    n_umi_max_threshold = n_umi_max_threshold,
+    n_umi_below_min = sum(n_umi <= n_umi_min_threshold),
+    n_umi_above_max = sum(n_umi >= n_umi_max_threshold),
+    n_umi_retained = sum(
+      n_umi > n_umi_min_threshold & n_umi < n_umi_max_threshold
+    ),
+    pct_umi_retained = round(100 * n_umi_retained / n_cells, 2),
+    median_isotype_pct = round(median(100 * isotype_fraction), 2),
+    isotype_mad_cutoff = round(isotype_mad_cutoff, 2),
+    isotype_percent_threshold = isotype_percent_threshold,
+    n_above_isotype_mad_cutoff = sum(
+      100 * isotype_fraction >= isotype_mad_cutoff
+    ),
+    n_above_isotype_threshold = sum(
+      100 * isotype_fraction >= isotype_percent_threshold
+    ),
+    n_retained_after_qc = sum(
+      n_umi > n_umi_min_threshold &
+        n_umi < n_umi_max_threshold &
+        isotype_fraction < isotype_percent_threshold / 100
+    ),
+    pct_retained_after_qc = round(100 * n_retained_after_qc / n_cells, 2),
+    .groups = "drop"
+  )
+
+dir.create(
+  here::here("results/01_quality_control"),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+write_csv(
+  qc_summary_per_sample,
+  here::here(
+    "results/01_quality_control/quality_control_summary_per_sample.csv"
+  )
 )
 ```
 
@@ -720,7 +777,7 @@ marker_cpm <-
     t(as.matrix(marker_counts) + 1) /
       (colSums(marker_counts) + nrow(marker_counts))
   ) *
-  1e6
+    1e6
 fold_over_isotype <- marker_cpm / median(marker_cpm[isotype_markers, ])
 
 marker_fold_summary <-
