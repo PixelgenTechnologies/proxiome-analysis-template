@@ -46,6 +46,9 @@ If marker selection was performed in the Quality Control section, those selected
 
 Following PCA, Uniform Manifold Approximation and Projection (UMAP) is applied to visualize the data in a two-dimensional space. UMAP is a non-linear dimensionality reduction technique that preserves both local neighborhood structure and global relationships in the data. This makes it particularly well-suited for visualizing complex single-cell PNA datasets, where it can reveal cell type clusters and relationships that may not be apparent in higher-dimensional space. The number of neighbors is set to 30 by default, but can be adjusted as needed.
 
+> **Tip**
+> Inspect the elbow plot for part of the curve where the slope starts to plateau and pick a PC number from it. Inclusion of additional PCs beyond that will have negligible effect.
+
 ```{r}
 #| label: data_processing_dimensionality_reduction_parameters
 
@@ -134,13 +137,10 @@ export_plot(
 )
 ```
 
-> **Tip**
-> Inspect the elbow plot for part of the curve where the slope starts to plateau and pick a PC number from it. Inclusion of additional PCs beyond that will have negligible effect.
-
 ## 2.3. Data harmonization
 
 > **Decision checkpoint** (batch integration)  
-> If you use Harmony, set `group.by.vars` to the metadata column that defines batches (often `"sample_alias"`). If you **skip** Harmony, do not run the chunk below. In the clustering chunk below, change `reduction = "harmony"` to `reduction = "pca"` and `reduction.name = "harmony_umap"` to `"umap"`, then use `"pca"` / `"umap"` instead of `"harmony"` / `"harmony_umap"` in later plots.
+> Set `run_harmony <- TRUE` (default) to integrate batches with Harmony, and set `harmony_group_by_vars` to the metadata column that defines batches (often `"sample_alias"`), along with `harmony_dims`. Set `run_harmony <- FALSE` to skip Harmony; downstream clustering and UMAP plots automatically fall back to `"pca"` and `"umap"` without editing later chunks.
 
 Data harmonization is an optional step that can be beneficial when experiments contain multiple samples with similar cell types that do not cluster together well due to technical or biological variability. The goal of data harmonization is to align similar cell types across samples so that they cluster together, facilitating the identification of shared cell types between samples even when they exhibit somewhat different protein expression profiles. This approach is particularly useful in experiments with batch effects, technical variability, or biological sources of variation such as donor differences or stimulation-induced perturbations.
 
@@ -148,11 +148,12 @@ The Harmony algorithm is used here to harmonize the data based on sample ID, tho
 
 **Important considerations**: Users should carefully inspect the harmonized data to ensure that harmonization has not removed important biological variation and that similar cell types are indeed clustering together across samples. In many cases, harmonization is not necessary, particularly when samples are already well-mixed and similar cell types cluster together naturally without harmonization.
 
-The harmonization process generates a new dimensional reduction called "harmony", which is used for UMAP visualization and clustering. Importantly, the original data remains unchanged, so harmonization is used primarily to identify common cell identities across samples rather than to modify the underlying expression data.
+When `run_harmony` is `TRUE`, the harmonization process generates a new dimensional reduction called `"harmony"` and a corresponding `"harmony_umap"` embedding (`active_reduction` and `active_umap`). When `run_harmony` is `FALSE`, `active_reduction` and `active_umap` fall back to `"pca"` and `"umap"`. Importantly, the original data remains unchanged, so harmonization is used primarily to identify common cell identities across samples rather than to modify the underlying expression data.
 
 ```{r}
 #| label: data_processing_data_harmonization_parameters
 
+run_harmony <- TRUE
 harmony_group_by_vars <- "sample_alias"
 harmony_dims <- 1:20
 ```
@@ -160,57 +161,71 @@ harmony_dims <- 1:20
 ```{r}
 #| label: data_processing_data_harmonization
 
-pg_data <-
-  pg_data |>
-  RunHarmony(
-    group.by.vars = harmony_group_by_vars,
-    plot_convergence = FALSE
-  ) |>
-  RunUMAP(
-    reduction = "harmony",
-    dims = harmony_dims,
-    reduction.name = "harmony_umap",
-    n.neighbors = n_neighbors,
-    seed.use = analysis_seed
+active_reduction <- if (run_harmony) "harmony" else "pca"
+active_umap <- if (run_harmony) "harmony_umap" else "umap"
+
+if (run_harmony) {
+  pg_data <-
+    pg_data |>
+    RunHarmony(
+      group.by.vars = harmony_group_by_vars,
+      plot_convergence = FALSE
+    ) |>
+    RunUMAP(
+      reduction = "harmony",
+      dims = harmony_dims,
+      reduction.name = "harmony_umap",
+      n.neighbors = n_neighbors,
+      seed.use = analysis_seed
+    )
+
+  cell_metadata <-
+    FetchData(pg_data, c("sample_alias", "condition")) |>
+    as_tibble(rownames = "cell_id")
+
+  Embeddings(pg_data, "harmony") |>
+    as_tibble(rownames = "cell_id") |>
+    left_join(cell_metadata, by = "cell_id") |>
+    ggplot(aes(harmony_1, harmony_2, color = sample_alias)) +
+    geom_point(size = 0.5) +
+    scale_color_manual(values = sample_palette) +
+    theme_bw() +
+    theme(panel.grid = element_blank())
+
+  export_plot(
+    filename = here::here(
+      "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmony"
+    ),
+    width = 6,
+    height = 4
   )
 
-cell_metadata <-
-  FetchData(pg_data, c("sample_alias", "condition")) |>
-  as_tibble(rownames = "cell_id")
+  Embeddings(pg_data, "harmony_umap") |>
+    as_tibble(rownames = "cell_id") |>
+    left_join(cell_metadata, by = "cell_id") |>
+    ggplot(aes(harmonyumap_1, harmonyumap_2, color = sample_alias)) +
+    geom_point(size = 0.5) +
+    scale_color_manual(values = sample_palette) +
+    theme_bw() +
+    theme(panel.grid = element_blank())
 
-Embeddings(pg_data, "harmony") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmony_1, harmony_2, color = sample_alias)) +
-  geom_point(size = 0.5) +
-  scale_color_manual(values = sample_palette) +
-  theme_bw() +
-  theme(panel.grid = element_blank())
-
-export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmony"
-  ),
-  width = 6,
-  height = 4
-)
-
-Embeddings(pg_data, "harmony_umap") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = sample_alias)) +
-  geom_point(size = 0.5) +
-  scale_color_manual(values = sample_palette) +
-  theme_bw() +
-  theme(panel.grid = element_blank())
-
-export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmonyumap"
-  ),
-  width = 6,
-  height = 4
-)
+  export_plot(
+    filename = here::here(
+      "results/02_clustering_annotation/dimensionality_reduction_plots/data_processing_harmonyumap"
+    ),
+    width = 6,
+    height = 4
+  )
+} else {
+  message(
+    "Skipping Harmony batch integration (run_harmony = FALSE); ",
+    "using '",
+    active_reduction,
+    "' and '",
+    active_umap,
+    "' downstream."
+  )
+}
 ```
 
 ## 2.4. Clustering
@@ -224,10 +239,13 @@ Clustering is performed on a shared nearest neighbor graph constructed from the 
 
 The resolution parameter is a critical hyperparameter that controls the granularity of the clustering. Higher resolution values result in more fine-grained clusters (more clusters with fewer cells each), while lower values produce broader clusters (fewer clusters with more cells each). The optimal resolution depends on the dataset characteristics, experimental design, and the level of cellular heterogeneity expected. Users should test multiple resolution values (e.g., 0.3, 0.5, 0.7, 1.0) and visually inspect the resulting clusters on UMAP plots to determine which resolution best captures the expected cell type diversity without over-clustering or under-clustering the data. The resolution is set to 0.5 by default, but can be adjusted as needed.
 
+> **Tip**
+> Be mindful when using high clustering resolution values. This can put you on a path of _over-clustering_, where clusters are split into subclusters that may not be biologically meaningful. One way of checking for over-clustering is to examine the differential abundance markers per cluster. Performing differential abundance analysis (as shown later in section 2.6.2), and inspecting the magnitude of the differences can provide insight into whether the clusters are biologically distinct.
+
 ```{r}
 #| label: data_processing_clustering_parameters
 
-clustering_reduction <- "harmony"
+clustering_reduction <- active_reduction
 clustering_dims <- 1:10
 clustering_resolution <- 0.5
 ```
@@ -244,47 +262,53 @@ cell_metadata <-
   FetchData(pg_data, c("sample_alias", "condition", "seurat_clusters")) |>
   as_tibble(rownames = "cell_id")
 
-Embeddings(pg_data, "harmony") |>
+clustering_cols <- colnames(Embeddings(pg_data, clustering_reduction))[1:2]
+
+Embeddings(pg_data, clustering_reduction)[, 1:2] |>
   as_tibble(rownames = "cell_id") |>
+  rename(dim_1 = 2, dim_2 = 3) |>
   left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmony_1, harmony_2, color = seurat_clusters)) +
+  ggplot(aes(dim_1, dim_2, color = seurat_clusters)) +
   geom_point(size = 0.5) +
   scale_color_manual(values = cluster_palette) +
+  labs(x = clustering_cols[1], y = clustering_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/clustering_plots/data_processing_harmony_clusters"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/clustering_plots/data_processing_{clustering_reduction}_clusters"
+  )),
   width = 6,
   height = 4
 )
 
-Embeddings(pg_data, "harmony_umap") |>
+umap_cols <- colnames(Embeddings(pg_data, active_umap))[1:2]
+umap_file_tag <- str_remove_all(active_umap, "_")
+
+Embeddings(pg_data, active_umap)[, 1:2] |>
   as_tibble(rownames = "cell_id") |>
+  rename(umap_1 = 2, umap_2 = 3) |>
   left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = seurat_clusters)) +
+  ggplot(aes(umap_1, umap_2, color = seurat_clusters)) +
   geom_point(size = 0.5) +
   scale_color_manual(values = cluster_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/clustering_plots/data_processing_harmonyumap_clusters"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/clustering_plots/data_processing_{umap_file_tag}_clusters"
+  )),
   width = 6,
   height = 4
 )
 ```
 
-> **Tip**
-> Be mindful when using high clustering resolution values. This can put you on a path of _over-clustering_, where clusters are split into subclusters that may not be biologically meaningful. One way of checking for over-clustering is to examine the differential abundance markers per cluster. Performing differential abundance analysis (as shown later in section 2.6.2), and inspecting the magnitude of the differences can provide insight into whether the clusters are biologically distinct.
-
 ## 2.5. Marker Distribution on UMAP
 
-This section visualizes the distribution of markers of interest on the harmonized UMAP. This can help to identify which markers are characteristic of each cluster, and can guide manual annotation of cell types. The example below shows a set of common immune cell markers, but you should adjust the `markers_of_interest` variable to include the markers most relevant for your dataset.
+This section visualizes the distribution of markers of interest on the active UMAP embedding. This can help to identify which markers are characteristic of each cluster, and can guide manual annotation of cell types. The example below shows a set of common immune cell markers, but you should adjust the `markers_of_interest` variable to include the markers most relevant for your dataset.
 
 > **Decision checkpoint** (markers for FeaturePlots)  
 > Set `markers_of_interest` in the next chunk to the markers you want on UMAP for annotation (independent from the abundance heatmap section unless you choose to align them).
@@ -314,7 +338,7 @@ for (marker in markers_of_interest) {
   feature_plot <- FeaturePlot(
     pg_data,
     features = marker,
-    reduction = "harmony_umap"
+    reduction = active_umap
   ) &
     theme(aspect.ratio = 1)
 
@@ -380,116 +404,120 @@ cell_metadata <-
   ) |>
   as_tibble(rownames = "cell_id")
 
-# L1 automatic annotation - summarised by cluster
-Embeddings(pg_data, "harmony_umap") |>
+umap_cols <- colnames(Embeddings(pg_data, active_umap))[1:2]
+umap_file_tag <- str_remove_all(active_umap, "_")
+umap_plot_data <-
+  Embeddings(pg_data, active_umap)[, 1:2] |>
   as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = l1_annotation_summary)) +
+  rename(umap_1 = 2, umap_2 = 3) |>
+  left_join(cell_metadata, by = "cell_id")
+
+# L1 automatic annotation - summarised by cluster
+umap_plot_data |>
+  ggplot(aes(umap_1, umap_2, color = l1_annotation_summary)) +
   geom_point(size = 0.5) +
   geom_text(
     data = ~ .x |>
       group_by(l1_annotation_summary) |>
       summarise(
-        harmonyumap_1 = median(harmonyumap_1),
-        harmonyumap_2 = median(harmonyumap_2)
+        umap_1 = median(umap_1),
+        umap_2 = median(umap_2)
       ),
     aes(label = l1_annotation_summary),
     size = 3,
     color = "black"
   ) +
   scale_color_manual(values = reference_cell_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_harmonyumap_l1_annotation_summary"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_{umap_file_tag}_l1_annotation_summary"
+  )),
   width = 6,
   height = 4
 )
 
 
 # L1 automatic annotation - annotated by cell
-Embeddings(pg_data, "harmony_umap") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = l1_annotation)) +
+umap_plot_data |>
+  ggplot(aes(umap_1, umap_2, color = l1_annotation)) +
   geom_point(size = 0.5) +
   geom_text(
     data = ~ .x |>
       group_by(l1_annotation) |>
       summarise(
-        harmonyumap_1 = median(harmonyumap_1),
-        harmonyumap_2 = median(harmonyumap_2)
+        umap_1 = median(umap_1),
+        umap_2 = median(umap_2)
       ),
     aes(label = l1_annotation),
     size = 3,
     color = "black"
   ) +
   scale_color_manual(values = reference_cell_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_harmonyumap_l1_annotation"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_{umap_file_tag}_l1_annotation"
+  )),
   width = 6,
   height = 4
 )
 
 
 # L2 automatic annotation - summarised by cluster
-Embeddings(pg_data, "harmony_umap") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = l2_annotation_summary)) +
+umap_plot_data |>
+  ggplot(aes(umap_1, umap_2, color = l2_annotation_summary)) +
   geom_point(size = 0.5) +
   geom_text(
     data = ~ .x |>
       group_by(l2_annotation_summary) |>
       summarise(
-        harmonyumap_1 = median(harmonyumap_1),
-        harmonyumap_2 = median(harmonyumap_2)
+        umap_1 = median(umap_1),
+        umap_2 = median(umap_2)
       ),
     aes(label = l2_annotation_summary),
     size = 3,
     color = "black"
   ) +
   scale_color_manual(values = reference_cell_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_harmonyumap_l2_annotation_summary"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_{umap_file_tag}_l2_annotation_summary"
+  )),
   width = 6,
   height = 4
 )
 
 # L2 automatic annotation - annotated by cell
-Embeddings(pg_data, "harmony_umap") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = l2_annotation)) +
+umap_plot_data |>
+  ggplot(aes(umap_1, umap_2, color = l2_annotation)) +
   geom_point(size = 0.5) +
   geom_text(
     data = ~ .x |>
       group_by(l2_annotation) |>
       summarise(
-        harmonyumap_1 = median(harmonyumap_1),
-        harmonyumap_2 = median(harmonyumap_2)
+        umap_1 = median(umap_1),
+        umap_2 = median(umap_2)
       ),
     aes(label = l2_annotation),
     size = 3,
     color = "black"
   ) +
   scale_color_manual(values = reference_cell_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_harmonyumap_l2_annotation"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/automatic_annotation/data_processing_{umap_file_tag}_l2_annotation"
+  )),
   width = 6,
   height = 4
 )
@@ -692,12 +720,11 @@ export_plot(
   width = max(8, volcano_grid[2] * 2 + 2),
   height = max(6, volcano_grid[1] * 2 + 1)
 )
-
 ```
 
 ### 2.6.3. Marker abundance visualization
 
-Here we visualize the abundance of **selected markers** across the harmonized UMAP and per cluster. This can help to identify which markers are characteristic of each cluster, and can guide manual annotation of cell types. Please change `markers_of_interest` according to which markers are most relevant for your dataset. 
+Here we visualize the abundance of **selected markers** across the active UMAP embedding and per cluster. This can help to identify which markers are characteristic of each cluster, and can guide manual annotation of cell types. Please change `markers_of_interest` according to which markers are most relevant for your dataset. 
 
 > **Decision checkpoint** (markers for abundance panels / heatmap)  
 > Edit `markers_of_interest` in the next chunk (can match the FeaturePlot markers above or a tighter set for heatmaps).
@@ -712,18 +739,26 @@ markers_of_interest <- c("CD3e", "CD4", "CD8", "CD19", "CD14", "CD16", "CD56")
 ```{r}
 #| label: data_processing_marker_abundance_visualization
 
+umap_label <- if (active_umap == "harmony_umap") "Harmony UMAP" else "UMAP"
+umap_file_tag <- str_remove_all(active_umap, "_")
+
 plot_data <-
-  FetchData(
-    pg_data,
-    c(
-      "harmonyumap_1",
-      "harmonyumap_2",
-      "sample_alias",
-      "condition",
-      "seurat_clusters",
-      markers_of_interest
-    ),
-    layer = "data"
+  Embeddings(pg_data, active_umap)[, 1:2] |>
+  as_tibble(rownames = "cell_id") |>
+  rename(umap_1 = 2, umap_2 = 3) |>
+  left_join(
+    FetchData(
+      pg_data,
+      c(
+        "sample_alias",
+        "condition",
+        "seurat_clusters",
+        markers_of_interest
+      ),
+      layer = "data"
+    ) |>
+      as_tibble(rownames = "cell_id"),
+    by = "cell_id"
   ) |>
   pivot_longer(
     cols = all_of(markers_of_interest),
@@ -732,7 +767,7 @@ plot_data <-
   )
 
 plot_data |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = CLR)) +
+  ggplot(aes(umap_1, umap_2, color = CLR)) +
   geom_point(size = 0.1) +
   facet_wrap(~marker) +
   scale_color_gradient(low = "lightgrey", high = "darkblue") +
@@ -744,17 +779,17 @@ plot_data |>
     axis.ticks = element_blank()
   ) +
   labs(
-    title = "Marker expression on Harmony UMAP",
-    x = "Harmony UMAP 1",
-    y = "Harmony UMAP 2",
+    title = paste0("Marker expression on ", umap_label),
+    x = paste0(umap_label, " 1"),
+    y = paste0(umap_label, " 2"),
     color = "CLR"
   )
 
 umap_grid <- wrap_dims(n_distinct(plot_data$marker))
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/cluster_specific_markers/data_processing_marker_abundance_harmonyumap"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/cluster_specific_markers/data_processing_marker_abundance_{umap_file_tag}"
+  )),
   width = max(6, umap_grid[2] * 2 + 1),
   height = max(4, umap_grid[1] * 2 + 1)
 )
@@ -840,28 +875,102 @@ The example annotations provided here are placeholders. You should review the av
 # which can help to identify which clusters correspond to which cell types,
 # and to identify whether the clustering resolves all cell identities of interest.
 
+auto_annotation_dir <- here::here(
+  "results/02_clustering_annotation/annotation_plots/automatic_annotation"
+)
+dir.create(auto_annotation_dir, recursive = TRUE, showWarnings = FALSE)
+
 # Cell counts per cluster
-cluster_vs_l1 <- table(pg_data$seurat_clusters, pg_data$l1_annotation)
-ComplexHeatmap::pheatmap(
-  cluster_vs_l1,
-  color = PixelgenGradient(100, "Cherry"),
-  display_numbers = ifelse(cluster_vs_l1 == 0, "", cluster_vs_l1),
-  cellwidth = 16,
-  cellheight = 8,
-  heatmap_legend_param = list(title = "Number of cells")
+cluster_vs_l1 <- unclass(table(pg_data$seurat_clusters, pg_data$l1_annotation))
+cluster_vs_l1_heatmap <-
+  ComplexHeatmap::pheatmap(
+    cluster_vs_l1,
+    color = PixelgenGradient(100, "Cherry"),
+    display_numbers = ifelse(cluster_vs_l1 == 0, "", cluster_vs_l1),
+    cellwidth = 16,
+    cellheight = 10,
+    heatmap_legend_param = list(title = "Number of cells")
+  )
+
+cluster_vs_l1_heatmap_size <-
+  ht_size(cluster_vs_l1_heatmap) |>
+  map_dbl(\(x) convertUnit(x, "in", valueOnly = TRUE))
+
+as.ggplot(cluster_vs_l1_heatmap)
+export_plot(
+  filename = file.path(
+    auto_annotation_dir,
+    "data_processing_cluster_vs_l1_counts"
+  ),
+  width = max(6, cluster_vs_l1_heatmap_size[["width"]] + 1),
+  height = max(4, cluster_vs_l1_heatmap_size[["height"]] + 1)
 )
 
 cluster_vs_l1_pct <- round(
   100 * sweep(cluster_vs_l1, 1, rowSums(cluster_vs_l1), FUN = "/"),
   1
 )
-ComplexHeatmap::pheatmap(
-  cluster_vs_l1_pct,
-  color = PixelgenGradient(100, "Cherry"),
-  display_numbers = ifelse(cluster_vs_l1_pct == 0, "", cluster_vs_l1_pct),
-  cellwidth = 16,
-  cellheight = 8,
-  heatmap_legend_param = list(title = "% of cells")
+cluster_vs_l1_pct_heatmap <-
+  ComplexHeatmap::pheatmap(
+    cluster_vs_l1_pct,
+    color = PixelgenGradient(100, "Cherry"),
+    display_numbers = ifelse(cluster_vs_l1_pct == 0, "", cluster_vs_l1_pct),
+    cellwidth = 16,
+    cellheight = 10,
+    heatmap_legend_param = list(title = "% of cells")
+  )
+
+cluster_vs_l1_pct_heatmap_size <-
+  ht_size(cluster_vs_l1_pct_heatmap) |>
+  map_dbl(\(x) convertUnit(x, "in", valueOnly = TRUE))
+
+as.ggplot(cluster_vs_l1_pct_heatmap)
+export_plot(
+  filename = file.path(
+    auto_annotation_dir,
+    "data_processing_cluster_vs_l1_pct"
+  ),
+  width = max(6, cluster_vs_l1_pct_heatmap_size[["width"]] + 1),
+  height = max(4, cluster_vs_l1_pct_heatmap_size[["height"]] + 1)
+)
+
+cluster_auto_annotation_summary <-
+  pg_data[[]] |>
+  as_tibble() |>
+  select(
+    seurat_clusters,
+    l1_annotation_summary,
+    l2_annotation_summary,
+    l1_annotation,
+    l2_annotation
+  ) |>
+  add_count(seurat_clusters, name = "cluster_n_cells") |>
+  pivot_longer(
+    cols = c(l1_annotation, l2_annotation),
+    names_to = "annotation_level",
+    values_to = "annotation"
+  ) |>
+  count(
+    seurat_clusters,
+    cluster_n_cells,
+    l1_annotation_summary,
+    l2_annotation_summary,
+    annotation_level,
+    annotation,
+    name = "n_cells"
+  ) |>
+  mutate(
+    proportion = n_cells / cluster_n_cells,
+    pct_cells = round(100 * proportion, 2)
+  ) |>
+  arrange(seurat_clusters, annotation_level, desc(n_cells))
+
+write_csv(
+  cluster_auto_annotation_summary,
+  file.path(
+    auto_annotation_dir,
+    "data_processing_cluster_vs_automatic_annotation.csv"
+  )
 )
 ```
 
@@ -1090,7 +1199,7 @@ pg_data$cd4_subtype[rownames(
 DimPlot(
   pg_data,
   group.by = "cd4_subtype",
-  reduction = "harmony_umap"
+  reduction = active_umap
 ) +
   theme(aspect.ratio = 1) +
   labs(title = "CD4 T Cell Subtypes on UMAP")
@@ -1191,9 +1300,13 @@ if (length(missing_cell_types) > 0) {
 ```{r}
 #| label: annotation_choose_annotation_plots
 
-# L1 automatic annotation - summarised by cluster
-Embeddings(pg_data, "harmony_umap") |>
+umap_cols <- colnames(Embeddings(pg_data, active_umap))[1:2]
+umap_file_tag <- str_remove_all(active_umap, "_")
+
+# Final cell annotation on UMAP
+Embeddings(pg_data, active_umap)[, 1:2] |>
   as_tibble(rownames = "cell_id") |>
+  rename(umap_1 = 2, umap_2 = 3) |>
   left_join(
     FetchData(
       pg_data,
@@ -1207,26 +1320,27 @@ Embeddings(pg_data, "harmony_umap") |>
       as_tibble(rownames = "cell_id"),
     by = "cell_id"
   ) |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = cell_annotation)) +
+  ggplot(aes(umap_1, umap_2, color = cell_annotation)) +
   geom_point(size = 0.5) +
   geom_text(
     data = ~ .x |>
       group_by(cell_annotation) |>
       summarise(
-        harmonyumap_1 = median(harmonyumap_1),
-        harmonyumap_2 = median(harmonyumap_2)
+        umap_1 = median(umap_1),
+        umap_2 = median(umap_2)
       ),
     aes(label = cell_annotation),
     size = 3,
     color = "black"
   ) +
   scale_color_manual(values = cell_palette) +
+  labs(x = umap_cols[1], y = umap_cols[2]) +
   theme_bw() +
   theme(panel.grid = element_blank())
 export_plot(
-  filename = here::here(
-    "results/02_clustering_annotation/annotation_plots/final_annotation/data_processing_harmonyumap_cell_annotation"
-  ),
+  filename = glue::glue(here::here(
+    "results/02_clustering_annotation/annotation_plots/final_annotation/data_processing_{umap_file_tag}_cell_annotation"
+  )),
   width = 6,
   height = 4
 )
@@ -1373,7 +1487,7 @@ pg_data[[]] <-
 
 FeaturePlot(
   pg_data,
-  reduction = "harmony_umap",
+  reduction = active_umap,
   features = "bg_score",
   pt.size = 0.1,
 ) +
