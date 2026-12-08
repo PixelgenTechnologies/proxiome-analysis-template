@@ -553,9 +553,9 @@ pg_data[[]] |>
       "Blue dashed: median + ",
       isotype_mad_multiple,
       " MAD = ",
-      round(isotype_mad_cutoff, 2),
+      sprintf("%.2f", round(isotype_mad_cutoff, 2)),
       "% | Red dashed: isotype_percent_threshold = ",
-      round(isotype_percent_threshold, 2),
+      sprintf("%.2f", round(isotype_percent_threshold, 2)),
       "%"
     ),
     x = "Sample",
@@ -589,18 +589,18 @@ qc_summary_per_sample <-
     ),
     pct_umi_retained = round(100 * n_umi_retained / n_cells, 2),
     median_isotype_pct = round(median(100 * isotype_fraction), 2),
-    isotype_mad_cutoff = round(isotype_mad_cutoff, 2),
-    isotype_percent_threshold = isotype_percent_threshold,
     n_above_isotype_mad_cutoff = sum(
-      100 * isotype_fraction >= isotype_mad_cutoff
+      100 * isotype_fraction >= .env$isotype_mad_cutoff
     ),
     n_above_isotype_threshold = sum(
-      100 * isotype_fraction >= isotype_percent_threshold
+      100 * isotype_fraction >= .env$isotype_percent_threshold
     ),
+    isotype_mad_cutoff = round(.env$isotype_mad_cutoff, 2),
+    isotype_percent_threshold = .env$isotype_percent_threshold,
     n_retained_after_qc = sum(
       n_umi > n_umi_min_threshold &
         n_umi < n_umi_max_threshold &
-        isotype_fraction < isotype_percent_threshold / 100
+        isotype_fraction < .env$isotype_percent_threshold / 100
     ),
     pct_retained_after_qc = round(100 * n_retained_after_qc / n_cells, 2),
     .groups = "drop"
