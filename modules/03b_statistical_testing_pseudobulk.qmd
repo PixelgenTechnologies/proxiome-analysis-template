@@ -2,7 +2,7 @@
 
 **Module 03b — Statistical testing, pseudobulk (optional).** Differential abundance, clustering, and colocalization tests at the sample level. Each cell type is aggregated to one mean per `sample_alias`, then limma tests those sample means. Skip this module if you do not need formal comparisons, or if you do not have biological replicates. Run the first chunk below after module `02` has finished.
 
-This notebook is the replicate-aware alternative to `modules/03a_statistical_testing_cell_level.qmd`. Cell-level Wilcoxon tests treat every cell as independent, which overstates significance when many cells come from the same sample. Limma here uses the sample as the unit of replication. It needs **≥2 `sample_alias` values per condition**. If that is not true, each test below warns and skips the fit so rendering still finishes. Outputs go under `{modality}/pseudobulk/`. Module 07 reads them when `stats_method` is `"pseudobulk"`.
+This notebook is the replicate-aware alternative to `modules/03a_statistical_testing_cell_level.qmd`. Cell-level Wilcoxon tests treat every cell as independent, which overstates significance when many cells come from the same sample. Limma here uses the sample as the unit of replication. It needs **≥2 `sample_alias` values per condition**. If that is not true, each test below warns and skips the fit so rendering still finishes. Outputs go under `{modality}/pseudobulk/`.
 
 ```{r}
 #| label: module03b_setup
@@ -183,7 +183,7 @@ write_csv(summary_proximity_data, file.path(proximity_dir, "summary_proximity_da
 
 ## 3.1. Differential abundance analysis
 
-Limma is fit on `summary_abundance_data` (mean CLR per `sample_alias` × cell type × marker). The model formula uses `contrast_column`, plus any columns in `pseudobulk_covariate_cols`. The coefficient for each non-reference condition is the difference in mean CLR. Results are written as `differential_abundance_analysis.csv` under `abundance/pseudobulk/`. In module 07, set `stats_method` to `"pseudobulk"` to use these tables (the default `"cell_level"` reads module 03a).
+Limma is fit on `summary_abundance_data` (mean CLR per `sample_alias` × cell type × marker). The model formula uses `contrast_column`, plus any columns in `pseudobulk_covariate_cols`. The coefficient for each non-reference condition is the difference in mean CLR. Results are written as `differential_abundance_analysis.csv` under `abundance/pseudobulk/`.
 
 ```{r}
 #| label: module03b_abundance
@@ -406,7 +406,7 @@ if (
 
 ## 3.2. Differential clustering analysis
 
-Self-proximity (`marker_1 == marker_2`) from `summary_proximity_data`, then limma. Column `diff_median` stores the limma logFC (mean difference). Module 07 expects that column name, which is what the cell-level Wilcoxon clustering table uses for its median difference.
+Self-proximity (`marker_1 == marker_2`) from `summary_proximity_data`, then limma. Column `diff_median` stores the limma logFC (mean difference), matching the column name used in the cell-level Wilcoxon clustering table.
 
 ```{r}
 #| label: module03b_clustering
@@ -649,7 +649,7 @@ if (
 
 ## 3.3. Differential colocalization analysis
 
-Off-diagonal pairs (`marker_1 != marker_2`) from the same sample-level table as §3.2, then limma. `diff_median` again stores the limma logFC so module 07 can read this table the same way it reads the cell-level colocalization results. Set `stats_method` to `"pseudobulk"` to use these results (and the matching abundance tables) for enrichment.
+Off-diagonal pairs (`marker_1 != marker_2`) from the same sample-level table as §3.2, then limma. `diff_median` again stores the limma logFC, matching the column name used in the cell-level colocalization table.
 
 ```{r}
 #| label: module03b_colocalization
