@@ -215,22 +215,31 @@ export_plot(
 
 ## 2.4. Clustering
 
-> **Decision checkpoint** (clustering graph and resolution)  
-> In the next chunk, tune `FindNeighbors` (`reduction`, `dims`) and `FindClusters(..., resolution = ...)`. Try a few resolutions and compare UMAP/cluster plots.
+> **Decision checkpoint** (clustering graph, resolution, and post hoc significance analysis)  
+> In the next chunks, configure `FindNeighbors` (`reduction`, `dims`). `clustering_resolution` is deliberately set high so that section 2.4.2 can apply post hoc significance analysis to merge over-clustered partitions rather than relying on manual inspection of UMAP plots. Adjust `merge_alpha` to control the family-wise error rate (FWER): lower values require stronger statistical evidence to retain splits (more merging), whereas higher values permit finer partitions. To skip significance-based merging, set `clustering_resolution` directly to your target value, assign `pg_data$merged_clusters <- pg_data$seurat_clusters` in place of the merge chunk, and skip the cluster-merging heatmap chunk.
 
-Clustering groups cells with similar protein expression profiles into discrete clusters, which can subsequently be annotated as distinct cell types or cell states. This step is essential for identifying and characterizing the cellular composition of the dataset.
+Unsupervised clustering partitions cells with similar surface protein expression profiles into discrete clusters, which can subsequently be annotated as known cell types or distinct cell states. Here, clustering is performed on a shared nearest neighbor (SNN) graph constructed from the dimensionality-reduced space (either PCA or Harmony reduction) using Seurat's modularity-based community detection (the Louvain algorithm).
 
-Clustering is performed on a shared nearest neighbor graph constructed from the dimensionality-reduced space (either PCA or Harmony reduction). The algorithm identifies communities of cells that are more densely connected to each other than to cells in other communities, effectively partitioning the data into biologically meaningful groups.
+In this workflow, the number of clusters found is controlled by a tuning parameter, the resolution, which is conventionally chosen by manual inspection of UMAP visualizations or heuristic stability criteria. Because modularity-based clustering algorithms are heuristic and do not rely on an underlying generative model, they do not formally account for statistical uncertainty or distinguish genuine biological structure from uninteresting random variation. Selecting a resolution parameter manually therefore risks either under-clustering (failing to detect rare populations) or over-clustering (partitioning a single population into multiple groups that can still yield spuriously small $P$ values in downstream differential abundance testing due to double-dipping).
 
-The resolution parameter is a critical hyperparameter that controls the granularity of the clustering. Higher resolution values result in more fine-grained clusters (more clusters with fewer cells each), while lower values produce broader clusters (fewer clusters with more cells each). The optimal resolution depends on the dataset characteristics, experimental design, and the level of cellular heterogeneity expected. Users should test multiple resolution values (e.g., 0.3, 0.5, 0.7, 1.0) and visually inspect the resulting clusters on UMAP plots to determine which resolution best captures the expected cell type diversity without over-clustering or under-clustering the data. The resolution is set to 0.5 by default, but can be adjusted as needed.
+To address this, we divide clustering into two stages. First, we intentionally over-cluster the SNN graph at a high resolution parameter so that distinct, potentially rare populations are separated into their own pre-computed clusters (section 2.4.1). Second, we apply a model-based post hoc significance analysis to evaluate these pre-computed clusters and merge partitions that lack statistical evidence of representing distinct cell populations (section 2.4.2).
 
 ```{r}
 #| label: data_processing_clustering_parameters
 
 clustering_reduction <- "harmony"
 clustering_dims <- 1:10
-clustering_resolution <- 0.5
+clustering_resolution <- 3
+
+merge_alpha <- 0.05
+merge_num_pcs <- 15
+merge_heatmap_n_markers <- 30
+cores <- 1
 ```
+
+### 2.4.1. Over-clustering
+
+`FindClusters()` is run at `clustering_resolution = 3` by default. At this granularity, abundant populations (such as CD4 T cells) are commonly partitioned into multiple subclusters driven by natural or technical random variation. This initial over-clustering is intentional because the post hoc significance analysis in section 2.4.2 is bounded by the accuracy of the pre-computed clusters: it can correct over-clustering by merging spurious partitions, but it cannot recover distinct populations that were already combined through under-clustering. If rare cell populations remain merged within larger clusters at resolution 3, increase `clustering_resolution`.
 
 ```{r}
 #| label: data_processing_clustering
@@ -239,15 +248,109 @@ pg_data <-
   pg_data |>
   FindNeighbors(reduction = clustering_reduction, dims = clustering_dims) |>
   FindClusters(random.seed = analysis_seed, resolution = clustering_resolution)
+```
+
+### 2.4.2. Post hoc significance analysis and cluster merging
+
+To evaluate the pre-computed clusters for over-clustering, we apply the post hoc significance analysis framework of single-cell significance of hierarchical clustering (sc-SHC; [Grabski, Street, and Irizarry, 2023](https://doi.org/10.1038/s41592-023-01933-9)). This model-based hypothesis testing approach assesses whether a proposed two-way split into two clusters could have plausibly arisen by chance under the null hypothesis that all cells belong to a single population generated from one underlying parametric distribution.
+
+Specifically, sc-SHC first constructs a hierarchical tree whose leaf nodes correspond to the pre-computed clusters by computing Euclidean distances between cluster centers and applying hierarchical clustering with Ward's criterion. Beginning at the root node and traversing recursively down the tree, each internal node proposes a binary split of the cells below it. At each node, approximate GLM-PCA (PCA on Poisson deviance residuals) is re-applied to the relevant cells to extract `merge_num_pcs` latent factors, and clustering separation is quantified using the Ward linkage (the normalized increase in error sum of squares upon merging the two groups). Under the one-population null hypothesis, a parametric joint count distribution is fitted to the cells—modeling non-overdispersed markers as independent Poisson distributions and overdispersed markers with a Poisson log-multivariate normal (Poisson log-MVN) distribution to capture both technical/biological variability and inter-marker correlation. A parametric bootstrap procedure then simulates null datasets from this fitted model, assigns bootstrapped cells to clusters in the same GLM-PCA latent space via $k$-nearest-neighbor majority voting (falling back to hierarchical clustering if only one cluster is returned), and evaluates the Ward linkage on each replicate to approximate a normal null distribution and estimate a $P$ value. To account for multiple, nested hypothesis testing and control the family-wise error rate (FWER) at level $\alpha$ (`merge_alpha`), the $P$ value at a node with $N_k$ of the $N$ tested cells is compared against $\frac{N_k - 1}{N - 1}\alpha$. If the null hypothesis is rejected, the split is retained and hypothesis testing continues recursively down both child branches; failure to reject the null hypothesis terminates testing along that branch and all pre-computed clusters below the node are merged into a single cluster.
+
+To accommodate multi-sample structure, `sample_alias` is supplied as a batch label. Poisson deviance residuals are computed separately within each batch prior to PCA, the Ward linkage is evaluated separately per batch and summarized by its median across batches, and the null model is fitted and bootstrapped separately within each batch. Performing these steps within each batch avoids parametric assumptions on the form of batch effects and prevents inter-sample variation from producing spurious splits.
+
+We introduce two adaptations for PNA data in `modules/merge_clusters.R`. First, whereas upstream sc-SHC builds the cluster hierarchy from Euclidean distances on raw per-cluster marker count proportions, we transform pseudobulk cluster profiles to log counts per 10,000 (`log1p(CP10K)`) before computing distances so that a few highly abundant surface markers do not dominate the hierarchical tree. Second, when accounting for batch structure, sc-SHC excludes any batch with 20 or fewer cells on either side of a proposed split, automatically merging the split if no batch meets this threshold. To prevent rare pre-computed clusters from being merged solely due to insufficient per-sample representation, `merge_clusters()` excludes clusters with fewer than 21 cells in every sample from hierarchical testing, retains them unmerged, and labels them `untested` (versus `tested`) in `cluster_test_status`. Untested clusters should be interpreted with caution, as no formal significance test was performed on them.
+
+Because the parametric null model operates on raw counts, `merge_clusters()` receives the raw count matrix of `selected_markers` rather than CLR-normalized values. Each parametric bootstrap replicate is assigned an independent seed derived from `analysis_seed`, ensuring reproducible results invariant to `cores` (whereas changing `analysis_seed` can slightly alter borderline splits due to Monte Carlo variation). Increase `cores` to distribute the bootstrap replicates across parallel R worker processes.
+
+The original pre-computed clusters remain in `seurat_clusters`, while the post hoc merged assignments are stored in `merged_clusters` (indexed from `0` in descending order of cluster size) and used throughout the remainder of this module.
+
+```{r}
+#| label: data_processing_merge_clusters
+
+source(here::here("modules", "merge_clusters.R"))
+
+merged_clusters <- merge_clusters(
+  counts = LayerData(pg_data, "counts")[selected_markers, ],
+  clusters = pg_data$seurat_clusters,
+  batch = pg_data$sample_alias,
+  num_pcs = merge_num_pcs,
+  alpha = merge_alpha,
+  cores = cores,
+  seed = analysis_seed
+)
+
+raw_cluster_row <- match(pg_data$seurat_clusters, merged_clusters$raw_cluster)
+pg_data$merged_clusters <- merged_clusters$merged_cluster[raw_cluster_row]
+pg_data$cluster_test_status <- merged_clusters$status[raw_cluster_row]
+```
+
+The UMAP visualizations below compare the pre-computed clusters (`seurat_clusters`) with the post hoc merged clusters (`merged_clusters`). Cluster indices are assigned independently in descending order of cluster size, so identical cluster numbers need not correspond to the same cells before and after merging.
+
+```{r}
+#| label: data_processing_clustering_plots
 
 cell_metadata <-
-  FetchData(pg_data, c("sample_alias", "condition", "seurat_clusters")) |>
+  FetchData(
+    pg_data,
+    c("sample_alias", "condition", "seurat_clusters", "merged_clusters")
+  ) |>
   as_tibble(rownames = "cell_id")
+
+cluster_umap_data <-
+  Embeddings(pg_data, "harmony_umap") |>
+  as_tibble(rownames = "cell_id") |>
+  left_join(cell_metadata, by = "cell_id") |>
+  pivot_longer(
+    c(seurat_clusters, merged_clusters),
+    names_to = "clustering",
+    values_to = "cluster"
+  ) |>
+  mutate(
+    clustering = if_else(
+      clustering == "seurat_clusters",
+      "Raw clusters",
+      "Merged clusters"
+    ) |>
+      fct_inorder()
+  )
+
+cluster_umap_data |>
+  ggplot(aes(harmonyumap_1, harmonyumap_2, color = cluster)) +
+  geom_point(size = 0.5) +
+  ggrepel::geom_text_repel(
+    data = ~ .x |>
+      group_by(clustering, cluster) |>
+      summarise(
+        harmonyumap_1 = median(harmonyumap_1),
+        harmonyumap_2 = median(harmonyumap_2),
+        .groups = "drop"
+      ),
+    aes(label = cluster),
+    size = 3,
+    color = "black",
+    bg.color = "white",
+    bg.r = 0.15,
+    force = 0,
+    max.overlaps = Inf,
+    min.segment.length = Inf
+  ) +
+  facet_wrap(~clustering) +
+  scale_color_manual(values = cluster_palette) +
+  theme_bw() +
+  theme(panel.grid = element_blank(), legend.position = "none")
+
+export_plot(
+  filename = here::here(
+    "results/02_clustering_annotation/clustering_plots/data_processing_harmonyumap_clusters"
+  ),
+  width = 11,
+  height = 5.5
+)
 
 Embeddings(pg_data, "harmony") |>
   as_tibble(rownames = "cell_id") |>
   left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmony_1, harmony_2, color = seurat_clusters)) +
+  ggplot(aes(harmony_1, harmony_2, color = merged_clusters)) +
   geom_point(size = 0.5) +
   scale_color_manual(values = cluster_palette) +
   theme_bw() +
@@ -260,27 +363,66 @@ export_plot(
   width = 6,
   height = 4
 )
+```
 
-Embeddings(pg_data, "harmony_umap") |>
-  as_tibble(rownames = "cell_id") |>
-  left_join(cell_metadata, by = "cell_id") |>
-  ggplot(aes(harmonyumap_1, harmonyumap_2, color = seurat_clusters)) +
-  geom_point(size = 0.5) +
-  scale_color_manual(values = cluster_palette) +
-  theme_bw() +
-  theme(panel.grid = element_blank())
+To inspect which pre-computed clusters were merged and evaluate their expression similarity, the heatmap below displays the mean CLR abundance of the `merge_heatmap_n_markers` most variable markers across pre-computed clusters (columns), grouped into slices by their final `merged_clusters` assignment and annotated by `cluster_test_status` (`tested` versus `untested`). Pre-computed clusters grouped within the same slice should exhibit concordant marker profiles. If a merged cluster combines pre-computed clusters that differ meaningfully in markers relevant to the biological question—which can occur when statistical power is limited by small per-sample cell counts—the unmerged partitions remain available in `seurat_clusters`.
 
+```{r}
+#| label: data_processing_merged_clusters_heatmap
+
+raw_cluster_mean_clr <-
+  FetchData(pg_data, c("seurat_clusters", selected_markers), layer = "data") |>
+  group_by(seurat_clusters) |>
+  summarise(across(everything(), mean)) |>
+  column_to_rownames("seurat_clusters") |>
+  as.matrix() |>
+  t()
+
+most_variable_markers <-
+  apply(raw_cluster_mean_clr, 1, var) |>
+  sort(decreasing = TRUE) |>
+  head(merge_heatmap_n_markers) |>
+  names()
+
+merge_annotation <-
+  merged_clusters |>
+  column_to_rownames("raw_cluster")
+merge_annotation <- merge_annotation[colnames(raw_cluster_mean_clr), ]
+
+merged_clusters_heatmap <-
+  pheatmap(
+    raw_cluster_mean_clr[most_variable_markers, ],
+    color = PixelgenGradient(100, "Cherry"),
+    annotation_col = merge_annotation["status"],
+    annotation_colors = list(
+      status = c(tested = "grey30", untested = "grey80")
+    ),
+    column_split = merge_annotation$merged_cluster,
+    cluster_column_slices = FALSE,
+    column_title_gp = gpar(fontsize = 8),
+    fontsize_col = 8,
+    cellwidth = 9,
+    cellheight = 9,
+    heatmap_legend_param = list(title = "Mean CLR")
+  )
+
+merged_clusters_heatmap_size <-
+  ht_size(merged_clusters_heatmap) |>
+  map_dbl(\(x) convertUnit(x, "in", valueOnly = TRUE))
+
+as.ggplot(merged_clusters_heatmap) +
+  labs(caption = "Top: merged clusters. Bottom: raw clusters.")
 export_plot(
   filename = here::here(
-    "results/02_clustering_annotation/clustering_plots/data_processing_harmonyumap_clusters"
+    "results/02_clustering_annotation/clustering_plots/data_processing_merged_clusters_heatmap"
   ),
-  width = 6,
-  height = 4
+  width = max(6, merged_clusters_heatmap_size[["width"]] + 1),
+  height = max(4, merged_clusters_heatmap_size[["height"]] + 1)
 )
 ```
 
 > **Tip**
-> Be mindful when using high clustering resolution values. This can put you on a path of _over-clustering_, where clusters are split into subclusters that may not be biologically meaningful. One way of checking for over-clustering is to examine the differential abundance markers per cluster. Performing differential abundance analysis (as shown later in section 2.6.2), and inspecting the magnitude of the differences can provide insight into whether the clusters are biologically distinct.
+> Statistical significance of a split does not automatically imply a distinct canonical cell type. sc-SHC associates each cluster with a single unimodal parametric distribution and tests whether two partitions differ beyond random variation; consequently, distinct clusters can reflect different activation states, continuous variation, or multimodal marker distributions within the same cell type. As with any statistical method, validate all clusters against their differential abundance profiles (section 2.6.2) and biological context before assigning cell type annotations.
 
 ## 2.5. Marker Distribution on UMAP
 
@@ -359,7 +501,7 @@ pg_data <-
     reference_assay = "PNA",
     query_assay = "PNA",
     # Summarise annotations by cluster, adding an extra column with majority vote
-    summarize_by_column = "seurat_clusters",
+    summarize_by_column = "merged_clusters",
     normalization_method = "CLR",
     method = "nmf"
   )
@@ -371,7 +513,7 @@ cell_metadata <-
     c(
       "sample_alias",
       "condition",
-      "seurat_clusters",
+      "merged_clusters",
       "l1_annotation_summary",
       "l2_annotation_summary",
       "l1_annotation",
@@ -560,7 +702,7 @@ diff_abundant_markers_cluster <-
     test.use = "wilcox",
     assay = "PNA",
     slot = "data",
-    group.by = "seurat_clusters",
+    group.by = "merged_clusters",
     mean.fxn = rowMeans,
     fc.name = "difference"
   ) |>
@@ -720,7 +862,7 @@ plot_data <-
       "harmonyumap_2",
       "sample_alias",
       "condition",
-      "seurat_clusters",
+      "merged_clusters",
       markers_of_interest
     ),
     layer = "data"
@@ -762,7 +904,7 @@ export_plot(
 plot_data |>
   ggplot(aes(sample_alias, CLR, fill = condition)) +
   geom_violin(quantiles = 0.5, quantile.linetype = 1) +
-  facet_grid(marker ~ seurat_clusters) +
+  facet_grid(marker ~ merged_clusters) +
   scale_fill_manual(values = condition_palette) +
   theme_bw() +
   theme(
@@ -782,7 +924,7 @@ export_plot(
   ),
   width = max(
     8,
-    n_distinct(plot_data$seurat_clusters) *
+    n_distinct(plot_data$merged_clusters) *
       n_distinct(plot_data$sample_alias) *
       0.2 +
       2
@@ -792,9 +934,9 @@ export_plot(
 
 mean_marker_heatmap <-
   plot_data |>
-  group_by(marker, seurat_clusters) |>
+  group_by(marker, merged_clusters) |>
   summarise(mean_CLR = mean(CLR)) |>
-  pivot_wider(names_from = seurat_clusters, values_from = mean_CLR) |>
+  pivot_wider(names_from = merged_clusters, values_from = mean_CLR) |>
   column_to_rownames("marker") |>
   as.matrix() |>
   pheatmap(
@@ -821,7 +963,7 @@ export_plot(
 ### 2.6.4. Set manual annotation 
 
 > **Decision checkpoint** (manual cell type labels — critical for biology)  
-> Replace the `cluster_cell_annotation` named vector in the next chunk so every `seurat_clusters` level in your data has a label. Add or remove cluster keys if your resolution differs from the example.
+> Replace the `cluster_cell_annotation` named vector in the next chunk so every `merged_clusters` level in your data has a label. Add or remove cluster keys if your merged clusters differ from the example.
 
 In this step we assign cell type labels to each cluster based on the analysis performed in the previous sections. Annotations should be informed by a combination of differential abundance results, marker abundance patterns, automated predictions, and known biology, as well as experiment context.
 
@@ -841,7 +983,7 @@ The example annotations provided here are placeholders. You should review the av
 # and to identify whether the clustering resolves all cell identities of interest.
 
 # Cell counts per cluster
-cluster_vs_l1 <- table(pg_data$seurat_clusters, pg_data$l1_annotation)
+cluster_vs_l1 <- table(pg_data$merged_clusters, pg_data$l1_annotation)
 ComplexHeatmap::pheatmap(
   cluster_vs_l1,
   color = PixelgenGradient(100, "Cherry"),
@@ -873,19 +1015,19 @@ ComplexHeatmap::pheatmap(
 cluster_cell_annotation <-
   c(
     "0" = "CD4 T",
-    "1" = "CD4 T",
-    "2" = "Mono",
-    "3" = "CD8 T",
-    "4" = "CD4 T",
-    "5" = "CD8 T",
-    "6" = "B",
-    "7" = "NK",
-    "8" = "Platelets",
-    "9" = "CD8 T",
-    "10" = "Mono",
-    "11" = "DC",
-    "12" = "B",
-    "13" = "DC"
+    "1" = "Mono",
+    "2" = "CD8 T",
+    "3" = "CD4 T",
+    "4" = "NK",
+    "5" = "Other T",
+    "6" = "CD8 T",
+    "7" = "B",
+    "8" = "CD8 T",
+    "9" = "DC",
+    "10" = "Other T",
+    "11" = "Mono",
+    "12" = "DC",
+    "13" = "Platelets"
   )
 ```
 
@@ -897,7 +1039,7 @@ pg_data[[]] <-
   pg_data[[]] |>
   mutate(
     manual_cell_annotation = cluster_cell_annotation[as.character(
-      seurat_clusters
+      merged_clusters
     )]
   )
 ```
@@ -911,15 +1053,15 @@ Compare automatic and manual annotations. This can help to identify any discrepa
 
 FetchData(
   pg_data,
-  c("seurat_clusters", "l1_annotation", "manual_cell_annotation")
+  c("merged_clusters", "l1_annotation", "manual_cell_annotation")
 ) |>
-  group_by(seurat_clusters, l1_annotation, manual_cell_annotation) |>
+  group_by(merged_clusters, l1_annotation, manual_cell_annotation) |>
   count() |>
-  group_by(seurat_clusters) |>
+  group_by(merged_clusters) |>
   mutate(frac = n / sum(n)) |>
   ggplot(aes(l1_annotation, manual_cell_annotation, fill = frac)) +
   geom_tile() +
-  facet_wrap(~seurat_clusters, scales = "free") +
+  facet_wrap(~merged_clusters, scales = "free") +
   scale_fill_gradient(low = "white", high = "darkblue") +
   theme_bw() +
   theme(
@@ -1200,7 +1342,7 @@ Embeddings(pg_data, "harmony_umap") |>
       c(
         "sample_alias",
         "condition",
-        "seurat_clusters",
+        "merged_clusters",
         "cell_annotation"
       )
     ) |>

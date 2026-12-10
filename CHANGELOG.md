@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Module `02` §2.4 over-clusters and then merges. `FindClusters()` runs at `clustering_resolution <- 3`, and the new helper `merge_clusters()` in `modules/merge_clusters.R` uses sc-SHC to merge the clusters that a significance test cannot tell apart. The result is stored in `merged_clusters`, numbered from 0 with the largest cluster first. `cluster_test_status` marks the clusters that were too small to test. New parameters: `merge_alpha`, `merge_num_pcs`, `merge_heatmap_n_markers`, and `cores`.
+- Module `02` §2.4 adds a heatmap (`data_processing_merged_clusters_heatmap`) of mean CLR per raw cluster, with the raw clusters grouped by the merged cluster they belong to.
+- `scSHC` (GitHub `igrabski/sc-SHC`) is a new dependency of module `02`. It is not yet in the Docker image or in the `pak::pak()` install in `README.md` and `DEVELOPERS.md`.
+
+### Changed
+
+- Module `02` §2.4 is split into §2.4.1 (over-clustering) and §2.4.2 (merging), with new prose on how the test works and how to skip it.
+- Module `02` `data_processing_harmonyumap_clusters` shows the raw and the merged clusters side by side, with the cluster numbers on the plot. `data_processing_harmony_clusters` is colored by merged cluster.
+- Module `02` §2.6 uses `merged_clusters` instead of `seurat_clusters` for the label-transfer summary, the cluster markers, the abundance plots, and the manual annotation. The `cluster_cell_annotation` example matches the merged clusters of the example data.
+
 ## [0.10.0] 2026-12-08
 
 ### Removed
