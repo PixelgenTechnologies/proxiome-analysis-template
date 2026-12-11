@@ -12,9 +12,10 @@
 #   simulations run on the workers that merge_clusters() starts instead of
 #   on forked processes. The result is the same for any number of cores.
 #
-# The rest of the copied code is kept as written upstream so it can be
-# compared with the source. Calls to functions that scSHC imports or keeps
-# internal are prefixed with their package.
+# The rest of the copied code follows upstream. It is only restyled, with
+# `|` and `1:n` replaced by `||` and `seq_*()` for the linter. Calls to
+# functions that scSHC imports or keeps internal are prefixed with their
+# package.
 
 #' Merge clusters that are not statistically distinct
 #'
@@ -43,7 +44,7 @@ merge_clusters <- function(
   batch,
   num_pcs = 15,
   alpha = 0.05,
-  cores = 1,
+  cores = 2,
   seed = 42
 ) {
   clusters <- factor(clusters)
@@ -121,44 +122,53 @@ simulate_null_statistics <- function(seeds, cores, ...) {
   }
 }
 
-# nolint start
-# styler: off
-test_clusters_logcp10k <- function(data,cluster_ids,batch=NULL,var.genes=NULL,
-                         alpha=0.05,num_features=2500,num_PCs=30,
-                         parallel=TRUE,cores=2) {
+test_clusters_logcp10k <- function(
+  data,
+  cluster_ids,
+  batch = NULL,
+  var.genes = NULL,
+  alpha = 0.05,
+  num_features = 2500,
+  num_PCs = 30,
+  parallel = TRUE,
+  cores = 2
+) {
   if (is.null(var.genes)) {
     dev <- scry::devianceFeatureSelection(data)
-    var.genes <- rownames(data)[order(dev,decreasing=TRUE)[1:num_features]]
+    var.genes <- rownames(data)[order(dev, decreasing = TRUE)[1:num_features]]
   } else {
-    var.genes <- intersect(var.genes,rownames(data))
+    var.genes <- intersect(var.genes, rownames(data))
   }
   if (is.null(batch)) {
-    batch <- rep("1",ncol(data))
+    batch <- rep("1", ncol(data))
   }
-  if (is.factor(batch)|is.numeric(batch)) {
+  if (is.factor(batch) || is.numeric(batch)) {
     warning("Converting batch vector to character")
     batch <- as.character(batch)
   }
   names(batch) <- colnames(data)
-  if (is.factor(cluster_ids)|is.numeric(cluster_ids)) {
+  if (is.factor(cluster_ids) || is.numeric(cluster_ids)) {
     warning("Converting cluster labels to character")
     cluster_ids <- as.character(cluster_ids)
   }
   if (is.null(colnames(data))) {
     warning("Assigning cell names automatically to the columns")
-    colnames(data) <- paste0('cell',1:ncol(data))
+    colnames(data) <- paste0("cell", seq_len(ncol(data)))
   }
 
   # Create hierarchy of clusters
-  pseudobulk <- aggregate(t(as.matrix(data[var.genes,])),
-                          by=list(cluster_ids),sum)
-  rownames(pseudobulk) <- pseudobulk[,1]
-  pseudobulk <- pseudobulk[,2:ncol(pseudobulk)]
+  pseudobulk <- aggregate(
+    t(as.matrix(data[var.genes, ])),
+    by = list(cluster_ids),
+    sum
+  )
+  rownames(pseudobulk) <- pseudobulk[, 1]
+  pseudobulk <- pseudobulk[, 2:ncol(pseudobulk)]
   # CHANGED: log-transform the proportions (log1p of counts per 10,000)
   # before computing distances between clusters.
-  pseudobulk <- log1p(sweep(pseudobulk,1,rowSums(pseudobulk),'/')*1e4)
+  pseudobulk <- log1p(sweep(pseudobulk, 1, rowSums(pseudobulk), "/") * 1e4)
   pseudobulk.d <- dist(pseudobulk)
-  pseudobulk.hc <- hclust(pseudobulk.d,method='ward.D')
+  pseudobulk.hc <- hclust(pseudobulk.d, method = "ward.D")
   dend <- as.dendrogram(pseudobulk.hc)
 
   # Traverse the tree and store clusters and q-FWERs
@@ -166,26 +176,43 @@ test_clusters_logcp10k <- function(data,cluster_ids,batch=NULL,var.genes=NULL,
   clusters <- list()
   node0 <- NULL
   counter <- 0
-  parents <- list('root')
+  parents <- list("root")
 
-  while (length(dends_to_test)>0) {
+  while (length(dends_to_test) > 0) {
     # Identify the two-way split
-    cuts <- dendextend::cutree(dends_to_test[[1]],k=2,order_clusters_as_data=FALSE)
-    leaves <- dendextend::get_leaves_attr(dends_to_test[[1]],'label')
-    ids1 <- which(cluster_ids%in%leaves[cuts==1])
-    ids2 <- which(cluster_ids%in%leaves[cuts==2])
-    alpha_level <- alpha*((sum(cluster_ids%in%leaves)-1)/(ncol(data)-1))
+    cuts <- dendextend::cutree(
+      dends_to_test[[1]],
+      k = 2,
+      order_clusters_as_data = FALSE
+    )
+    leaves <- dendextend::get_leaves_attr(dends_to_test[[1]], "label")
+    ids1 <- which(cluster_ids %in% leaves[cuts == 1])
+    ids2 <- which(cluster_ids %in% leaves[cuts == 2])
+    alpha_level <- alpha *
+      ((sum(cluster_ids %in% leaves) - 1) / (ncol(data) - 1))
 
     # Remove any cells from batches with poor representation
-    tab <- table(batch[c(ids1,ids2)],c(rep(1,length(ids1)),rep(2,length(ids2))))
-    to.keep <- rownames(tab)[which(matrixStats::rowMins(tab)>20)]
-    ids1 <- ids1[batch[ids1]%in%to.keep]
-    ids2 <- ids2[batch[ids2]%in%to.keep]
+    tab <- table(
+      batch[c(ids1, ids2)],
+      c(rep(1, length(ids1)), rep(2, length(ids2)))
+    )
+    to.keep <- rownames(tab)[which(matrixStats::rowMins(tab) > 20)]
+    ids1 <- ids1[batch[ids1] %in% to.keep]
+    ids2 <- ids2[batch[ids2] %in% to.keep]
 
     # Get p-value of the split
-    if (length(to.keep)>0) {
-      test <- test_split_seeded(data,ids1,ids2,var.genes,num_PCs,batch,
-                         alpha_level,cores,posthoc=TRUE)
+    if (length(to.keep) > 0) {
+      test <- test_split_seeded(
+        data,
+        ids1,
+        ids2,
+        var.genes,
+        num_PCs,
+        batch,
+        alpha_level,
+        cores,
+        posthoc = TRUE
+      )
     } else {
       test <- 1
     }
@@ -198,48 +225,118 @@ test_clusters_logcp10k <- function(data,cluster_ids,batch=NULL,var.genes=NULL,
 
       # Compute q-FWER
       if (is.null(node0)) {
-        node0 <- data.tree::Node$new(paste0('Node 0: ',
-          min(round(test*(ncol(data)-1)/(sum(cluster_ids%in%leaves)-1),2),1)))
+        node0 <- data.tree::Node$new(paste0(
+          "Node 0: ",
+          min(
+            round(
+              test * (ncol(data) - 1) / (sum(cluster_ids %in% leaves) - 1),
+              2
+            ),
+            1
+          )
+        ))
       } else {
-        do.call("<-",list(paste0('node',counter),
-         eval(parse(text=parents[[1]]))$AddChild(paste0('Node ',counter,': ',
-         min(round(test*(ncol(data)-1)/(sum(cluster_ids%in%leaves)-1),2),1)))))
+        do.call(
+          "<-",
+          list(
+            paste0("node", counter),
+            eval(parse(text = parents[[1]]))$AddChild(paste0(
+              "Node ",
+              counter,
+              ": ",
+              min(
+                round(
+                  test * (ncol(data) - 1) / (sum(cluster_ids %in% leaves) - 1),
+                  2
+                ),
+                1
+              )
+            ))
+          )
+        )
       }
 
       # If there are no further splits down a branch, make it a cluster
       # Otherwise, add it to the stack
-      if (suppressWarnings(max(dendextend::get_branches_heights(left)))!=(-Inf)) {
-        dends_to_test[[length(dends_to_test)+1]] <- left
-        parents[[length(parents)+1]] <- paste0('node',counter)
+      if (
+        suppressWarnings(max(dendextend::get_branches_heights(left))) != (-Inf)
+      ) {
+        dends_to_test[[length(dends_to_test) + 1]] <- left
+        parents[[length(parents) + 1]] <- paste0("node", counter)
       } else {
-        clusters[[length(clusters)+1]] <- dendextend::get_leaves_attr(left,'label')
-        do.call("<-",list(paste0('Cluster',length(clusters)),
-          eval(parse(text=paste0('node',counter)))$AddChild(paste0('Cluster ',
-          length(clusters)))))
+        clusters[[length(clusters) + 1]] <- dendextend::get_leaves_attr(
+          left,
+          "label"
+        )
+        do.call(
+          "<-",
+          list(
+            paste0("Cluster", length(clusters)),
+            eval(parse(text = paste0("node", counter)))$AddChild(paste0(
+              "Cluster ",
+              length(clusters)
+            ))
+          )
+        )
       }
-      if (suppressWarnings(max(dendextend::get_branches_heights(right)))!=(-Inf)) {
-        dends_to_test[[length(dends_to_test)+1]] <- right
-        parents[[length(parents)+1]] <- paste0('node',counter)
+      if (
+        suppressWarnings(max(dendextend::get_branches_heights(right))) != (-Inf)
+      ) {
+        dends_to_test[[length(dends_to_test) + 1]] <- right
+        parents[[length(parents) + 1]] <- paste0("node", counter)
       } else {
-        clusters[[length(clusters)+1]] <- dendextend::get_leaves_attr(right,'label')
-        do.call("<-",list(paste0('Cluster',length(clusters)),
-          eval(parse(text=paste0('node',counter)))$AddChild(paste0('Cluster ',
-          length(clusters)))))
+        clusters[[length(clusters) + 1]] <- dendextend::get_leaves_attr(
+          right,
+          "label"
+        )
+        do.call(
+          "<-",
+          list(
+            paste0("Cluster", length(clusters)),
+            eval(parse(text = paste0("node", counter)))$AddChild(paste0(
+              "Cluster ",
+              length(clusters)
+            ))
+          )
+        )
       }
 
       counter <- counter + 1
     } else {
       # If not significant: create cluster
-      clusters[[length(clusters)+1]] <- leaves
+      clusters[[length(clusters) + 1]] <- leaves
 
       # Compute q-FWER
       if (is.null(node0)) {
-        node0 <- data.tree::Node$new(paste0('Cluster 0: ',
-          min(round(test*(ncol(data)-1)/(sum(cluster_ids%in%leaves)-1),2),1)))
+        node0 <- data.tree::Node$new(paste0(
+          "Cluster 0: ",
+          min(
+            round(
+              test * (ncol(data) - 1) / (sum(cluster_ids %in% leaves) - 1),
+              2
+            ),
+            1
+          )
+        ))
       } else {
-        do.call("<-",list(paste0('Cluster',length(clusters)),
-         eval(parse(text=parents[[1]]))$AddChild(paste0('Cluster ',length(clusters),': ',
-         min(round(test*(ncol(data)-1)/(sum(cluster_ids%in%leaves)-1),2),1)))))
+        do.call(
+          "<-",
+          list(
+            paste0("Cluster", length(clusters)),
+            eval(parse(text = parents[[1]]))$AddChild(paste0(
+              "Cluster ",
+              length(clusters),
+              ": ",
+              min(
+                round(
+                  test * (ncol(data) - 1) / (sum(cluster_ids %in% leaves) - 1),
+                  2
+                ),
+                1
+              )
+            ))
+          )
+        )
       }
     }
     dends_to_test[[1]] <- NULL
@@ -248,67 +345,96 @@ test_clusters_logcp10k <- function(data,cluster_ids,batch=NULL,var.genes=NULL,
 
   # Return vector of new, merged cluster labels
   cluster_labels <- cluster_ids
-  for (x in 1:length(clusters)) {
-    cluster_labels[which(cluster_ids%in%clusters[[x]])] <- paste0('new',x)
+  for (x in seq_along(clusters)) {
+    cluster_labels[which(cluster_ids %in% clusters[[x]])] <- paste0("new", x)
   }
-  return(list(cluster_labels,node0))
+  return(list(cluster_labels, node0))
 }
 
-test_split_seeded <- function(data,ids1,ids2,var.genes,num_PCs,batch,
-                       alpha_level,cores,posthoc) {
+test_split_seeded <- function(
+  data,
+  ids1,
+  ids2,
+  var.genes,
+  num_PCs,
+  batch,
+  alpha_level,
+  cores,
+  posthoc
+) {
   # Re-order data
-  cell1s <- data[,ids1]
-  cell2s <- data[,ids2]
-  true <- cbind(cell1s,cell2s)
-  batch <- batch[c(ids1,ids2)]
+  cell1s <- data[, ids1]
+  cell2s <- data[, ids2]
+  true <- cbind(cell1s, cell2s)
+  batch <- batch[c(ids1, ids2)]
 
   # Re-run dimension reduction and calculate test statistic
-  gm <- scSHC:::reduce_dimension(true[var.genes,],batch,num_PCs)
+  gm <- scSHC:::reduce_dimension(true[var.genes, ], batch, num_PCs)
   gm_sub.x <- gm[[2]]
-  labs <- c(rep(1,length(ids1)),rep(2,length(ids2)))
-  Qclust <- sapply(unique(batch),function(b)
-    scSHC:::ward_linkage(gm_sub.x[batch==b,],labs[batch==b]))
+  labs <- c(rep(1, length(ids1)), rep(2, length(ids2)))
+  Qclust <- sapply(unique(batch), function(b) {
+    scSHC:::ward_linkage(gm_sub.x[batch == b, ], labs[batch == b])
+  })
   names(Qclust) <- unique(batch)
   stat <- median(Qclust)
 
   # Determine the set of "on" genes
-  phi_stat <- scSHC:::poisson_dispersion_stats(true[var.genes,])
-  check_means <- matrixStats::rowMins(sapply(unique(batch),function(b)
-    Matrix::rowSums(true[var.genes,batch==b])))
-  on_genes <- which(pnorm(phi_stat,lower.tail=FALSE)<0.05&check_means!=0)
+  phi_stat <- scSHC:::poisson_dispersion_stats(true[var.genes, ])
+  check_means <- matrixStats::rowMins(sapply(unique(batch), function(b) {
+    Matrix::rowSums(true[var.genes, batch == b])
+  }))
+  on_genes <- which(
+    pnorm(phi_stat, lower.tail = FALSE) < 0.05 & check_means != 0
+  )
 
   # Fit model
-  params <- scSHC:::fit_model(true[var.genes,],on_genes,batch,num_PCs)
+  params <- scSHC:::fit_model(true[var.genes, ], on_genes, batch, num_PCs)
 
   # CHANGED: every null simulation gets its own seed, drawn here, so the
   # result does not depend on the number of cores.
-  null_seeds <- sample.int(.Machine$integer.max,51)
+  null_seeds <- sample.int(.Machine$integer.max, 51)
   on.exit(set.seed(null_seeds[51]))
 
   # Generate null distribution of test statistics
   # CHANGED: simulate_null_statistics() replaces mclapply().
-  Qclusts2_1 <- simulate_null_statistics(null_seeds[1:10],cores,
-                            true[var.genes,],params,on_genes,batch,
-                            num_PCs,gm,labs,posthoc)
+  Qclusts2_1 <- simulate_null_statistics(
+    null_seeds[1:10],
+    cores,
+    true[var.genes, ],
+    params,
+    on_genes,
+    batch,
+    num_PCs,
+    gm,
+    labs,
+    posthoc
+  )
 
   # Quit early if p-value is much smaller or much larger than alpha level
   Qclusts2 <- unlist(Qclusts2_1)
-  fit <- MASS::fitdistr(Qclusts2,'normal')
-  pval <- 1-pnorm(stat,mean=fit$estimate[1],sd=fit$estimate[2])
-  if (pval < 0.1*alpha_level | pval > 10*alpha_level) {
+  fit <- MASS::fitdistr(Qclusts2, "normal")
+  pval <- 1 - pnorm(stat, mean = fit$estimate[1], sd = fit$estimate[2])
+  if (pval < 0.1 * alpha_level || pval > 10 * alpha_level) {
     return(pval)
   }
 
   # Otherwise, keep going
   # CHANGED: simulate_null_statistics() replaces mclapply().
-  Qclusts2_2 <- simulate_null_statistics(null_seeds[11:50],cores,
-                            true[var.genes,],params,on_genes,
-                            batch,num_PCs,gm,labs,posthoc)
+  Qclusts2_2 <- simulate_null_statistics(
+    null_seeds[11:50],
+    cores,
+    true[var.genes, ],
+    params,
+    on_genes,
+    batch,
+    num_PCs,
+    gm,
+    labs,
+    posthoc
+  )
 
   # Compute smoothed p-value
-  Qclusts2 <- c(Qclusts2,unlist(Qclusts2_2))
-  fit <- MASS::fitdistr(Qclusts2,'normal')
-  return(1-pnorm(stat,mean=fit$estimate[1],sd=fit$estimate[2]))
+  Qclusts2 <- c(Qclusts2, unlist(Qclusts2_2))
+  fit <- MASS::fitdistr(Qclusts2, "normal")
+  return(1 - pnorm(stat, mean = fit$estimate[1], sd = fit$estimate[2]))
 }
-# styler: on
-# nolint end

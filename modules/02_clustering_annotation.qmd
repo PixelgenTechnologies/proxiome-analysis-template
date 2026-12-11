@@ -234,7 +234,7 @@ clustering_resolution <- 3
 merge_alpha <- 0.05
 merge_num_pcs <- 15
 merge_heatmap_n_markers <- 30
-cores <- 1
+cores <- 2
 ```
 
 ### 2.4.1. Over-clustering
@@ -834,7 +834,6 @@ export_plot(
   width = max(8, volcano_grid[2] * 2 + 2),
   height = max(6, volcano_grid[1] * 2 + 1)
 )
-
 ```
 
 ### 2.6.3. Marker abundance visualization
